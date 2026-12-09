@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Change Color</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        
+        /* Initial style */
+        #paragraph {
+            padding: 10px;
+            border: 1px solid #ccc;
+            transition: all 0.3s ease; /* Makes the change smooth */
+        }
+        
+        button { padding: 10px 20px; cursor: pointer; margin-top: 10px;}
+    </style>
+</head>
+<body>
+
+    <p id="paragraph">Goooood Morning Pandaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
+
+    <button onclick="changeStyle()">Change Style</button>
+
+    <script>
+        function changeStyle() {
+            const element = document.getElementById("paragraph");
+
+            element.style.color = "white";
+
+            element.style.backgroundColor = "lightgreen";
+
+            element.style.fontSize = "24px";
+            
+            element.style.border = "#4c543a";
+        }
+    </script>
+
+</body>
+</html>

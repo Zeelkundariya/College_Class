@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snitch Menu Replication</title>
+    <style>
+        /* Basic styling and font to mimic the screenshot */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #ffffff; /* Assuming white background */
+            color: #333;
+        }
+
+        .shopping-menu {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* Main Header */
+        .shopping-menu h2 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        /* Section Headings (TOP CATEGORIES, POPULAR SEARCHES, etc.) */
+        .section h3 {
+            font-size: 14px;
+            color: #000;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        /* Shared Link Styling */
+        .link-item {
+            font-size: 15px;
+            color: #555;
+            text-decoration: none;
+            display: block;
+            padding: 4px 0;
+            line-height: 1.4;
+        }
+        
+        /* --- TOP CATEGORIES Layout --- */
+        .category-list {
+            display: flex; /* Arranges columns side-by-side */
+            gap: 50px; /* Space between the columns */
+            flex-wrap: nowrap;
+        }
+
+        .category-list ul {
+            list-style: none; /* Remove bullet points */
+            padding: 0;
+            margin: 0;
+            flex-grow: 1; /* Allows columns to take up available space */
+            min-width: 100px; /* Ensures minimum width for smaller lists */
+        }
+        
+        .category-list ul li {
+            list-style: none;
+        }
+        
+        /* --- POPULAR SEARCHES Layout --- */
+        .search-grid {
+            /* Grid for 6 columns, with a minimum width for responsiveness */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+            gap: 5px 10px; /* Vertical and horizontal spacing */
+        }
+
+        /* --- MOST POPULAR ACCESSORIES Layout --- */
+        .accessory-grid {
+            /* Grid for 6 columns, same as searches */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="shopping-menu">
+    <h2>More about shopping At Snitch for men</h2>
+
+    <div class="section top-categories">
+        <h3>TOP CATEGORIES</h3>
+        <div class="category-list">
+            <ul>
+                <li><a href="#" class="link-item">T-shirts</a></li>
+                <li><a href="#" class="link-item">Sweaters</a></li>
+                <li><a href="#" class="link-item">Cargo Pants</a></li>
+                <li><a href="#" class="link-item">Night Suit & Pyjamas</a></li>
+            </ul>
+            <ul>
+                <li><a href="#" class="link-item">Shirts</a></li>
+                <li><a href="#" class="link-item">Bags</a></li>
+                <li><a href="#" class="link-item">Chinos</a></li>
+                <li><a href="#" class="link-item">Overshirt</a></li>
+            </ul>
+            <ul>
+                <li><a href="#" class="link-item">Joggers</a></li>
+                <li><a href="#" class="link-item">Accessories</a></li>
+                <li><a href="#" class="link-item">Co-ords</a></li>
+                <li><a href="#" class="link-item">Perfumes</a></li>
+            </ul>
+            <ul>
+                <li><a href="#" class="link-item">Shorts</a></li>
+                <li><a href="#" class="link-item">Belts</a></li>
+                <li><a href="#" class="link-item">Hoodies</a></li>
+                <li><a href="#" class="link-item">Shoes</a></li>
+            </ul>
+            <ul>
+                <li><a href="#" class="link-item">Trousers</a></li>
+                <li><a href="#" class="link-item">Blazers</a></li>
+                <li><a href="#" class="link-item">Jackets</a></li>
+                <li><a href="#" class="link-item">Sunglasses</a></li>
+            </ul>
+            <ul>
+                <li><a href="#" class="link-item">Sweatshirts & Hoodies</a></li>
+                <li><a href="#" class="link-item">Boxers</a></li>
+                <li><a href="#" class="link-item">Jeans</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section popular-searches">
+        <h3>POPULAR SEARCHES</h3>
+        <div class="search-grid">
+            <a href="#" class="link-item">shirts for men</a>
+            <a href="#" class="link-item">jackets for men</a>
+            <a href="#" class="link-item">t-shirts for men</a>
+            <a href="#" class="link-item">cargo</a>
+            <a href="#" class="link-item">baggy jeans</a>
+            <a href="#" class="link-item">mens jeans</a>
+            <a href="#" class="link-item">polo t-shirts</a>
+            <a href="#" class="link-item">hoodie</a>
+            <a href="#" class="link-item">joggers for men</a>
+            <a href="#" class="link-item">baggy jeans mens</a>
+            <a href="#" class="link-item">straight fit jeans</a>
+            <a href="#" class="link-item">printed shirts for men</a>
+            <a href="#" class="link-item">varsity jacket</a>
+            <a href="#" class="link-item">formal pants for men</a>
+            <a href="#" class="link-item">polo t-shirts for men</a>
+            <a href="#" class="link-item">formal trousers for men</a>
+            <a href="#" class="link-item">sweatshirt</a>
+            <a href="#" class="link-item">white shirt for men</a>
+            <a href="#" class="link-item">black shirt</a>
+            <a href="#" class="link-item">korean pants</a>
+            <a href="#" class="link-item">baggy pants</a>
+            <a href="#" class="link-item">trousers for men</a>
+            <a href="#" class="link-item">cargo jeans</a>
+            <a href="#" class="link-item">oversized shirt</a>
+            <a href="#" class="link-item">denim</a>
+            <a href="#" class="link-item">linen pants</a>
+            <a href="#" class="link-item">crochet shirt</a>
+            <a href="#" class="link-item">old money outfits</a>
+            <a href="#" class="link-item">branded shirts for men</a>
+            <a href="#" class="link-item">boutiques near me</a>
+            <a href="#" class="link-item">check shirt for men</a>
+            <a href="#" class="link-item">casual shirts for men</a>
+            <a href="#" class="link-item">chinos for men</a>
+            <a href="#" class="link-item">formal shirts for men</a>
+            <a href="#" class="link-item">printed shirts</a>
+            <a href="#" class="link-item">mens tshirt</a>
+            <a href="#" class="link-item">linen shirt</a>
+            <a href="#" class="link-item">denim jeans</a>
+            <a href="#" class="link-item">baggy pants men</a>
+            <a href="#" class="link-item">varsity jacket mens</a>
+            <a href="#" class="link-item">block t-shirt men</a>
+            <a href="#" class="link-item">club wear for men</a>
+        </div>
+    </div>
+    
+    <div class="section popular-accessories">
+        <h3>MOST POPULAR ACCESSORIES</h3>
+        <div class="accessory-grid">
+            <a href="#" class="link-item">Ravenwood Braided Bracelet</a>
+            <a href="#" class="link-item">EternaWrap Black Bracelet</a>
+            <a href="#" class="link-item">Obsidian Blue Braided Bracelet</a>
+            <a href="#" class="link-item">Rustic Revolve Brown Braided Bracelet</a>
+
+            <a href="#" class="link-item">Divine Skull Cross Chain</a>
+            <a href="#" class="link-item">Bar of Luxe Chain</a>
+            <a href="#" class="link-item">Rogue Bullet Pendent</a>
+            <a href="#" class="link-item">Pirate's Anchor Steel Chain</a>
+            
+            <a href="#" class="link-item">Debonair Black Bracelet</a>
+            <a href="#" class="link-item">Solid Block SS Chain</a>
+            <a href="#" class="link-item">Hyphenated Weave Braided Bracelet</a>
+            <a href="#" class="link-item">Metal Block Trio Bracelet</a>
+            
+            <a href="#" class="link-item">Abstract Trio Metal Bracelet</a>
+            <a href="#" class="link-item">Rattle Square Chain</a>
+            <a href="#" class="link-item">Blacksmith Nail Braided Bracelet</a>
+            <a href="#" class="link-item">Duo Gold & Silver SS Chain</a>
+            
+            <a href="#" class="link-item">Waver Wrap Black Bracelet</a>
+            <a href="#" class="link-item">Mafia SS Chain</a>
+            <a href="#" class="link-item">Nob Nail Edge Braided Bracelet</a>
+            <a href="#" class="link-item">Hexa Beads Bracelet</a>
+            
+            <a href="#" class="link-item">Bold Swirl Bracelet</a>
+            <a href="#" class="link-item">Grey Cuboid SS Chain</a>
+            <a href="#" class="link-item">Midnight Eclipse Braided Bracelet</a>
+            <a href="#" class="link-item">Black Cuboid SS Chain</a>
+            
+            <a href="#" class="link-item">Wavecrest Dollar Brown Bracelet</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

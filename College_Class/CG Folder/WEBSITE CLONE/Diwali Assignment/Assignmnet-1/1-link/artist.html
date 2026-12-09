@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artists Section</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* --- Basic Setup --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            padding: 40px;
+        }
+
+        /* --- Re-used Section Header Style (from your previous code) --- */
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .section-header h2:hover {
+            text-decoration: underline;
+        }
+
+        /* Styles the ">" icon */
+        .section-header h2::after {
+            content: '›'; 
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #888;
+            margin-left: 8px;
+            position: relative;
+            top: 2px;
+        }
+        
+        /* --- NEW CSS FOR "ARTISTS IN THEIR OWN WORDS" --- */
+
+        .artists-section {
+            width: 100%;
+            max-width: 1200px; /* Adjust as needed */
+            margin: 40px auto 0;
+        }
+
+        /* The horizontally scrolling row */
+        .artists-row {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding-bottom: 10px; /* Space for scrollbar, if visible */
+            
+            /* Hide scrollbar for a cleaner look */
+            scrollbar-width: none; /* Firefox */
+        }
+        
+        .artists-row::-webkit-scrollbar {
+            display: none; /* Safari and Chrome */
+        }
+
+        /* Container for the card + text below */
+        .artist-item {
+            width: 200px; /* Fixed width for each item */
+            flex-shrink: 0; /* Prevents items from shrinking */
+        }
+
+        /* The colored visual card */
+        .artist-card-visual {
+            position: relative;
+            aspect-ratio: 1 / 1; /* Makes it a perfect square */
+            border-radius: 8px;
+            overflow: hidden; /* Clips the rotated text */
+            
+            /* Center the album art */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            /* Default text/logo color inside card */
+            color: #ffffff; 
+        }
+
+        /* Modifier for light backgrounds */
+        .artist-card-visual.theme-light {
+            color: #000000; /* Sets text/logo to black */
+        }
+
+        /* Apple Music Logo */
+        .apple-music-logo {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 3; /* On top of everything */
+            font-size: 13px;
+            font-weight: 600;
+            color: currentColor; /* Inherits white or black */
+        }
+        
+        .apple-music-logo .fa-apple {
+            font-size: 14px;
+            margin-right: 2px;
+        }
+
+        /* "Track by Track" Label */
+        .track-by-track-label {
+            position: absolute;
+            z-index: 1; /* Behind the album art */
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%) rotate(90deg);
+            transform-origin: center;
+            
+            font-size: 2rem; /* Large text */
+            font-weight: 700;
+            letter-spacing: 1px;
+            
+            /* Default (dark text overlay) */
+            color: #000000;
+            opacity: 0.15;
+        }
+        
+        /* Light text overlay for dark backgrounds */
+        .artist-card-visual.theme-light .track-by-track-label {
+            color: #ffffff;
+            opacity: 0.4;
+        }
+
+        /* The rotated album art */
+        .artist-album-art {
+            position: relative;
+            z-index: 2; /* In front of the label */
+            width: 75%;
+            height: 75%;
+            object-fit: cover;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Info text below the card */
+        .artist-card-info {
+            margin-top: 12px;
+        }
+
+        .artist-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #ffffff;
+            display: block; /* Makes it stack */
+            line-height: 1.3;
+        }
+
+        .artist-source {
+            font-size: 0.9rem;
+            color: #aaaaaa;
+            display: block;
+        }
+
+        /* Background Color Helpers */
+        .bg-brown { background-color: #a1887f; }
+        .bg-blue { background-color: #5c6bc0; }
+        .bg-tan { background-color: #d7ccc8; }
+        .bg-indigo { background-color: #7986cb; }
+        .bg-orange { background-color: #ffb74d; }
+
+    </style>
+</head>
+<body>
+
+    <div class="artists-section">
+        
+        <header class="section-header">
+            <h2>Artists in Their Own Words</h2>
+        </header>
+
+        <div class="artists-row">
+            
+            <div class="artist-item">
+                <div class="artist-card-visual bg-brown">
+                    <span class="apple-music-logo">
+                        <i class="fa-brands fa-apple"></i> Music
+                    </span>
+                    <span class="track-by-track-label">Track by Track</span>
+                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Features/v4/a3/a2/b1/a3a2b198-8848-891b-c808-d10709a5b285/c29fe205-2e98-41ce-ac59-e2a4205e5613.png/1200x630SC.FPMAF01-60.jpg?l=en-GB" alt="TEN: The Story Goes On" class="artist-album-art">
+                </div>
+                <div class="artist-card-info">
+                    <span class="artist-title">Track by Track: TWICE on TEN: The Story Goes On</span>
+                    <span class="artist-source">Apple Music K-Pop</span>
+                </div>
+            </div>
+
+            <div class="artist-item">
+                <div class="artist-card-visual bg-blue">
+                    <span class="apple-music-logo">
+                        <i class="fa-brands fa-apple"></i> Music
+                    </span>
+                    <span class="track-by-track-label">Track by Track</span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBEPpoNjpkrQggAzYGLKq0sPQ1lvnKSj4vBw&s" alt="Armageddon" class="artist-album-art">
+                </div>
+                <div class="artist-card-info">
+                    <span class="artist-title">Track by Track: aespa on Rich Man - The 6th Mini Album</span>
+                    <span class="artist-source">Apple Music K-Pop</span>
+                </div>
+            </div>
+
+            <div class="artist-item">
+                <div class="artist-card-visual bg-tan theme-light">
+                    <span class="apple-music-logo">
+                        <i class="fa-brands fa-apple"></i> Music
+                    </span>
+                    <span class="track-by-track-label">Track by Track</span>
+                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Features/v4/bd/9d/da/bd9dda08-0d8b-798d-7128-1bec2b246a48/a2588155-422e-4da6-9759-1a4d33e34478.png/1200x600SC.FPMAF01-60.jpg?l=en-US" class="artist-album-art">
+                </div>
+                <div class="artist-card-info">
+                    <span class="artist-title">Track by Track: Natalia Lafourcade on Cancionera</span>
+                    <span class="artist-source">Apple Music Latin</span>
+                </div>
+            </div>
+
+            <div class="artist-item">
+                <div class="artist-card-visual bg-indigo">
+                    <span class="apple-music-logo">
+                        <i class="fa-brands fa-apple"></i> Music
+                    </span>
+                    <span class="track-by-track-label">Track by Track</span>
+                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/20/22/cc/2022ccab-3e8d-1b0c-557d-c63f42e10f04/COVER-MS-WW-Track_by_Track-Stray_Kids.png/1200x630bb.jpg" alt="KARMA" class="artist-album-art">
+                </div>
+                <div class="artist-card-info">
+                    <span class="artist-title">Track by Track: Stray Kids on KARMA</span>
+                    <span class="artist-source">Apple Music K-Pop</span>
+                </div>
+            </div>
+
+            <div class="artist-item">
+                <div class="artist-card-visual bg-orange theme-light">
+                    <span class="apple-music-logo">
+                        <i class="fa-brands fa-apple"></i> Music
+                    </span>
+                    <span class="track-by-track-label">Track by Track</span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsOCnHuyHXIYLZ-UMRamf_C_s_c6gSSIYWZQ&s" class="artist-album-art">
+                </div>
+                <div class="artist-card-info">
+                    <span class="artist-title">Track by Track: Kapo on POR SI ALGUIEN NOS ESCUCHA</span>
+                    <span class="artist-source">Apple Music Latino</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

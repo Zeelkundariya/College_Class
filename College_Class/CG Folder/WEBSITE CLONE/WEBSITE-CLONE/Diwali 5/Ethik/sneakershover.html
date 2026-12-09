@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Display Layout</title>
+    <style>
+        /* --- General Styling and Container --- */
+        .page-section {
+            display: flex; /* Use flexbox to organize the main content */
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        /* --- Left Side: Navigation/Info Blocks --- */
+        .info-nav-container {
+            flex: 1; /* Takes up available space on the left */
+            padding-right: 50px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 columns for the top titles */
+            grid-template-rows: auto auto; /* Two rows: titles then info blocks */
+            gap: 20px; /* Space between grid items */
+            align-content: start; /* Align content to the top */
+        }
+
+        .brand-title {
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        
+        /* Specific positioning for the two main titles */
+        .brand-title.offcode {
+            grid-column: 1 / 2;
+        }
+        .brand-title.nxtstride {
+            grid-column: 2 / 3;
+        }
+
+
+        .info-block {
+            margin-top: 30px;
+        }
+
+        .icon-text {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        /* Styling for the icon and text next to it */
+        .icon {
+            display: inline-block;
+            margin-right: 8px;
+            width: 20px;
+            height: 20px;
+            border: 1px solid #333; 
+            border-radius: 3px; 
+            text-align: center;
+            line-height: 20px;
+            font-size: 14px;
+            background-color: #f7f7f7; 
+            color: #333;
+        }
+
+        /* Using simple text for icon placeholders */
+        .icon-material::after {
+            content: '👟'; 
+        }
+        .icon-story::after {
+            content: '🤝'; 
+        }
+
+        .info-heading {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 0;
+            letter-spacing: 1px;
+            color: #333;
+        }
+
+        .info-detail {
+            font-size: 18px;
+            font-weight: 600; /* Bolder for emphasis */
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        /* --- Right Side: Product Cards --- */
+        .product-list-container {
+            display: flex;
+            gap: 20px;
+            flex-shrink: 0; /* Prevents this section from shrinking */
+        }
+
+        .product-card {
+            width: 250px; /* Fixed width for consistent card size */
+            position: relative;
+        }
+
+        .product-image-container {
+            position: relative;
+            background-color: #f0f0f0; /* Light grey background for the image area */
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .badge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #333;
+            color: white;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-details {
+            padding-top: 10px;
+            text-align: left;
+        }
+
+        .product-name {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .price-current {
+            font-size: 16px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .price-original {
+            font-size: 14px;
+            color: #999;
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-section">
+        
+        <div class="info-nav-container">
+            <h3 class="brand-title offcode">OFFCODE</h3>
+            <h3 class="brand-title nxtstride">NXTSTRIDE</h3>
+
+            <div class="info-block material-block">
+                <div class="icon-text">
+                    <span class="icon icon-material"></span>
+                    <h4 class="info-heading">OUR MATERIAL</h4>
+                </div>
+                <p class="info-detail">Leather & Cruelty Free</p>
+            </div>
+
+            <div class="info-block story-block">
+                <div class="icon-text">
+                    <span class="icon icon-story"></span>
+                    <h4 class="info-heading">OUR STORY</h4>
+                </div>
+                <p class="info-detail story-detail">A Story of Sustainability</p>
+            </div>
+        </div>
+        
+        <div class="product-list-container">
+            
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="https://via.placeholder.com/250x250/d4b69d/7a593e?text=Sneaker+Coco" alt="'offcode' - coco sneakers">
+                    <div class="badge">ONLY FEW LEFT</div>
+                </div>
+                <div class="product-details">
+                    <p class="product-name">'offcode' - coco</p>
+                    <span class="price-current">₹ 3,199.00</span>
+                    <span class="price-original">₹ 3,999.00</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="https://via.placeholder.com/250x250/9dc0d4/3e597a?text=Sneaker+Ice" alt="'offcode' - ice sneakers">
+                    <div class="badge">ONLY FEW LEFT</div>
+                </div>
+                <div class="product-details">
+                    <p class="product-name">'offcode' - ice</p>
+                    <span class="price-current">₹ 3,199.00</span>
+                    <span class="price-original">₹ 3,999.00</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

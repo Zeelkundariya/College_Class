@@ -1,0 +1,163 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins",sans-serif;
+}
+
+body{
+    background-color: #222;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    text-align: center;
+    background-color: #26dcb8;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    width: 500px;
+    height: 85%;
+}
+
+header h1 {
+    text-transform: uppercase;
+    font-size: 1.4rem;
+    margin: 5px 0;
+}
+
+.color-display {
+    background-color: #fff;
+    color: rgb(2, 100, 105);
+    font-weight: bold;
+    border-radius: 5px;
+    padding: 5px 0;
+    margin: 10px 0;
+}
+
+.message {
+    margin: 10px 0;
+    font-size: 1rem;
+    color: #eee;
+}
+
+.streak-section{
+    display: flex;
+    justify-content: space-between; /* Adjusted to space evenly */
+    margin-bottom: 15px;
+    padding: 0 5px; /* Added minor internal padding */
+    gap: 10px; /* Added gap between boxes */
+}
+
+.streak-box{
+    background-color: #333;
+    padding: 10px 5px; /* Reduced horizontal padding */
+    border-radius: 8px;
+    box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.1);
+    /* Adjusted width to fit 3 boxes side-by-side */
+    width: 30%; 
+    height: auto;
+    /* Ensure text is centered */
+    text-align: center;
+}
+
+.streak-box h3{
+    font-size: 0.9rem;
+    color: #bbb;
+}
+
+.streak-number{
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #00d8d4;
+    margin-top: 5px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    transition: transform 0.2s, opacity 0.3s;
+}
+
+.control-btn,
+.mode-btn {
+    background-color: #00d8b4;
+    color: black;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.control-btn:hover,
+.mode-btn:hover {
+    background-color: #00b597;
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.mode-btn.Selected {
+    background-color: #1abc9c;
+    color: white;
+}
+
+.color-box-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Changed to use fractional units for responsiveness */
+    gap: 15px;
+    justify-content: center;
+    padding: 0 15px; /* Added padding to prevent box touching container edge */
+}
+
+.color-box {
+    width: 100%; /* Make boxes fill their grid cell */
+    padding-bottom: 100%; /* Creates a perfect square based on width */
+    height: 0; /* Override height to use padding trick */
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.3s;
+    background-color: white;
+}
+
+.color-box:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+@media (max-width: 500px) {
+    .container {
+        width: 90%;
+        height: auto; /* Allow height to adjust on mobile */
+    }
+    .color-box-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap:10px;
+    }
+    .controls{
+        flex-wrap: wrap; /* Changed back to wrap for smaller buttons */
+    }
+    .color-display{
+        font-size: 2.3vh;
+    }
+    /* Adjusted streak box sizing for better mobile view */
+    .streak-box {
+        width: 32%;
+        padding: 8px 3px;
+    }
+    .streak-box h3 {
+        font-size: 0.8rem;
+    }
+    .streak-number {
+        font-size: 1.4rem;
+    }
+
+}

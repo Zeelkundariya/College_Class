@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continue with Email - Apple Style</title>
+    <style>
+        /* CSS Reset for Box Model */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        /* General Body Styling (Mobile-First Centering) */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px; /* Responsive padding around the container */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        /* Container for the sign-in modal/dialog */
+        .sign-in-container {
+            width: 100%;
+            max-width: 400px; /* Maximum width for desktop dialog */
+            padding: 24px;
+            text-align: center;
+            /* On small screens, the padding on the body handles the spacing */
+        }
+
+        /* Close Button (Fixed top-right position, improved touch target) */
+        .close-button {
+            position: fixed; /* Fixed position relative to viewport */
+            top: 20px;
+            right: 20px; /* Moved to top-right corner */
+            left: auto;
+            color: #fff;
+            font-size: 28px; /* Slightly larger for touch */
+            cursor: pointer;
+            line-height: 1;
+            padding: 10px; /* Larger hit area */
+            z-index: 100;
+        }
+
+        /* Apple Music Icon - Image styling */
+        .app-icon img {
+            width: 48px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+
+        /* Main Title - Use fluid unit for slight scaling on very small devices */
+        h1 {
+            font-size: clamp(24px, 6vw, 28px);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Subtitle/Instruction Text - Use fluid unit */
+        p.subtitle {
+            font-size: clamp(14px, 4vw, 16px);
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        /* Input Field Group */
+        .input-group {
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .email-input {
+            width: 100%;
+            padding: 15px 12px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background-color: #222;
+            color: #fff;
+            font-size: 16px;
+            box-sizing: border-box; 
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .email-input::placeholder {
+            color: #777;
+        }
+        .email-input:focus {
+            border-color: #555;
+        }
+
+        /* Privacy Icon */
+        .privacy-icon {
+            font-size: 32px;
+            color: #fe3c5d; 
+            margin: 25px 0 15px;
+        }
+        .privacy-icon::before {
+            content: '👥';
+        }
+
+
+        /* Privacy/Data Text Block (Text alignment to match Apple standard) */
+        .privacy-text {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #888;
+            margin-bottom: 25px;
+            text-align: center; /* Centered text looks better in a mobile modal */
+        }
+
+        .privacy-text a {
+            color: #fe3c5d;
+            text-decoration: none;
+        }
+        .privacy-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Continue Button (Large, prominent touch target) */
+        .continue-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #fe3c5d;
+            color: #fff;
+            border: none;
+            border-radius: 12px; 
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .continue-button:hover {
+            background-color: #ff5a77;
+        }
+        .continue-button:active {
+            transform: scale(0.99); /* Touch feedback */
+        }
+    </style>
+</head>
+<body>
+    <!-- FIXED: Replaced alert() with console.log() to comply with environment restrictions -->
+    <div class="close-button" onclick="console.log('Close button clicked')">&times;</div>
+
+    <div class="sign-in-container">
+        
+        <div class="app-icon">
+            <!-- Using a placeholder image for the logo -->
+            <img src="https://placehold.co/48x48/fe3c5d/ffffff?text=♫" alt="App Logo" onerror="this.src='https://placehold.co/48x48/fe3c5d/ffffff?text=APP'">
+        </div>
+
+        <h1>Continue with Email</h1>
+        
+        <p class="subtitle">
+            You can sign in if you already have an account, or we'll help you create one.
+        </p>
+        
+        <div class="input-group">
+            <input type="email" class="email-input" placeholder="Email" aria-label="Email address">
+        </div>
+
+        <div class="privacy-icon"></div>
+
+        <div class="privacy-text">
+            Your Apple Account information is used to allow you to sign in securely and access your data. Apple records certain data for security, support, and reporting purposes. If you agree, Apple may also use your Apple Account information to send you marketing emails and communications, including based on your use of Apple services. 
+            <a href="#" target="_blank">See how your data is managed...</a>
+        </div>
+        
+        <button class="continue-button" onclick="console.log('Continue button clicked')">
+            Continue
+        </button>
+    </div>
+</body>
+</html>

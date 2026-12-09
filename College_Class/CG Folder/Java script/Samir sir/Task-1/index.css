@@ -1,0 +1,69 @@
+/* 1. Global Reset & Font */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* 2. Heading Style */
+h1 {
+  color: #333;
+  margin-bottom: 30px;
+}
+
+/* 3. Input and Label Styling */
+label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  display: block;       /* Makes label sit on its own line */
+  width: 300px;         /* aligned with input width */
+  margin-bottom: 5px;   /* Space between label and input */
+  text-align: left;
+}
+
+input {
+  width: 300px;
+  padding: 12px;
+  margin-bottom: 20px;  /* Space between input and next element */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+  outline: none;
+}
+
+/* Input Focus Effect */
+input:focus {
+  border-color: #007BFF;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+/* 4. Button Styling */
+button {
+  width: 300px;
+  padding: 12px;
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* 5. Utility: Ignore the HTML <br> tags */
+/* This allows the CSS margins to handle spacing cleanly */
+br {
+  display: none;
+}

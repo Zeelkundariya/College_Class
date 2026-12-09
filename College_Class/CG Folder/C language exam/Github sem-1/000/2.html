@@ -1,0 +1,14 @@
+# 1. Create a new branch and switch to it immediately
+git checkout -b your-branch-name
+
+# 2. Delete the file (git rm stages the deletion automatically)
+git rm filename.txt
+
+# 3. Commit the deletion
+git commit -m "Delete filename.txt"
+
+# 4. Switch back to the main branch
+git checkout main
+
+# 5. Merge the branch (this applies the deletion to main)
+git merge your-branch-name

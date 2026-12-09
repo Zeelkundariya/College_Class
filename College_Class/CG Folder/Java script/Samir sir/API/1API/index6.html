@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cookie Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    button {
+      margin: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Cookie Operations</h2>
+
+
+  <button class="btn">Set Username Cookie</button>
+  <button class="btn1">Set Email Cookie</button>
+  <button class="btn2">Read Cookies</button>
+  <button class="btn3">Set Cookies with Expiry</button>
+
+ 
+  <script>
+    var btn1 = document.querySelector(".btn");
+    var btn2 = document.querySelector(".btn1");
+    var btn3 = document.querySelector(".btn2");
+    var btn4 = document.querySelector(".btn3");
+
+    btn1.addEventListener("click", () => {
+      document.cookie = "username=samirsingh; path=/";
+      alert("Username cookie set");
+    });
+
+    btn2.addEventListener("click", () => {
+      document.cookie = "emailId=samirsingh@gmail.com; path=/";
+      alert("Email cookie set");
+    });
+
+    btn3.addEventListener("click", () => {
+      console.log(document.cookie);
+      console.log(typeof document.cookie);
+      alert("Check console for cookies");
+    });
+
+    btn4.addEventListener("click", () => {
+      document.cookie =
+        "username=samirsingh; expires=Thu, 18 Dec 2025 12:00:00 UTC; path=/";
+      document.cookie =
+        "emailId=samirsingh@gmail.com; expires=Thu, 18 Dec 2024 12:00:00 UTC; path=/";
+      alert("Cookies with expiry set");
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Broadcasters Grid</title>
+    <style>
+        /*
+         * Basic setup for the dark theme
+         */
+        body {
+            background-color: #111;
+            color: #f0f0f0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /*
+         * The main container for the whole section
+         */
+        .broadcasters-section {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /*
+         * The "Local Broadcasters >" title
+         */
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .section-title:hover {
+            color: #ccc;
+        }
+
+        /*
+         * The grid that holds all the station items.
+         * We use CSS Grid to create 3 columns.
+         */
+        .broadcasters-grid {
+            display: grid;
+            /* Creates 3 equal-width columns */
+            grid-template-columns: repeat(3, 1fr);
+            /* Gap between rows and columns */
+            gap: 25px 20px;
+        }
+
+        /*
+         * Each individual station item.
+         * We use Flexbox to align the logo, text, and dots.
+         */
+        .station-item {
+            display: flex;
+            align-items: center; /* Vertically centers the content */
+        }
+
+        /*
+         * The station's logo
+         */
+        .station-logo {
+            width: 80px;   /* Smaller, square logo */
+            height: 80px;
+            border-radius: 8px; /* Rounded corners */
+            margin-right: 15px; /* Space between image and text */
+            flex-shrink: 0; /* Prevents image from shrinking */
+            /* Dark background for placeholder */
+            background-color: #333; 
+        }
+        
+        /* Specific style for the NPR logo's white background */
+        .station-logo.npr {
+             background-color: #fff;
+        }
+
+        /*
+         * The middle block of text
+         */
+        .station-details {
+            flex-grow: 1; /* Allows this to take up the remaining space */
+            /* Helps truncate long text */
+            min-width: 0; 
+        }
+
+        /*
+         * "NPR News and Culture" (white, bold)
+         */
+        .station-title {
+            font-size: 16px;
+            font-weight: 500; /* Medium weight */
+            color: #fff;
+            margin: 0;
+            
+            /* Truncate text if it's too long */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /*
+         * "Stories that inform..." (gray, smaller)
+         */
+        .station-subtitle {
+            font-size: 14px;
+            color: #999;
+            margin: 4px 0 0 0; /* 4px space on top */
+            
+            /* Truncate text if it's too long */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /*
+         * The "..." more options icon
+         */
+        .station-more {
+            font-size: 20px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            padding: 10px;
+            margin-left: 10px;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="broadcasters-section">
+        
+        <a href="#" class="section-title">Local Broadcasters &rsaquo;</a>
+
+        <div class="broadcasters-grid">
+
+            <div class="station-item">
+                <img src="https://via.placeholder.com/80/FFFFFF/000000?text=NPR" alt="NPR Logo" class="station-logo npr">
+                <div class="station-details">
+                    <h3 class="station-title">NPR News and Culture</h3>
+                    <p class="station-subtitle">Stories that inform, inspire, and entertain.</p>
+                </div>
+                <div class="station-more">&hellip;</div>
+            </div>
+
+            <div class="station-item">
+                <img src="https://via.placeholder.com/80/333333/FFFFFF?text=Z100" alt="Z100 Logo" class="station-logo">
+                <div class="station-details">
+                    <h3 class="station-title">Z100</h3>
+                    <p class="station-subtitle">iHeartRadio</p>
+                </div>
+                <div class="station-more">&hellip;</div>
+            </div>
+
+            <div class="station-item">
+                <img src="https://via.placeholder.com/80/333333/FFFFFF?text=V101" alt="V101.1 Logo" class="station-logo">
+                <div class="station-details">
+                    <h3 class="station-title">V101.1</h3>
+                    <p class="station-subtitle">iHeartRadio</p>
+                </div>
+                <div class="station-more">&hellip;</div>
+            </div>
+
+            <div class="station-item">
+                <img src="https://via.placeholder.com/80/333333/FFFFFF?text=KIIS" alt="KIIS-FM Logo" class="station-logo">
+                <div class="station-details">
+                    <h3 class="station-title">102.7 KIIS-FM Los Angeles</h3>
+                    <p class="station-subtitle">iHeartRadio</p>
+                </div>
+                <div class="station-more">&hellip;</div>
+            </div>
+
+            <div class="station-item">
+                <img src="https://via.placeholder.com/80/333333/FFFFFF?text=ROCK" alt="Rock 95.5 Logo" class="station-logo">
+                <div class="station-details">
+                    <h3 class="station-title">Rock 95.5</h3>
+                    <p class="station-subtitle">iHeartRadio</p>
+                </div>
+                <div class="station-more">&hellip;</div>
+            </div>
+
+            <div class="station-item">
+                <img src="https://via.placeholder.com/80/333333/FFFFFF?text=KTU" alt="1035 KTU Logo" class="station-logo">
+                <div class="station-details">
+                    <h3 class="station-title">1035 KTU</h3>
+                    <p class="station-subtitle">iHeartRadio</p>
+                </div>
+                <div class="station-more">&hellip;</div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

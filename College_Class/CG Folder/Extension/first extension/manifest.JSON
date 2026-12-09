@@ -1,0 +1,15 @@
+{
+    "name": "First Extension Example",
+    "description": "Experimenatal purpose extension creation to learn it from the scratch",
+    "version": "1.0.0",
+    "manifest_version": 3,
+    "action": {
+        "default_icon":"bmw.png",
+        "default_popup":"hello.html"
+    }
+}
+
+
+
+
+                                                                                                                                            

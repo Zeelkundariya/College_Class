@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trending Songs</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* --- Basic Setup --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            padding: 40px;
+        }
+
+        /* --- Main Container --- */
+        .trending-songs { /* Renamed class for clarity */
+            width: 100%;
+            max-width: 1200px; /* Adjust as needed */
+            margin: 0 auto;
+        }
+
+        /* --- Header: "Trending Songs >" --- */
+        .list-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .list-header h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .list-header h2:hover {
+            text-decoration: underline;
+        }
+
+        /* Styles the ">" icon */
+        .list-header h2::after {
+            content: '›'; 
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #888;
+            margin-left: 8px;
+            position: relative;
+            top: 2px;
+        }
+
+        /* --- The 3-Column Song Grid --- */
+        .song-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 16px 24px; 
+        }
+
+        /* --- Individual Song Item --- */
+        .song-item {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #2a2a2a;
+            padding-bottom: 8px;
+        }
+        
+        /* --- HOVER EFFECT CSS --- */
+        .album-art {
+            position: relative; 
+            width: 48px;
+            height: 48px;
+            margin-right: 12px;
+            flex-shrink: 0; 
+        }
+
+        .song-item img { /* Applies ONLY to img inside .album-art */
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+            display: block; 
+        }
+
+        .play-icon-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(0, 0, 0, 0.5); 
+            color: white;
+            font-size: 20px;
+            border-radius: 4px;
+            opacity: 0; 
+            transition: opacity 0.2s ease; 
+            cursor: pointer;
+        }
+
+        .album-art:hover .play-icon-overlay {
+            opacity: 1; 
+        }
+
+        .album-art:hover + .song-info .artist {
+            color: #ffffff;
+        }
+
+        .album-art:hover + .song-info .title {
+            text-decoration: underline;
+        }
+        /* --- END HOVER EFFECT CSS --- */
+
+
+        /* This container holds the Title and Artist */
+        .song-info {
+            flex-grow: 1; 
+            min-width: 0; 
+        }
+
+        .song-info .title-line {
+            display: flex;
+            align-items: center;
+        }
+
+        .song-info .title {
+            font-size: 0.95rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Explicit icon ('E') */
+        .explicit-icon {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 1px solid #888;
+            border-radius: 2px;
+            font-size: 9px;
+            font-weight: 600;
+            text-align: center;
+            line-height: 14px;
+            color: #888;
+            margin-left: 6px;
+            flex-shrink: 0; 
+        }
+
+        .song-info .artist {
+            font-size: 0.9rem;
+            color: #aaaaaa;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* The '...' icon on the right */
+        .more-options {
+            color: #d60017; 
+            padding: 0 12px; 
+            cursor: pointer;
+        }
+        .more-options:hover {
+            color: #ff334b; 
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="trending-songs"> 
+        
+        <header class="list-header">
+            <h2>Trending Songs</h2> 
+        </header>
+
+        <div class="song-grid">
+            
+            <div class="song-item">
+                <div class="album-art">
+                    <img src="https://i.scdn.co/image/ab67616d0000b2732b3dc336a7a69293c25d9ade" alt="Untitled (How Does It Feel)">
+                    <div class="play-icon-overlay">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Untitled (How Does It Feel)</span>
+                    </div>
+                    <span class="artist">D'Angelo</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <div class="album-art">
+                    <img src="https://i1.sndcdn.com/artworks-4TQ7y3fI5jPA-0-t500x500.jpg" alt="Maui Wowie">
+                    <div class="play-icon-overlay">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Maui Wowie</span>
+                        <span class="explicit-icon">E</span>
+                    </div>
+                    <span class="artist">Kid Cudi</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <div class="album-art">
+                    <img src="https://images.genius.com/5380da6d3c6ecd156c57e7251d0c136c.1000x1000x1.png" alt="Actually Romantic">
+                    <div class="play-icon-overlay">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Actually Romantic</span>
+                        <span class="explicit-icon">E</span>
+                    </div>
+                    <span class="artist">Taylor Swift</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <div class="album-art">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/3/36/Kehlani_-_Folded.jpg" alt="Folded">
+                    <div class="play-icon-overlay">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Folded</span>
+                    </div>
+                    <span class="artist">Kehlani</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <div class="album-art">
+                    <img src="https://images.genius.com/684aeadf27a94371df62b7a8232c9884.1000x1000x1.png" alt="When Did You Get Hot?">
+                    <div class="play-icon-overlay">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">When Did You Get Hot?</span>
+                    </div>
+                    <span class="artist">Sabrina Carpenter</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <div class="album-art">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_JHM4amzMpfHqJ5kd2LNjUZlTyCNozbPBhg&s" alt="TIT FOR TAT">
+                    <div class="play-icon-overlay">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">TIT FOR TAT</span>
+                        <span class="explicit-icon">E</span>
+                    </div>
+                    <span class="artist">Tate McRae</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <div class="album-art">
+                    <img src="https://images.genius.com/51a46ef360cb8f6132064f990c9ebbf2.300x300x1.png" alt="Man I Need">
+                    <div class="play-icon-overlay">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Man I Need</span>
+                    </div>
+                    <span class="artist">Olivia Dean</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <div class="album-art">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3CC6h_GHgiQmi6IGl3sbzRH8lw33La8BgPw&s" alt="Pretty & Petty">
+                    <div class="play-icon-overlay">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Pretty & Petty</span>
+                        <span class="explicit-icon">E</span>
+                    </div>
+                    <span class="artist">Cardi B</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <div class="album-art">
+                    <img src="https://images.genius.com/66f08db4c1d9d323ab441ab6c04a034a.1000x1000x1.png" alt="DtMF">
+                    <div class="play-icon-overlay">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">DtMF</span>
+                        <span class="explicit-icon">E</span>
+                    </div>
+                    <span class="artist">Bad Bunny</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <div class="album-art">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZl82Y1zF85Rjhu3Kt9kJKGCNoYw10URPWfQ&s" alt="YUKON">
+                    <div class="play-icon-overlay">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">YUKON</span>
+                    </div>
+                    <span class="artist">Justin Bieber</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <div class="album-art">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTilkcONH7pE3dER0O3dHrTuvQkrDlfJe7kfA&s" alt="Friend Zone">
+                    <div class="play-icon-overlay">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Friend Zone</span>
+                    </div>
+                    <span class="artist">Thundercat</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <div class="album-art">
+                    <img src="https://i.scdn.co/image/ab67616d0000b27315c63783c035a7a56e5bd86e" alt="Take Me Thru Dere">
+                    <div class="play-icon-overlay">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Take Me Thru Dere</span>
+                        <span class="explicit-icon">E</span>
+                    </div>
+                    <span class="artist">Metro Boomin, Quavo, Breskii, YKNIECE</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+        </div> </div> </body>
+</html>

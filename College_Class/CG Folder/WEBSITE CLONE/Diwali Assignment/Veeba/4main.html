@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Bestsellers Slider with Arrows</title>
+    <style>
+        /* --- General Setup --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 50px 20px;
+            background-color: #f8f8f8;
+        }
+
+        /* --- 1. Main Yellow Card Container --- */
+        .bestsellers-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            /* Light yellow/orange color */
+            background-color: #ffda7a; 
+            border-radius: 30px; /* Large rounded corners */
+            padding: 40px 0;
+            position: relative; /* CRITICAL for positioning arrows */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden; 
+        }
+
+        /* --- 2. Heading Section --- */
+        .header-section {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #3b3a69; /* Dark Navy Blue */
+        }
+
+        .header-section h2 {
+            font-size: 2.8em;
+            font-weight: 900;
+            margin: 0;
+        }
+
+        .header-section p {
+            font-size: 1.1em;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+
+        /* --- 3. Slider Controls (Arrows) --- */
+        .slider-controls {
+            position: absolute;
+            /* ADJUSTMENT: Moved down to 55% */
+            top: 55%; 
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            /* Keeps the center of the arrow aligned with the new top position */
+            transform: translateY(-50%); 
+            z-index: 20;
+            padding: 0 30px; 
+        }
+
+        .slider-arrow {
+            width: 40px;
+            height: 40px;
+            background-color: #3b3a69;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.5em;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            opacity: 0.85;
+            transition: opacity 0.3s;
+            margin: 0 10px; 
+        }
+        .slider-arrow:hover { opacity: 1; }
+        
+        /* --- 4. Product Cards Static Row --- */
+        .product-carousel {
+            display: flex;
+            justify-content: space-around; 
+            gap: 20px; 
+            padding: 0 60px; 
+            overflow: hidden; 
+        }
+        
+        /* Individual Card Styling */
+        .product-card {
+            width: 25%; 
+            min-width: 200px; 
+            max-width: 250px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        /* Image Wrapper & Styling */
+        .product-image-wrapper {
+            width: 100%;
+            height: 180px; 
+            margin: 0 auto 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23FFECD1"/></svg>'); 
+            background-repeat: no-repeat;
+            background-size: 100px 100px; 
+            background-position: center 80%; 
+        }
+        .product-image {
+            max-width: 80%;
+            max-height: 100%;
+            object-fit: contain;
+            position: relative; 
+            z-index: 5;
+        }
+
+        /* Heart Icon */
+        .wishlist-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: #d1510d;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        /* Product Name and Price */
+        .product-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            white-space: nowrap; 
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-price {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #3b3a69;
+            margin-bottom: 5px;
+        }
+        .product-mrp {
+            font-size: 0.8em;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        /* Add to Cart Button */
+        .add-to-cart {
+            background-color: #3b3a69;
+            color: white;
+            border: none;
+            padding: 10px 0;
+            width: 100%;
+            font-size: 1em;
+            font-weight: 500;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 1050px) {
+            .product-carousel {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .product-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bestsellers-container">
+        
+        <div class="header-section">
+            <h2>Shop Bestsellers</h2>
+            <p>Once Tried, Forever Loved!</p>
+        </div>
+
+        <div class="slider-controls">
+            <div class="slider-arrow left">←</div>
+            <div class="slider-arrow right">→</div>
+        </div>
+
+        <div class="product-carousel">
+
+            <div class="product-card">
+                <div class="wishlist-icon">♥</div>
+                <div class="product-image-wrapper">
+                    <img class="product-image" src="chipotle_southwest_url.png" alt="Chipotle Southwest">
+                </div>
+                <div class="product-title">Chipotle Southwest (300G)</div>
+                <div class="product-price">₹ 194</div>
+                <div class="product-mrp">MRP (incl. of all taxes)</div>
+                <button class="add-to-cart">Add To Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="wishlist-icon">♥</div>
+                <div class="product-image-wrapper">
+                    <img class="product-image" src="sweet_onion_sauce_url.png" alt="Sweet Onion Sauce">
+                </div>
+                <div class="product-title">Sweet Onion Sauce (350G)</div>
+                <div class="product-price">₹ 169</div>
+                <div class="product-mrp">MRP (incl. of all taxes)</div>
+                <button class="add-to-cart">Add To Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="wishlist-icon">♥</div>
+                <div class="product-image-wrapper">
+                    <img class="product-image" src="honey_mustard_dressing_url.png" alt="Honey Mustard Dressing">
+                </div>
+                <div class="product-title">Honey Mustard Dressing (300G)</div>
+                <div class="product-price">₹ 209</div>
+                <div class="product-mrp">MRP (incl. of all taxes)</div>
+                <button class="add-to-cart">Add To Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="wishlist-icon">♥</div>
+                <div class="product-image-wrapper">
+                    <img class="product-image" src="chilli_oregano_hot_sauce_url.png" alt="Chilli Oregano Hot Sauce">
+                </div>
+                <div class="product-title">Chilli Oregano Hot Sauce (350G)</div>
+                <div class="product-price">₹ 164</div>
+                <div class="product-mrp">MRP (incl. of all taxes)</div>
+                <button class="add-to-cart">Add To Cart</button>
+            </div>
+            
+        </div>
+        
+    </div>
+</body>
+</html>

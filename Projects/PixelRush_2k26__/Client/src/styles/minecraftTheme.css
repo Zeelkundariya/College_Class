@@ -1,0 +1,605 @@
+/* Minecraft Authentic Java Edition Theme for PixelRush */
+
+:root {
+  --mc-font: 'Press Start 2P', monospace, sans-serif;
+  --mc-bg-dirt: #3b2716;
+  --mc-gui-bg: #C6C6C6;
+  --mc-gui-light: #FFFFFF;
+  --mc-gui-dark: #555555;
+  --mc-gui-black: #000000;
+  --mc-gui-well: #8B8B8B;
+  --mc-text-shadow: 2px 2px 0px #3F3F3F;
+  --mc-green: #55FF55;
+  --mc-yellow: #FFFF55;
+  --mc-gold: #FFAA00;
+  --mc-red: #FF5555;
+  --mc-aqua: #55FFFF;
+  --mc-white: #FFFFFF;
+  --mc-gray: #AAAAAA;
+}
+
+/* Custom Minecraft Pixel Scrollbar */
+body.minecraft-mode::-webkit-scrollbar,
+.minecraft-mode ::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+body.minecraft-mode::-webkit-scrollbar-track,
+.minecraft-mode ::-webkit-scrollbar-track {
+  background: #19120c;
+  border-left: 2px solid #0a0705;
+}
+
+body.minecraft-mode::-webkit-scrollbar-thumb,
+.minecraft-mode ::-webkit-scrollbar-thumb {
+  background: #737373;
+  border-top: 2px solid #D5D5D5;
+  border-left: 2px solid #D5D5D5;
+  border-bottom: 2px solid #373737;
+  border-right: 2px solid #373737;
+  outline: 1px solid #000000;
+}
+
+body.minecraft-mode::-webkit-scrollbar-thumb:hover,
+.minecraft-mode ::-webkit-scrollbar-thumb:hover {
+  background: #8b8b8b;
+}
+
+/* Full Minecraft Background Texture & Global Theme Overrides */
+body.minecraft-mode {
+  --bg: #090a0f;
+  --bg-grid: rgba(255, 255, 255, 0.03);
+  --panel-bg: #11131a;
+  --panel-alt: #161822;
+  --panel-dark: #090a0f;
+  --border: #1e2230;
+  --border-strong: #2a2f42;
+  --border-dark: #000000;
+  --text-primary: #FFFFFF;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --accent-amber: #FFAA00;
+  --accent-amber-dark: #FFB000;
+  --accent-cyan: #55FFFF;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  background-color: #090a0f;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(255, 170, 0, 0.08) 0%, transparent 55%),
+    radial-gradient(circle at 80% 30%, rgba(85, 255, 255, 0.03) 0%, transparent 40%),
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  font-family: var(--font-sans) !important;
+  color: #FFFFFF;
+  letter-spacing: 0px;
+}
+
+/* Minecraft Global Card & Section Styling */
+body.minecraft-mode section {
+  background-color: transparent !important;
+  border-color: #1e2230 !important;
+  box-shadow: none;
+}
+
+body.minecraft-mode .hairline-border,
+body.minecraft-mode .hairline-border-t,
+body.minecraft-mode .hairline-border-b {
+  border-color: #1e2230 !important;
+}
+
+body.minecraft-mode .about-jump-image {
+  border: 2px solid #2a2f42;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+  background-color: #11131a;
+  border-radius: 6px;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+body.minecraft-mode input,
+body.minecraft-mode textarea,
+body.minecraft-mode select,
+body.minecraft-mode .spec-input,
+body.minecraft-mode .spec-textarea {
+  background-color: #161822 !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  border: 1px solid #2a2f42 !important;
+  border-radius: 4px !important;
+  padding: 10px 14px !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+body.minecraft-mode input:focus,
+body.minecraft-mode textarea:focus {
+  outline: 2px solid #FFAA00 !important;
+  border-color: #FFAA00 !important;
+}
+
+/* Clear, High-Legibility Typography System */
+body.minecraft-mode {
+  font-family: var(--font-sans) !important;
+}
+
+/* Headings: Clean, modern, bold, high-contrast, ultra-readable */
+body.minecraft-mode h1,
+body.minecraft-mode h2,
+body.minecraft-mode h3,
+body.minecraft-mode h4 {
+  font-family: var(--font-sans) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.25 !important;
+  text-shadow: none !important;
+}
+
+body.minecraft-mode h1 {
+  font-size: clamp(32px, 4.8vw, 52px) !important;
+  margin-bottom: 16px !important;
+}
+
+body.minecraft-mode h2 {
+  font-size: clamp(24px, 3.4vw, 36px) !important;
+  margin-bottom: 14px !important;
+}
+
+body.minecraft-mode h3 {
+  font-size: clamp(18px, 2.4vw, 24px) !important;
+  margin-bottom: 10px !important;
+}
+
+/* Retro pixel font ONLY for elements explicitly requiring pixel display */
+body.minecraft-mode .mc-font,
+body.minecraft-mode .mc-pixel-brand,
+body.minecraft-mode .minecraft-splash-text {
+  font-family: var(--mc-font) !important;
+  text-shadow: 2px 2px 0px #000000 !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* Technical Badges and Section Tags: Sharp, crisp JetBrains Mono */
+body.minecraft-mode .spec-section-header,
+body.minecraft-mode .mc-badge {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.1em !important;
+  color: #FFAA00 !important;
+  text-shadow: none !important;
+  text-transform: uppercase !important;
+  font-weight: 700 !important;
+}
+
+/* Paragraphs, descriptions, lists, table cells: Crisp, readable Inter */
+body.minecraft-mode p,
+body.minecraft-mode li,
+body.minecraft-mode td,
+body.minecraft-mode th,
+body.minecraft-mode label {
+  font-family: var(--font-sans) !important;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+  color: #CBD5E1 !important;
+  letter-spacing: normal !important;
+  text-shadow: none !important;
+}
+
+body.minecraft-mode p strong,
+body.minecraft-mode li strong {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+body.minecraft-mode span {
+  font-family: inherit;
+}
+
+body.minecraft-mode a {
+  font-family: inherit;
+  color: #55FFFF;
+  text-decoration: none;
+  transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+
+body.minecraft-mode a:hover {
+  color: #FFFF55 !important;
+  text-shadow: 0 0 8px rgba(255, 255, 85, 0.6) !important;
+}
+
+/* Authentic Minecraft Button */
+.mc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  background: linear-gradient(to bottom, #999999 0%, #737373 100%);
+  border: 2px solid #000000;
+  border-top: 2px solid #D5D5D5;
+  border-left: 2px solid #D5D5D5;
+  border-bottom: 2px solid #373737;
+  border-right: 2px solid #373737;
+  box-shadow: inset -2px -2px 0px #373737, inset 2px 2px 0px #D5D5D5, 0px 2px 0px #000000;
+  color: #FFFFFF;
+  font-family: var(--mc-font);
+  font-size: 11px;
+  line-height: 1.4;
+  text-shadow: 2px 2px 0px #222222;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+  transition: none;
+  image-rendering: pixelated;
+}
+
+.mc-button:hover {
+  background: linear-gradient(to bottom, #7B8DC5 0%, #58699E 100%);
+  color: #FFFFA0;
+  border-top-color: #A9B7E3;
+  border-left-color: #A9B7E3;
+  border-bottom-color: #2F3B66;
+  border-right-color: #2F3B66;
+  box-shadow: inset -2px -2px 0px #2F3B66, inset 2px 2px 0px #A9B7E3, 0px 2px 0px #000000;
+}
+
+.mc-button:active {
+  background: #555555;
+  border-top: 2px solid #222222;
+  border-left: 2px solid #222222;
+  border-bottom: 2px solid #888888;
+  border-right: 2px solid #888888;
+  box-shadow: inset 2px 2px 0px #222222;
+  transform: translateY(1px);
+}
+
+.mc-button-green {
+  background: linear-gradient(to bottom, #308a38 0%, #1c5e23 100%);
+  border-top-color: #55db61;
+  border-left-color: #55db61;
+  border-bottom-color: #0e3b12;
+  border-right-color: #0e3b12;
+  box-shadow: inset -2px -2px 0px #0e3b12, inset 2px 2px 0px #55db61, 0px 2px 0px #000000;
+}
+.mc-button-green:hover {
+  background: linear-gradient(to bottom, #44b84e 0%, #26802e 100%);
+  color: #FFFF55;
+}
+
+.mc-button-red {
+  background: linear-gradient(to bottom, #a32a2a 0%, #6e1717 100%);
+  border-top-color: #db5555;
+  border-left-color: #db5555;
+  border-bottom-color: #3b0e0e;
+  border-right-color: #3b0e0e;
+}
+
+/* Minecraft GUI Panel Container */
+.mc-panel {
+  background-color: #C6C6C6;
+  border: 3px solid #000000;
+  box-shadow: 
+    inset 3px 3px 0px #FFFFFF,
+    inset -3px -3px 0px #555555,
+    0px 6px 0px rgba(0, 0, 0, 0.45);
+  padding: 20px;
+  color: #222222;
+  font-family: var(--mc-font);
+  image-rendering: pixelated;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.mc-panel h1, .mc-panel h2, .mc-panel h3, .mc-panel h4 {
+  color: #2E2E2E !important;
+  text-shadow: 1px 1px 0px #FFFFFF !important;
+}
+
+.mc-panel p, .mc-panel span {
+  color: #3D3D3D;
+  text-shadow: none !important;
+}
+
+/* Dark Stone Inset Container / Well */
+.mc-well {
+  background-color: #8B8B8B;
+  border-top: 2px solid #373737;
+  border-left: 2px solid #373737;
+  border-bottom: 2px solid #FFFFFF;
+  border-right: 2px solid #FFFFFF;
+  box-shadow: inset 2px 2px 0px #222222;
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+/* Minecraft Item Slot Box */
+.mc-slot {
+  width: 44px;
+  height: 44px;
+  background-color: #8B8B8B;
+  border-top: 2px solid #373737;
+  border-left: 2px solid #373737;
+  border-bottom: 2px solid #FFFFFF;
+  border-right: 2px solid #FFFFFF;
+  box-shadow: inset 2px 2px 0px #222222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  user-select: none;
+}
+
+.mc-slot:hover {
+  background-color: #A3A3A3;
+}
+
+.mc-slot.active {
+  outline: 2px solid #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+/* Minecraft Floating Hotbar */
+.mc-hotbar-container {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.mc-hotbar {
+  display: flex;
+  background-color: #8F8F8F;
+  border: 3px solid #000000;
+  box-shadow: 
+    inset 2px 2px 0px #D5D5D5,
+    inset -2px -2px 0px #373737,
+    0px 8px 24px rgba(0, 0, 0, 0.85);
+  padding: 4px;
+  gap: 4px;
+  image-rendering: pixelated;
+}
+
+.mc-hotbar-slot {
+  width: 48px;
+  height: 48px;
+  background-color: #8B8B8B;
+  border-top: 2px solid #373737;
+  border-left: 2px solid #373737;
+  border-bottom: 2px solid #FFFFFF;
+  border-right: 2px solid #FFFFFF;
+  box-shadow: inset 2px 2px 0px #222222;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.08s ease;
+}
+
+.mc-hotbar-slot:hover {
+  background-color: #9E9E9E;
+  transform: translateY(-2px);
+}
+
+.mc-hotbar-slot.selected {
+  outline: 3px solid #FFFFFF;
+  outline-offset: -1px;
+  background-color: #A6A6A6;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+  transform: scale(1.06);
+  z-index: 2;
+}
+
+.mc-hotbar-key {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 8px;
+  color: #CCCCCC;
+  font-family: var(--mc-font);
+  text-shadow: 1px 1px 0px #000000;
+  pointer-events: none;
+}
+
+/* Minecraft HUD (Hearts, Hunger, XP Bar) */
+.mc-hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  gap: 16px;
+  image-rendering: pixelated;
+}
+
+.mc-hearts-container, .mc-hunger-container {
+  display: flex;
+  gap: 2px;
+}
+
+.mc-xp-container {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mc-xp-level {
+  font-family: var(--mc-font);
+  font-size: 13px;
+  color: #80FF20;
+  text-shadow: 
+    1.5px 1.5px 0px #000000, 
+    -1.5px -1.5px 0px #000000, 
+    1.5px -1.5px 0px #000000, 
+    -1.5px 1.5px 0px #000000;
+  margin-bottom: 2px;
+}
+
+.mc-xp-bar-track {
+  width: 100%;
+  height: 8px;
+  background-color: #000000;
+  border: 1px solid #111111;
+  position: relative;
+  overflow: hidden;
+}
+
+.mc-xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(to bottom, #80FF20 0%, #469611 100%);
+  box-shadow: inset 0px 1px 0px #AAFFAA;
+  transition: width 0.3s ease;
+}
+
+/* Minecraft Pulsing Yellow Splash Text */
+@keyframes mc-splash-anim {
+  0% {
+    transform: rotate(-16deg) scale(1);
+  }
+  50% {
+    transform: rotate(-16deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(-16deg) scale(1);
+  }
+}
+
+.mc-splash-text {
+  position: absolute;
+  color: #FFFF00;
+  font-family: var(--mc-font);
+  font-size: clamp(13px, 1.8vw, 19px);
+  text-shadow: 2px 2px 0px #3F3F00, 3px 3px 0px #000000;
+  animation: mc-splash-anim 1.4s ease-in-out infinite;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  z-index: 20;
+  text-align: center;
+}
+
+/* Minecraft Advancement Toast in Top Right */
+.mc-advancement-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #212121;
+  border: 3px solid #000000;
+  box-shadow: 
+    inset 2px 2px 0px #C6C6C6,
+    inset -2px -2px 0px #555555,
+    0px 8px 24px rgba(0, 0, 0, 0.9);
+  padding: 12px 18px;
+  image-rendering: pixelated;
+  animation: mc-slide-in 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes mc-slide-in {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.mc-advancement-banner {
+  color: #FFFF55;
+  font-family: var(--mc-font);
+  font-size: 10px;
+  text-shadow: 1px 1px 0px #3F3F00;
+  letter-spacing: 0.5px;
+}
+
+.mc-advancement-title {
+  color: #FFFFFF;
+  font-family: var(--mc-font);
+  font-size: 11px;
+  margin-top: 4px;
+  text-shadow: 1px 1px 0px #000000;
+}
+
+/* Minecraft Dark Stone Top/Bottom Bars */
+.mc-header-bar {
+  background: 
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23474747'/%3E%3Crect x='0' y='0' width='4' height='4' fill='%23363636'/%3E%3Crect x='8' y='0' width='4' height='4' fill='%235c5c5c'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%232b2b2b'/%3E%3Crect x='12' y='4' width='4' height='4' fill='%23363636'/%3E%3Crect x='0' y='8' width='4' height='4' fill='%235c5c5c'/%3E%3Crect x='8' y='8' width='4' height='4' fill='%232b2b2b'/%3E%3Crect x='4' y='12' width='4' height='4' fill='%23363636'/%3E%3Crect x='12' y='12' width='4' height='4' fill='%235c5c5c'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  border-bottom: 4px solid #000000;
+  box-shadow: 0px 4px 16px rgba(0,0,0,0.85);
+  image-rendering: pixelated;
+}
+
+/* Minecraft Wooden / Stone Sign Board style for Sections */
+.mc-sign {
+  background-color: #866043;
+  border: 4px solid #000000;
+  box-shadow: 
+    inset 3px 3px 0px #a47a57,
+    inset -3px -3px 0px #503723,
+    0 6px 16px rgba(0,0,0,0.6);
+  color: #FFFFFF;
+  padding: 16px;
+  font-family: var(--mc-font);
+}
+
+/* Railway Timeline Station Navigation & Powered Rail Track */
+.mc-station-pill:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.18);
+}
+
+.mc-station-pill:active {
+  transform: translateY(1px);
+}
+
+/* Generous UI Spacing across sections in Minecraft Mode (excluding full-bleed canvas timeline) */
+body.minecraft-mode section:not(#timeline) {
+  padding-top: clamp(80px, 10vh, 130px) !important;
+  padding-bottom: clamp(80px, 10vh, 130px) !important;
+}
+
+body.minecraft-mode section#timeline {
+  padding: 0 !important;
+}
+
+body.minecraft-mode .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: clamp(20px, 4vw, 48px);
+  padding-right: clamp(20px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+/* Strict Isolation: Admin & Mentor Portals are completely isolated from Minecraft styles */
+body:not(.minecraft-mode),
+.admin-layout,
+.mentor-layout,
+[class*="admin"],
+[class*="mentor"],
+.portal-page {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+

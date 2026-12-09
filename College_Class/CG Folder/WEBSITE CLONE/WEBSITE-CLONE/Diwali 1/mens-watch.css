@@ -1,0 +1,376 @@
+
+/* ==================
+    CSS STYLES (Fully Combined and Modified)
+================== */
+
+/* Basic Reset and Font */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f7;
+    color: #333;
+}
+
+/* New Overall Container */
+.overall-container {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* --- Banner Styles --- */
+.watch-banner {
+    display: flex; 
+    border-radius: 12px;
+    overflow: hidden; 
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    height: 300px; 
+    margin-bottom: 20px;
+}
+
+.banner-left-image {
+    flex-basis: 33%; 
+    flex-shrink: 0;
+}
+
+.banner-left-image img {
+    /* Use object-fit: cover to ensure the image covers the container while maintaining aspect ratio */
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+}
+
+.banner-right-content {
+    flex-basis: 67%; 
+    display: flex;
+    align-items: center;
+    justify-content: space-around; 
+    padding: 20px 40px; 
+    background-color: #d9a97c; 
+    position: relative;
+}
+
+.banner-right-content::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url('https://placehold.co/400x400/FFFFFF/CCCCCC?text=Faint+Watch+Dial'); /* Placeholder */
+    background-size: contain;
+    background-position: center 60%; 
+    background-repeat: no-repeat;
+    opacity: 0.1; 
+    z-index: 1; 
+}
+
+.banner-text {
+    position: relative;
+    z-index: 2; 
+    margin-right: 50px; 
+}
+
+.banner-text h1 {
+    font-family: 'Times New Roman', Times, serif; 
+    font-size: 6rem; 
+    color: #4a3a2a; 
+    margin: 0;
+}
+
+.banner-product-images {
+    display: flex;
+    gap: 20px; 
+    position: relative;
+    z-index: 2; 
+}
+
+.banner-product-images img {
+    max-width: 140px; 
+    height: auto;
+    display: block; 
+}
+/* --- End Banner Styles --- */
+
+/* --- Breadcrumbs & Count Styles --- */
+.breadcrumbs {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.breadcrumbs a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumbs span {
+    color: #111;
+    font-weight: bold;
+}
+
+.product-count {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+/* --- End Breadcrumbs & Count Styles --- */
+
+
+/* --- Product Listing Page Styles --- */
+.page-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start; 
+}
+
+/* Filters Sidebar */
+.filters-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background-color: #ffffff;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto; 
+    position: sticky; 
+    top: 20px; 
+}
+
+.filters-sidebar::-webkit-scrollbar { width: 8px; }
+.filters-sidebar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+.filters-sidebar::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+.filters-sidebar::-webkit-scrollbar-thumb:hover { background: #aaa; }
+
+.filter-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e0e0e0; padding-bottom: 10px; margin-bottom: 20px; }
+.filter-header h3 { margin: 0; }
+.clear-all { font-size: 0.9em; color: #007bff; text-decoration: none; }
+.filter-section { margin-bottom: 25px; }
+.filter-section:last-child { margin-bottom: 0; }
+.filter-section h4 { margin: 0 0 15px 0; font-size: 1em; font-weight: 600; }
+
+.price-slider-placeholder { height: 4px; background-color: #007bff; margin-bottom: 10px; position: relative; background-color: #ddd; }
+.price-slider-placeholder::before, .price-slider-placeholder::after { content: ''; position: absolute; width: 16px; height: 16px; background-color: #007bff; border-radius: 50%; top: -6px; cursor: pointer; }
+.price-slider-placeholder::before { left: 0; }
+.price-slider-placeholder::after { right: 0; }
+.price-inputs { display: flex; justify-content: space-between; align-items: center; }
+.price-inputs input { width: 80px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; text-align: center; }
+
+.filter-list { list-style: none; padding: 0; margin: 0; }
+.filter-list li { margin-bottom: 10px; }
+.filter-list label { margin-left: 8px; font-size: 0.9em; cursor: pointer; }
+.more-link { font-size: 0.9em; color: #007bff; text-decoration: none; font-weight: 600; display: block; margin-top: 10px; }
+
+/* Main Content */
+.product-content { flex-grow: 1; }
+.content-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.main-content-header { background-color: #f0f5f0; padding: 10px 20px; border-radius: 8px; }
+.header-left { display: flex; align-items: center; gap: 20px; }
+.content-header h2 { font-size: 1.2em; margin: 0; font-weight: 600; }
+.carousel-nav button { width: 30px; height: 30px; border: 1px solid #ccc; background-color: #fff; border-radius: 50%; cursor: pointer; font-size: 1.2em; line-height: 1; }
+.sort-by label { font-size: 0.9em; margin-right: 8px; }
+.sort-by select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; background-color: #fff; }
+
+.recommend-section { background-color: #f0f5f0; padding: 20px; border-radius: 8px; margin-top: 30px; margin-bottom: 20px; }
+
+/* Product Grid */
+.product-grid { display: grid; gap: 20px; }
+
+/* FIX APPLIED HERE: Sets exactly 4 columns */
+.main-product-grid { 
+    grid-template-columns: repeat(4, 1fr); 
+} 
+
+.recommend-product-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } 
+
+/* Product Card */
+.product-card { background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; transition: box-shadow 0.3s ease; display: flex; flex-direction: column; }
+.product-card:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+.product-image-container { position: relative; background-color: #f0f0f0; }
+.product-image-container img { 
+    width: 100%; 
+    /* Ensures images are responsive and scale down */
+    max-width: 100%; 
+    height: auto; 
+    display: block; 
+} 
+.bestseller-tag { position: absolute; top: 10px; left: 10px; background-color: #d9534f; color: white; padding: 4px 8px; font-size: 0.75em; font-weight: 600; border-radius: 4px; }
+.wishlist-icon { position: absolute; top: 10px; right: 10px; font-size: 24px; color: #555; background-color: rgba(255, 255, 255, 0.7); border-radius: 50%; padding: 4px; cursor: pointer; }
+.wishlist-icon:hover { color: #d9534f; }
+.product-info { padding: 15px; flex-grow: 1; }
+.info-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; min-height: 25px; }
+.product-rating { display: inline-block; align-items: center; background-color: #f0f0f0; font-size: 0.8em; padding: 4px 8px; border-radius: 4px; font-weight: 600; }
+.product-colors { font-size: 0.8em; color: #555; background-color: #f0f0f0; padding: 4px 8px; border-radius: 4px; }
+.product-name { 
+    font-size: 0.9em; 
+    font-weight: 500; 
+    color: #444; 
+    margin: 0 0 10px 0; 
+    /* Remove single-line restrictions on smaller screens if necessary, but keeping for now */
+    /* white-space: nowrap; overflow: hidden; text-overflow: ellipsis; */
+    /* Instead, allow wrapping for responsiveness: */
+    white-space: normal; 
+    overflow: visible; 
+    text-overflow: clip;
+}
+.product-price { font-size: 1.1em; font-weight: 600; display: flex; align-items: center; flex-wrap: wrap; }
+.current-price { color: #333; }
+.original-price { font-size: 0.8em; color: #999; text-decoration: line-through; margin-left: 8px; }
+.discount { font-size: 0.8em; color: #d9534f; font-weight: 600; margin-left: 8px; }
+.view-similar-btn { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 12px; text-align: center; background-color: #f0f5fa; border-top: 1px solid #e0e0e0; color: #007bff; font-weight: 600; text-decoration: none; transition: background-color 0.2s; margin-top: auto; }
+.view-similar-btn:hover { background-color: #e0eaf5; }
+/* --- End Product Listing Page Styles --- */
+
+/* ==================================
+    RESPONSIVENESS (Media Queries)
+================================== */
+
+/* --- TABLET LAYOUT (Max-width 1024px) --- */
+@media screen and (max-width: 1024px) {
+    body {
+        /* Reduce padding slightly */
+        padding: 15px; 
+    }
+
+    /* Banner: Reduce the large font size and make the image section a bit smaller */
+    .watch-banner {
+        height: 250px;
+    }
+
+    .banner-text h1 {
+        font-size: 4rem; /* Smaller font on tablets */
+    }
+
+    .banner-left-image {
+        flex-basis: 30%; 
+    }
+    .banner-right-content {
+        flex-basis: 70%;
+        padding: 20px;
+    }
+
+    /* Filters and Content: Keep the sidebar/main content layout, but adjust grid to 3 columns */
+    .filters-sidebar {
+        width: 220px; /* Slightly narrower sidebar */
+    }
+
+    /* Change the main product grid to 3 columns */
+    .main-product-grid { 
+        grid-template-columns: repeat(3, 1fr); 
+    } 
+}
+
+/* --- MOBILE LAYOUT (Max-width 768px) --- */
+@media screen and (max-width: 768px) {
+    body {
+        /* Minimal padding for mobile screens */
+        padding: 10px; 
+    }
+
+    /* Banner: Stack content vertically and hide the secondary product images */
+    .watch-banner {
+        height: auto; /* Allow height to adjust */
+        flex-direction: column; /* Stack image and content */
+    }
+    
+    .banner-left-image,
+    .banner-right-content {
+        flex-basis: 100%; /* Full width for stacked elements */
+        padding: 20px 15px; /* Adjust padding */
+    }
+
+    .banner-left-image img {
+        height: 200px; /* Set a max height for the banner image on mobile */
+    }
+    
+    .banner-text h1 {
+        font-size: 3rem; /* Even smaller font on phones */
+    }
+
+    .banner-product-images {
+        display: none; /* Hide product images on mobile for simplicity */
+    }
+    
+    /* Filters and Content: Stack the sidebar and main content vertically */
+    .page-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* Filter Sidebar: Make it full width and turn off sticky/scrolling for better mobile interaction. 
+       A filter button (usually implemented with JavaScript) would typically toggle this view. */
+    .filters-sidebar {
+        width: 100%;
+        position: static;
+        max-height: none; 
+        overflow-y: visible;
+        margin-bottom: 10px;
+    }
+
+    /* Content Header: Ensure sort and header don't overlap */
+    .content-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    /* Product Grids: Change to a 2-column layout for phones */
+    .main-product-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+    } 
+
+    .recommend-product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Product Card adjustments for smaller screens */
+    .product-info {
+        padding: 10px; /* Reduce padding */
+    }
+
+    .info-top-row {
+        /* Allow rating and colors to wrap if they can't fit */
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        margin-bottom: 5px;
+    }
+    
+    .product-rating, .product-colors {
+        font-size: 0.7em;
+    }
+    
+    .product-name {
+        font-size: 0.8em;
+    }
+    
+    .product-price {
+        font-size: 1em;
+    }
+}
+
+/* --- SMALL MOBILE LAYOUT (Max-width 480px) --- */
+@media screen and (max-width: 480px) {
+    /* Product Grid: Switch to a single-column layout for very small phones */
+    .main-product-grid { 
+        grid-template-columns: 1fr; 
+    } 
+
+    .recommend-product-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Hide some less critical elements to save space */
+    .product-count {
+        font-size: 1.1rem;
+    }
+    
+    .banner-text h1 {
+        font-size: 2.5rem;
+    }
+}

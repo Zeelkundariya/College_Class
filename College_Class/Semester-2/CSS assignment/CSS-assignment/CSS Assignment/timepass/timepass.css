@@ -1,0 +1,172 @@
+/* CSS Variables for easy theming */
+:root {
+  --primary: #1e88e5;
+  --accent: #ffa86d;
+  --text-dark: #222;
+  --text-light: #fff;
+}
+
+/* 1. Base / Body */
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f5f5f5;
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* 2. Card Base */
+.card {
+  padding: 1rem;
+  border-radius: 10px;
+  min-height: 140px;
+  color: var(--text-light);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+/* 3. Solid Color Card */
+.card.solid {
+  background-color: var(--primary);
+}
+
+.card.solid .card-title {
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+/* 4. Linear Gradient Card */
+.card.linear {
+  background: linear-gradient(90deg, var(--accent), #ff5229);
+}
+
+.card.linear::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 0;
+}
+
+.card.linear * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 5. Radial Gradient Card */
+.card.radial {
+  background: radial-gradient(circle at left, #0184fd, #012a6d);
+}
+
+.card.radial::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 0;
+}
+
+.card.radial * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 6. Background Image Demo */
+.bg-demo {
+  background-image: url('http://codingtita.com/wp-content/uploads/placeholder-800x.png');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  padding: 2rem;
+  color: var(--text-light);
+  position: relative;
+}
+
+.bg-demo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+.bg-demo * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 7. Cover vs Contain Comparison */
+.bg-compare {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.bg-compare .cover,
+.bg-compare .contain {
+  flex: 1 1 45%;
+  min-height: 200px;
+  background-image: url('http://codingtita.com/wp-content/uploads/placeholder-800x.png');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.bg-compare .cover {
+  background-size: cover;
+}
+
+.bg-compare .contain {
+  background-size: contain;
+}
+
+/* 8. Parallax Demo */
+.parallax {
+  background-image: url('http://codingtita.com/wp-content/uploads/placeholder-800x.png');
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  min-height: 220px;
+  padding: 2rem;
+  color: var(--text-light);
+}
+
+/* 9. Overlay Readability (already handled above with ::before/::after) */
+
+/* 10. Responsiveness */
+@media (max-width: 720px) {
+  .bg-compare {
+    flex-direction: column;
+  }
+
+  .card {
+    padding: 0.75rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* 11. Dark Mode (optional) */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #121212;
+    color: #eee;
+  }
+
+  .card {
+    color: #eee;
+  }
+
+  .card.solid {
+    background-color: #0d47a1;
+  }
+}

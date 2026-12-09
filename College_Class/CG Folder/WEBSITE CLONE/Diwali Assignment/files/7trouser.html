@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Trousers Product Gallery</title>
+    <style>
+        /* --- GLOBAL STYLES --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f8f8f8;
+        }
+
+        /* --- GALLERY LAYOUT (FLEXBOX) --- */
+        .product-gallery {
+            /* Ensures items display in a row and wrap on smaller screens */
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: flex-start;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* --- INDIVIDUAL PRODUCT CARD --- */
+        .product-card {
+            /* Sets a flexible base width for responsiveness */
+            flex: 1 1 220px; 
+            max-width: 280px;
+            text-align: left;
+            overflow: hidden;
+            background-color: white; 
+        }
+
+        /* --- IMAGE & WISHLIST CONTAINER --- */
+        .product-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- WISHLIST BUTTON (HEART ICON) --- */
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            font-size: 18px;
+            line-height: 1;
+            color: #ccc;
+            z-index: 10; /* Ensures button is clickable */
+        }
+
+        /* --- PRODUCT TEXT DETAILS --- */
+        .product-details {
+            padding-top: 10px;
+            padding-bottom: 5px; /* Added padding for space below swatches */
+            padding-left: 5px; /* Added minimal left padding for text alignment */
+        }
+
+        .product-name {
+            font-size: 15px;
+            color: #333;
+            margin: 0 0 4px 0;
+            line-height: 1.2;
+        }
+
+        .product-price {
+            font-weight: bold;
+            font-size: 16px;
+            color: #000;
+            margin: 0 0 6px 0;
+        }
+        
+        .product-price .original-price {
+            text-decoration: line-through;
+            font-weight: normal;
+            color: #888;
+            margin-right: 5px;
+            font-size: 14px;
+        }
+
+        /* --- COLOR SWATCHES --- */
+        .color-options {
+            display: flex;
+            gap: 4px;
+            margin-top: 5px;
+        }
+
+        .color-swatch {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+        
+        /* Specific colors based on the image */
+        .color-swatch.navy { background-color: #000080; }
+        .color-swatch.black { background-color: black; }
+        .color-swatch.green { background-color: #355e3b; }
+        .color-swatch.light-grey { background-color: #d3d3d3; }
+        .color-swatch.pink { background-color: #ffc0cb; }
+        .color-swatch.dark-grey { background-color: #a9a9a9; }
+        
+        /* Styles for the selected/active color swatch */
+        .color-swatch.selected {
+            border: 2px solid black;
+            padding: 1px;
+            box-shadow: 0 0 0 1px white; 
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="product-gallery">
+
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="path/to/image_1.jpg" alt="Light Grey Slim Fit Chinos" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Light Grey Slim Fit Chinos</p>
+            <p class="product-price"><span class="original-price">₹1699</span>₹1599</p>
+            <div class="color-options">
+                <span class="color-swatch navy"></span>
+                <span class="color-swatch black selected"></span>
+                <span class="color-swatch green"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="path/to/image_2.jpg" alt="Slim Fit Stretch Pleated Trousers (Pink)" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Slim Fit Stretch Pleated Trousers</p>
+            <p class="product-price">₹1699</p>
+            </div>
+    </div>
+    
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="path/to/image_3.jpg" alt="Comfort Fit Stretch Core Lab Pants (Mint Green)" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Comfort Fit Stretch Core Lab Pants</p>
+            <p class="product-price">₹1799</p>
+            </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="path/to/image_4.jpg" alt="Pleated Regular Fit Gurkha Trousers (Navy)" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Pleated Regular Fit Gurkha Trousers</p>
+            <p class="product-price"><span class="original-price">₹1799</span>₹1599</p>
+            </div>
+    </div>
+    
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="path/to/image_5.jpg" alt="Regular Fit Stretch Trousers (Dark Grey Tweed)" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Regular Fit Stretch Trousers</p>
+            <p class="product-price"><span class="original-price">₹1799</span>₹1599</p>
+            <div class="color-options">
+                <span class="color-swatch dark-grey selected"></span>
+                <span class="color-swatch light-grey"></span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

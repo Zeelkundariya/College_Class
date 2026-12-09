@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combined Snitch Menu and Footer (Responsive)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* =======================================
+           GENERAL & BODY STYLES
+           ======================================= */
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #ffffff; 
+        }
+
+        /* =======================================
+           MENU SECTION STYLES (With Responsive Grid)
+           ============== ========================= */
+        .shopping-menu {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: #ffffff;
+        }
+
+        .shopping-menu h2 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .section h3 {
+            font-size: 14px;
+            color: #000;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .link-item {
+            font-size: 15px;
+            color: #555;
+            text-decoration: none;
+            display: block;
+            padding: 4px 0;
+            line-height: 1.4;
+        }
+        
+        /* --- TOP CATEGORIES Layout (Responsive Grid) --- */
+        .category-list {
+            /* Changed from Flexbox to Grid for cleaner responsive columns */
+            display: grid; 
+            /* On desktop, create 6 columns */
+            grid-template-columns: repeat(6, 1fr); 
+            gap: 50px 20px; 
+        }
+
+        .category-list ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        /* --- POPULAR SEARCHES Layout --- */
+        .search-grid {
+            display: grid;
+            /* 6 columns on desktop, adapts down to 150px min width */
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+            gap: 5px 10px;
+        }
+
+        /* --- MOST POPULAR ACCESSORIES Layout --- */
+        .accessory-grid {
+            display: grid;
+            /* 4 columns on desktop, adapts down to 180px min width */
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 5px 10px;
+        }
+
+        /* =======================================
+           FOOTER SECTION STYLES (Responsive)
+           ======================================= */
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+            background-color: #f8f0ec; 
+        }
+
+        /* --- Company Links Row --- */
+        .links-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap; /* Allows links to wrap on small screens */
+            padding-top: 10px;
+        }
+
+        .links-row a {
+            font-size: 14px;
+            color: #555;
+            text-decoration: none;
+            margin: 5px 15px; /* Reduced side margins for better mobile spacing */
+            white-space: nowrap;
+        }
+        
+        .company-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #000;
+            text-transform: uppercase;
+            /* Using a large margin to push links away on large screens */
+            margin-right: 50px; 
+            text-align: left;
+        }
+        
+        .company-label a {
+            display: block; /* Ensures About Us is below COMPANY */
+            padding: 0;
+            margin: 0;
+        }
+
+        .about-us {
+            margin-right: 50px !important;
+            margin-left: 0 !important;
+        }
+
+        /* --- Social Icons --- */
+        .social-icons {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .social-icons a {
+            margin: 0 12px;
+            color: #fff; 
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            border-radius: 50%;
+            display: inline-block;
+            font-size: 14px;
+            background-color: #a0522d; 
+        }
+
+        /* --- App Download --- */
+        .app-download h4 {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        .app-links a {
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        .app-links img {
+            height: 40px; 
+            vertical-align: middle;
+        }
+
+        /* =======================================
+           MEDIA QUERIES (Responsiveness)
+           ======================================= */
+
+        /* Responsive changes for Menu on small screens (Tablet/Mobile) */
+        @media (max-width: 900px) {
+            /* Adjust TOP CATEGORIES from 6 columns down to 3 */
+            .category-list {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 30px 15px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            /* Adjust TOP CATEGORIES down to 2 columns on very small screens */
+            .category-list {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px 10px;
+            }
+
+             /* Adjust Popular Searches grid to fewer columns on mobile */
+            .search-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); 
+            }
+            
+            /* Adjust Accessories grid to fewer columns on mobile */
+            .accessory-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+            }
+        }
+
+        /* Responsive changes for Footer on small screens (Mobile) */
+        @media (max-width: 768px) {
+            
+            .links-row {
+                /* Center-align links and allow wrapping */
+                justify-content: center;
+                flex-direction: column;
+                align-items: center; 
+            }
+            
+            .links-row a {
+                /* Full width and centered text for better stacking */
+                width: 100%;
+                text-align: center;
+                margin: 5px 0;
+            }
+            
+            .company-label {
+                /* Ensure company label aligns center-top */
+                text-align: center; 
+                margin-right: 0; /* Remove desktop margin */
+                margin-bottom: 10px;
+                width: 100%;
+            }
+            
+            .company-label h4 {
+                margin-bottom: 5px;
+            }
+
+            .about-us {
+                /* Reset link-item padding for cleaner stacking */
+                padding: 0; 
+                margin-right: 0 !important;
+            }
+            
+            .social-icons, .app-download {
+                margin: 20px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="shopping-menu">
+    <h2>More about shopping At Snitch for men</h2>
+
+    <div class="section top-categories">
+        <h3>TOP CATEGORIES</h3>
+        <div class="category-list">
+            <ul>
+                <li><a href="#" class="link-item">T-shirts</a></li>
+                <li><a href="#" class="link-item">Sweaters</a></li>
+                <li><a href="#" class="link-item">Cargo Pants</a></li>
+                <li><a href="#" class="link-item">Night Suit & Pyjamas</a></li>
+            </ul>
+            <ul>
+                <li><a href="#" class="link-item">Shirts</a></li>
+                <li><a href="#" class="link-item">Bags</a></li>
+                <li><a href="#" class="link-item">Chinos</a></li>
+                <li><a href="#" class="link-item">Overshirt</a></li>
+            </ul>
+            <ul>
+                <li><a href="#" class="link-item">Joggers</a></li>
+                <li><a href="#" class="link-item">Accessories</a></li>
+                <li><a href="#" class="link-item">Co-ords</a></li>
+                <li><a href="#" class="link-item">Perfumes</a></li>
+            </ul>
+            <ul>
+                <li><a href="#" class="link-item">Shorts</a></li>
+                <li><a href="#" class="link-item">Belts</a></li>
+                <li><a href="#" class="link-item">Hoodies</a></li>
+                <li><a href="#" class="link-item">Shoes</a></li>
+            </ul>
+            <ul>
+                <li><a href="#" class="link-item">Trousers</a></li>
+                <li><a href="#" class="link-item">Blazers</a></li>
+                <li><a href="#" class="link-item">Jackets</a></li>
+                <li><a href="#" class="link-item">Sunglasses</a></li>
+            </ul>
+            <ul>
+                <li><a href="#" class="link-item">Sweatshirts & Hoodies</a></li>
+                <li><a href="#" class="link-item">Boxers</a></li>
+                <li><a href="#" class="link-item">Jeans</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section popular-searches">
+        <h3>POPULAR SEARCHES</h3>
+        <div class="search-grid">
+            <a href="#" class="link-item">shirts for men</a>
+            <a href="#" class="link-item">jackets for men</a>
+            <a href="#" class="link-item">t-shirts for men</a>
+            <a href="#" class="link-item">cargo</a>
+            <a href="#" class="link-item">baggy jeans</a>
+            <a href="#" class="link-item">mens jeans</a>
+            <a href="#" class="link-item">polo t-shirts</a>
+            <a href="#" class="link-item">hoodie</a>
+            <a href="#" class="link-item">joggers for men</a>
+            <a href="#" class="link-item">baggy jeans mens</a>
+            <a href="#" class="link-item">straight fit jeans</a>
+            <a href="#" class="link-item">printed shirts for men</a>
+            <a href="#" class="link-item">varsity jacket</a>
+            <a href="#" class="link-item">formal pants for men</a>
+            <a href="#" class="link-item">polo t-shirts for men</a>
+            <a href="#" class="link-item">formal trousers for men</a>
+            <a href="#" class="link-item">sweatshirt</a>
+            <a href="#" class="link-item">white shirt for men</a>
+            <a href="#" class="link-item">black shirt</a>
+            <a href="#" class="link-item">korean pants</a>
+            <a href="#" class="link-item">baggy pants</a>
+            <a href="#" class="link-item">trousers for men</a>
+            <a href="#" class="link-item">cargo jeans</a>
+            <a href="#" class="link-item">oversized shirt</a>
+            <a href="#" class="link-item">denim</a>
+            <a href="#" class="link-item">linen pants</a>
+            <a href="#" class="link-item">crochet shirt</a>
+            <a href="#" class="link-item">old money outfits</a>
+            <a href="#" class="link-item">branded shirts for men</a>
+            <a href="#" class="link-item">boutiques near me</a>
+            <a href="#" class="link-item">check shirt for men</a>
+            <a href="#" class="link-item">casual shirts for men</a>
+            <a href="#" class="link-item">chinos for men</a>
+            <a href="#" class="link-item">formal shirts for men</a>
+            <a href="#" class="link-item">printed shirts</a>
+            <a href="#" class="link-item">mens tshirt</a>
+            <a href="#" class="link-item">linen shirt</a>
+            <a href="#" class="link-item">denim jeans</a>
+            <a href="#" class="link-item">baggy pants men</a>
+            <a href="#" class="link-item">varsity jacket mens</a>
+            <a href="#" class="link-item">block t-shirt men</a>
+            <a href="#" class="link-item">club wear for men</a>
+        </div>
+    </div>
+    
+    <div class="section popular-accessories">
+        <h3>MOST POPULAR ACCESSORIES</h3>
+        <div class="accessory-grid">
+            <a href="#" class="link-item">Ravenwood Braided Bracelet</a>
+            <a href="#" class="link-item">EternaWrap Black Bracelet</a>
+            <a href="#" class="link-item">Obsidian Blue Braided Bracelet</a>
+            <a href="#" class="link-item">Rustic Revolve Brown Braided Bracelet</a>
+
+            <a href="#" class="link-item">Divine Skull Cross Chain</a>
+            <a href="#" class="link-item">Bar of Luxe Chain</a>
+            <a href="#" class="link-item">Rogue Bullet Pendent</a>
+            <a href="#" class="link-item">Pirate's Anchor Steel Chain</a>
+            
+            <a href="#" class="link-item">Debonair Black Bracelet</a>
+            <a href="#" class="link-item">Solid Block SS Chain</a>
+            <a href="#" class="link-item">Hyphenated Weave Braided Bracelet</a>
+            <a href="#" class="link-item">Metal Block Trio Bracelet</a>
+            
+            <a href="#" class="link-item">Abstract Trio Metal Bracelet</a>
+            <a href="#" class="link-item">Rattle Square Chain</a>
+            <a href="#" class="link-item">Blacksmith Nail Braided Bracelet</a>
+            <a href="#" class="link-item">Duo Gold & Silver SS Chain</a>
+            
+            <a href="#" class="link-item">Waver Wrap Black Bracelet</a>
+            <a href="#" class="link-item">Mafia SS Chain</a>
+            <a href="#" class="link-item">Nob Nail Edge Braided Bracelet</a>
+            <a href="#" class="link-item">Hexa Beads Bracelet</a>
+            
+            <a href="#" class="link-item">Bold Swirl Bracelet</a>
+            <a href="#" class="link-item">Grey Cuboid SS Chain</a>
+            <a href="#" class="link-item">Midnight Eclipse Braided Bracelet</a>
+            <a href="#" class="link-item">Black Cuboid SS Chain</a>
+            
+            <a href="#" class="link-item">Wavecrest Dollar Brown Bracelet</a>
+        </div>
+    </div>
+</div>
+
+<hr>
+
+<footer class="footer-container">
+
+    <div class="company-info links-row">
+        <div class="company-label">
+            <h4>COMPANY</h4>
+            <a href="#" class="link-item about-us">About Us</a>
+        </div>
+        
+        <a href="#" class="link-item">Privacy Policy</a>
+        <a href="#" class="link-item">Terms & Conditions</a>
+        <a href="#" class="link-item">Return/Exchange Policy</a>
+        <a href="#" class="link-item">Contact Us</a>
+        <a href="#" class="link-item">Sitemap</a>
+    </div>
+    
+    <div class="social-icons">
+        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-google"></i></a>
+    </div>
+
+    <div class="app-download">
+        <h4>DOWNLOAD APP</h4>
+        <div class="app-links">
+            <a href="#" target="_blank">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on the App Store">
+            </a>
+            <a href="#" target="_blank">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play">
+            </a>
+        </div>
+    </div>
+
+</footer>
+
+</body>
+</html>

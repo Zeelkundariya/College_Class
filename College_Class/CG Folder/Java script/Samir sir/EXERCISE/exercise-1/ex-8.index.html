@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Background Color</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding-top: 50px;
+            transition: background-color 0.5s ease; 
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+        }
+
+        #btn-red { background-color: #ff4444; }
+        #btn-green { background-color: #44cc44; }
+        #btn-blue { background-color: #4444cc; }
+
+        button:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Pick a Background Color</h1>
+
+    <button id="btn-red">Red</button>
+    <button id="btn-green">Green</button>
+    <button id="btn-blue">Blue</button>
+    <button id="btn-reset" style="background-color: #333;">Reset</button>
+
+    <script>
+        const redBtn = document.getElementById('btn-red');
+        const greenBtn = document.getElementById('btn-green');
+        const blueBtn = document.getElementById('btn-blue');
+        const resetBtn = document.getElementById('btn-reset');
+
+        function changeColor(color) {
+            document.body.style.backgroundColor = color;
+        }
+
+        redBtn.addEventListener('click', function() {
+            changeColor('red');
+        });
+
+        greenBtn.addEventListener('click', function() {
+            changeColor('green');
+        });
+
+        blueBtn.addEventListener('click', function() {
+            changeColor('blue');
+        });
+        
+        resetBtn.addEventListener('click', function() {
+            changeColor('white');
+        });
+    </script>
+
+</body>
+</html>

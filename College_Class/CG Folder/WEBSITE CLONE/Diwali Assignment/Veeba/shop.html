@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veeba Product Categories</title>
+    <style>
+        /* --- General Setup --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #e9f0f9; /* Light blue/grey background to match the image */
+        }
+        
+        /* Main Container for the entire section */
+        .category-section {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px; 
+            margin: 0 auto;
+            background-color: white; /* Simulate the product area being a card on a lighter page */
+            padding: 30px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- 1. Product Grid (Scrollable Area) --- */
+        .product-scroll-container {
+            flex-grow: 1;
+            /* Creates the scrollable space */
+            overflow-x: auto; 
+            overflow-y: hidden;
+            white-space: nowrap; /* Ensures all items stay on one row */
+            padding-bottom: 20px; /* Space for the scrollbar */
+            padding-left: 30px; 
+        }
+
+        /* Customize Scrollbar (Webkit browsers) */
+        .product-scroll-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        .product-scroll-container::-webkit-scrollbar-thumb {
+            background-color: #a0a0a0; /* Grey scrollbar color */
+            border-radius: 4px;
+        }
+        .product-scroll-container::-webkit-scrollbar-track {
+            background-color: #f0f0f0;
+        }
+
+        .category-grid {
+            display: inline-flex; /* Allows grid items to align horizontally inside scrollable container */
+            flex-wrap: wrap; 
+            gap: 20px; /* Vertical spacing between rows */
+        }
+
+        .category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 120px; /* Fixed width for each product column */
+            margin-right: 20px; /* Horizontal spacing between columns */
+            cursor: pointer;
+        }
+
+        .product-image-wrapper {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #f0f8ff; /* Light blue/white ring color */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+            box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.5); /* Simulates outer glow/border */
+        }
+        
+        /* Styling for HTML Image Tag */
+        .product-img {
+            width: 80px; 
+            height: 80px;
+            object-fit: contain; 
+            /* Placeholder styling to differentiate products */
+            background-color: #ccc;
+            border-radius: 50%; 
+            padding: 5px;
+        }
+
+        .category-name {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.2;
+            white-space: normal;
+        }
+
+        /* --- 2. Promotional Sidebar (Fixed width) --- */
+        .promo-sidebar {
+            width: 300px;
+            padding: 0 30px;
+            border-left: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .promo-image {
+            max-width: 100%;
+            height: 250px; /* Fixed height for consistency */
+            margin-bottom: 15px;
+            border-radius: 5px;
+            overflow: hidden; /* Ensures image respects border-radius */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Styling for the actual image inside the promo-image container */
+        .promo-actual-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image fills the container, cropping if necessary */
+            border-radius: 5px; /* Apply border-radius to the image itself */
+        }
+
+        .promo-text {
+            font-size: 18px;
+            font-weight: 500;
+            color: #3b3a69; /* Dark blue text color */
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .shop-button {
+            background-color: #3b3a69; /* Dark blue button */
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="category-section">
+        
+        <div class="product-scroll-container">
+            <div class="category-grid">
+                
+                <div class="category-item">
+                    <div class="product-image-wrapper">
+                        <img class="product-img" src="mayonnaise_url.png" alt="Mayonnaise" style="background-color: #fff;">
+                    </div>
+                    <span class="category-name">Mayonnaise</span>
+                </div>
+                <div class="category-item">
+                    <div class="product-image-wrapper">
+                        <img class="product-img" src="ketchup_url.png" alt="Ketchup" style="background-color: #fff;">
+                    </div>
+                    <span class="category-name">Ketchup</span>
+                </div>
+                <div class="category-item">
+                    <div class="product-image-wrapper">
+                        <img class="product-img" src="sandwich_spreads_url.png" alt="Sandwich Spreads" style="background-color: #fff;">
+                    </div>
+                    <span class="category-name">Sandwich<br>Spreads</span>
+                </div>
+                <div class="category-item">
+                    <div class="product-image-wrapper">
+                        <img class="product-img" src="dressings_url.png" alt="Dressings" style="background-color: #fff;">
+                    </div>
+                    <span class="category-name">Dressings</span>
+                </div>
+                <div class="category-item">
+                    <div class="product-image-wrapper">
+                        <img class="product-img" src="dips_url.png" alt="Dips" style="background-color: #fff;">
+                    </div>
+                    <span class="category-name">Dips</span>
+                </div>
+                <div class="category-item">
+                    <div class="product-image-wrapper">
+                        <img class="product-img" src="italian_sauces_url.png" alt="Italian Sauces" style="background-color: #fff;">
+                    </div>
+                    <span class="category-name">Italian Sauces</span>
+                </div>
+
+                <div class="category-item">
+                    <div class="product-image-wrapper">
+                        <img class="product-img" src="sweet_toppings_url.png" alt="Sweet Toppings" style="background-color: #fff;">
+                    </div>
+                    <span class="category-name">Sweet Toppings</span>
+                </div>
+                <div class="category-item">
+                    <div class="product-image-wrapper">
+                        <img class="product-img" src="peanut_butter_url.png" alt="Peanut Butter" style="background-color: #fff;">
+                    </div>
+                    <span class="category-name">Peanut Butter</span>
+                </div>
+                <div class="category-item">
+                    <div class="product-image-wrapper">
+                        <img class="product-img" src="hot_sauces_url.png" alt="Hot Sauces" style="background-color: #fff;">
+                    </div>
+                    <span class="category-name">Hot Sauces</span>
+                </div>
+                <div class="category-item">
+                    <div class="product-image-wrapper">
+                        <img class="product-img" src="combos_url.png" alt="Combos" style="background-color: #fff;">
+                    </div>
+                    <span class="category-name">Combos</span>
+                </div>
+                <div class="category-item">
+                    <div class="product-image-wrapper">
+                        <img class="product-img" src="korean_url.png" alt="Korean" style="background-color: #fff;">
+                    </div>
+                    <span class="category-name">Korean</span>
+                </div>
+                <div class="category-item">
+                    <div class="product-image-wrapper">
+                        <img class="product-img" src="noodles_sauces_url.png" alt="Noodles & Sauces" style="background-color: #fff;">
+                    </div>
+                    <span class="category-name">Noodles &<br>Sauces</span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="promo-sidebar">
+            <div class="promo-image">
+                <img class="promo-actual-image" src="promo_image_url.png" alt="Discover our Range of Sauces, Spreads & Dressings">
+            </div>
+            
+            <p class="promo-text">
+                **Discover our Range of<br>Sauces, Spreads & Dressings**
+            </p>
+            
+            <a href="#" class="shop-button">
+                Shop by Category
+            </a>
+        </div>
+
+    </div>
+</body>
+</html>

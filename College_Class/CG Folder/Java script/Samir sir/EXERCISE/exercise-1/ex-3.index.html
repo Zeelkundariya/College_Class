@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercise 3: Show/Hide Toggle</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        
+        #text {
+            background-color: #e0f7fa;
+            padding: 15px;
+            border-left: 5px solid #00bcd4;
+            margin-bottom: 15px;
+        }
+
+        button { padding: 10px 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <p id="text">Mumbai Indians has 5 times ipl titles and RCB has only 1 time ipl titles last year which has came last year.</p>
+
+    <button id="btn" onclick="toggleText()">Hide</button>
+
+    <script>
+        function toggleText() {
+            const text = document.getElementById("text");
+            const button = document.getElementById("btn");
+
+            if (text.style.display === "none") {
+                text.style.display = "block";
+                button.textContent = "Hide"; 
+            } else {
+                text.style.display = "none";
+                button.textContent = "Show";
+            }
+        }
+    </script>
+
+</body>
+</html>

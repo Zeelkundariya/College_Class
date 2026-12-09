@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents</title>
+    <style>
+        .increases {
+            background-color: green;
+        }
+
+        .decreases {
+            background-color: red;
+        }
+
+    </style>
+</head>
+<body>
+
+    <p class="display">0</p>
+    <button class="increases">Increases</button>
+    <button class="decreases">Decreases</button>
+
+<script>
+    const display = document.querySelector('.display');
+    const increases = document.querySelector('.increases');
+    const decreases = document.querySelector('.decreases');
+
+    let storedValue = localStorage.getItem('number');
+    let count = storedValue ? parseInt(storedValue) : 0;
+
+    display.innerHTML = count;
+
+    increases.addEventListener('click', () => {
+        count++;
+        display.innerHTML = count;
+        localStorage.setItem('number', count);
+    });
+
+    decreases.addEventListener('click', () => {
+        count--;
+        display.innerHTML = count;
+        localStorage.setItem('number', count);
+    });
+</script>
+</body>
+</html>
+
+
+

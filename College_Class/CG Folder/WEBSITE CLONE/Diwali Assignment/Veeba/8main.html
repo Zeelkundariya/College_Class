@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veeba Banner Recreation - HTML Image</title>
+    <style>
+        /* --- General Setup --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+        }
+
+        /* --- Banner Container --- */
+        .veeba-banner {
+            height: 500px; /* Increased height for better visibility of the full image */
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background-color: #f8f8f8; 
+        }
+
+        /* --- Image Wrapper --- */
+        .banner-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            /* No background-image here anymore */
+        }
+
+        /* --- Direct Image Styling --- */
+        .banner-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the area, cropping if necessary */
+            object-position: center; /* Centers the image content */
+            display: block; /* Removes extra space below the image */
+        }
+
+        /* --- Overlaid Text Content --- */
+        .banner-text {
+            position: absolute;
+            top: 80px; /* Adjusted vertical position down */
+            left: 20%; 
+            z-index: 10;
+            text-align: left;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .text-part {
+            font-size: 30px;
+            font-weight: 500;
+            color: #4b4b4b; 
+            line-height: 1;
+        }
+
+        .veeba-logo-text {
+            font-size: 48px;
+            font-weight: 900;
+            color: #44802c; 
+            line-height: 1;
+            position: relative;
+            top: -5px; 
+        }
+
+        /* --- Serving Suggestion Text (Vertical) --- */
+        .serving-suggestion {
+            position: absolute;
+            top: 150px; /* Adjusted vertical position down */
+            left: 10px;
+            z-index: 10;
+            font-size: 10px;
+            color: #6a6a6a;
+            transform: rotate(-90deg) translateX(-100%); 
+            transform-origin: top left;
+            white-space: nowrap;
+        }
+
+
+        /* --- Media Queries for Responsiveness --- */
+        @media (max-width: 1024px) {
+            .veeba-banner {
+                height: 400px; 
+            }
+            .text-part {
+                font-size: 20px;
+            }
+            .veeba-logo-text {
+                font-size: 38px;
+            }
+            .banner-text {
+                top: 50px; 
+                left: 10%;
+                gap: 5px;
+            }
+            .serving-suggestion {
+                top: 100px; 
+            }
+        }
+
+        @media (max-width: 768px) {
+             .veeba-banner {
+                height: 300px; 
+            }
+            .banner-text {
+                top: 20px;
+                left: 5%;
+            }
+            .text-part {
+                font-size: 16px;
+            }
+            .veeba-logo-text {
+                font-size: 30px;
+            }
+            .serving-suggestion {
+                display: none; 
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="veeba-banner">
+        
+        <div class="banner-image">
+            <img src="https://veeba.in/cdn/shop/files/Veeba_1444x482-02.jpg?v=1743086180&width=2000" alt="Veeba Hot Sauce Banner"> 
+        </div>
+        
+
+        <div class="serving-suggestion">
+            Serving Suggestion | Creative Visualisation For further details refer the pacalisation
+        </div>
+
+    </div>
+</body>
+</html>

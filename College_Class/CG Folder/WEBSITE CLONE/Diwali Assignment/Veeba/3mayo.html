@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6-Product Grid Display</title>
+    <style>
+        /* --- General Setup --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 50px 20px;
+            background-color: #f8f8f8; /* Light background for the overall page */
+        }
+
+        .container {
+            max-width: 1000px; /* Constrain grid width to match visual */
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* --- 1. Product Grid Layout --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 columns */
+            gap: 20px;
+            padding: 0 10px;
+        }
+
+        /* --- 2. Product Card Styling --- */
+        .product-card {
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+            height: 380px; /* Fixed height for visual consistency */
+        }
+
+        /* Background Colors (Color-coding the rows/items) */
+        /* Top Row Colors: Yellow, Pink, Light Yellow-Green */
+        .card-1 { background-color: #fce8a8; } /* Yellow */
+        .card-2 { background-color: #f7c9bc; } /* Light Salmon/Pink */
+        .card-3 { background-color: #f4fcc9; } /* Pale Yellow-Green */
+        /* Bottom Row Colors: Lime Green, Light Cyan, Pale Blue */
+        .card-4 { background-color: #e6ff96; } /* Mint Green */
+        .card-5 { background-color: #bdf2fc; } /* Cyan/Aqua */
+        .card-6 { background-color: #d1eff7; } /* Pale Blue */
+
+
+        /* Heart Icon */
+        .wishlist-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: #d1510d; /* Reddish-orange heart */
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        /* Sold Out Label */
+        .sold-out-label {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            background-color: #d1510d; /* Reddish background */
+            color: white;
+            font-size: 0.8em;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 0 5px 5px 0;
+            z-index: 5;
+        }
+
+        /* Product Image */
+        .product-image-wrapper {
+            width: 100%;
+            height: 180px;
+            margin: 0 auto 10px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; /* Align image slightly lower */
+        }
+        .product-image {
+            max-width: 80%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        /* Product Details */
+        .product-details {
+            padding: 10px 0;
+            white-space: normal;
+        }
+
+        .product-name {
+            font-size: 1em;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            min-height: 40px; /* Ensure space is reserved for two lines */
+        }
+
+        .product-price {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #3b3a69;
+            margin-bottom: 5px;
+        }
+        .product-mrp {
+            font-size: 0.8em;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        /* Add to Cart Button */
+        .add-to-cart {
+            background-color: #3b3a69;
+            color: white;
+            border: none;
+            padding: 10px 0;
+            width: 90%;
+            font-size: 0.9em;
+            font-weight: 500;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        /* Sold Out Button Style */
+        .sold-out-btn {
+            background-color: #a0a0a0; /* Grey color for sold out */
+            cursor: not-allowed;
+        }
+
+        /* Help Icon (Bottom Left) */
+        .help-icon {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: #007936;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+        }
+        .help-icon::before {
+            content: '?';
+            font-size: 1.2em;
+            margin-right: 5px;
+        }
+        
+        /* WhatsApp Icon (Bottom Right - Hidden behind scrollbar in image) */
+        .whatsapp-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366; 
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5em;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="product-grid">
+
+            <div class="product-card card-1">
+                <div class="sold-out-label">Sold out</div>
+                <div class="wishlist-icon">♡</div>
+                <div class="product-image-wrapper">
+                    <img class="product-image" src="classic_mayo_egg_url.png" alt="Classic Mayonnaise With Egg">
+                </div>
+                <div class="product-details">
+                    <div class="product-name">Classic Mayonnaise With Egg (250G)</div>
+                    <div class="product-price">₹ 114</div>
+                    <div class="product-mrp">MRP (incl. of all taxes)</div>
+                    <button class="add-to-cart sold-out-btn">Sold out</button>
+                </div>
+            </div>
+
+            <div class="product-card card-2">
+                <div class="wishlist-icon">♡</div>
+                <div class="product-image-wrapper">
+                    <img class="product-image" src="veg_mayo_burger_url.png" alt="Veg Mayonnaise Burger">
+                </div>
+                <div class="product-details">
+                    <div class="product-name">Veg Mayonnaise Burger (250G)</div>
+                    <div class="product-price">₹ 102</div>
+                    <div class="product-mrp">MRP (incl. of all taxes)</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card card-3">
+                <div class="wishlist-icon">♡</div>
+                <div class="product-image-wrapper">
+                    <img class="product-image" src="olive_oil_mayo_dressing_url.png" alt="Olive Oil Mayonnaise Dressing">
+                </div>
+                <div class="product-details">
+                    <div class="product-name">Olive Oil Mayonnaise Dressing (300G)</div>
+                    <div class="product-price">₹ 209</div>
+                    <div class="product-mrp">MRP (incl. of all taxes)</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card card-4">
+                <div class="wishlist-icon">♡</div>
+                <div class="product-image-wrapper">
+                    <img class="product-image" src="mint_mayo_dressing_url.png" alt="Mint Mayonnaise Dressing">
+                </div>
+                <div class="product-details">
+                    <div class="product-name">Mint Mayonnaise Dressing (300G)</div>
+                    <div class="product-price">₹ 194</div>
+                    <div class="product-mrp">MRP (incl. of all taxes)</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card card-5">
+                <div class="wishlist-icon">♡</div>
+                <div class="product-image-wrapper">
+                    <img class="product-image" src="veg_mayo_smart_url.png" alt="Veg Mayonnaise Smart">
+                </div>
+                <div class="product-details">
+                    <div class="product-name">Veg Mayonnaise Smart (250G)</div>
+                    <div class="product-price">₹ 102</div>
+                    <div class="product-mrp">MRP (incl. of all taxes)</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card card-6">
+                <div class="wishlist-icon">♡</div>
+                <div class="product-image-wrapper">
+                    <img class="product-image" src="popular_mayo_egg_url.png" alt="Popular Mayonnaise (Contains Egg)">
+                </div>
+                <div class="product-details">
+                    <div class="product-name">Popular Mayonnaise (Contains Egg) (280G)</div>
+                    <div class="product-price">₹ 186</div>
+                    <div class="product-mrp">MRP (incl. of all taxes)</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="help-icon">Help</div>
+    <div class="whatsapp-icon">💬</div>
+</body>
+</html>

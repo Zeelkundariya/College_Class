@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonata Clone - Combined Page</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="page.css"> 
+</head>
+<body>
+
+    <svg style="display: none;"> <symbol id="instagram-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"> <path d="M12 2C9.117 2 8.761 2.013 7.643 2.066c-1.077.054-1.79.248-2.427.521-.637.273-1.171.64-1.704 1.173C2.936 4.385 2.569 4.919 2.296 5.556c-.273.637-.467 1.35-.52 2.427C2.013 8.761 2 9.117 2 12s.013 3.239.066 4.357c.054 1.077.248 1.79.521 2.427.273.637.64 1.171 1.173 1.704.533.533 1.067.9 1.704 1.173.637.273 1.35.467 2.427.52C8.761 21.987 9.117 22 12 22s3.239-.013 4.357-.066c1.077-.054 1.79-.248 2.427-.521.637-.273 1.171-.64 1.704-1.173.533-.533.9-1.067 1.173-1.704.273-.637.467-1.35.52-2.427C21.987 15.239 22 14.883 22 12s-.013-3.239-.066-4.357c-.054-1.077-.248-1.79-.521-2.427-.273-.637-.64-1.171-1.173-1.704C19.615 2.936 19.081 2.569 18.444 2.296c-.637-.273-1.35-.467-2.427-.52C15.239 2.013 14.883 2 12 2zm0 1.9c2.816 0 3.167.01 4.284.064 1.05.053 1.545.228 1.956.405.41.177.74.408 1.01.678.27.27.501.6.678 1.01.177.411.352.906.405 1.956.054 1.117.064 1.468.064 4.284s-.01 3.167-.064 4.284c-.053 1.05-.228 1.545-.405 1.956-.177.41-.408.74-.678 1.01-.27.27-.6.501-1.01.678-.411.177-.906.352-1.956.405-1.117.054-1.468.064-4.284.064s-3.167-.01-4.284-.064c-1.05-.053-1.545-.228-1.956-.405-.41-.177-.74-.408-1.01-.678-.27-.27-.501-.6-.678-1.01-.177-.411-.352-.906-.405-1.956C3.91 15.167 3.9 14.816 3.9 12s.01-3.167.064-4.284c.053-1.05.228-1.545.405-1.956.177-.41.408-.74.678-1.01.27.27.6-.501 1.01-.678.411-.177.906.352 1.956.405C8.833 3.91 9.184 3.9 12 3.9zm0 3.7C9.535 7.6 7.6 9.535 7.6 12s1.935 4.4 4.4 4.4 4.4-1.935 4.4-4.4-1.935-4.4-4.4-4.4zm0 1.9c1.385 0 2.51 1.125 2.51 2.51s-1.125 2.51-2.51 2.51-2.51-1.125-2.51-2.51 1.125-2.51 2.51 2.51zm5.88-4.591a.99.99 0 1 1 0 1.98.99.99 0 0 1 0-1.98z"/> </symbol> </svg>
+
+    <header class="top-header">
+        <div class="logo-and-search">
+            <div class="logo">SONATA</div>
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search product, style, & more...">
+                <i class="fa-solid fa-microphone"></i>
+            </div>
+        </div>
+        
+        <div class="header-icons">
+            <i class="fa-regular fa-user"></i>
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul class="nav-links">
+            <li>
+                <a href="mens-watch.html">Men</a>
+                <div class="shop-by-container">
+                    <div class="links-section">
+                        <div class="links-column">
+                            <h3>Shop By Collection</h3>
+                            <ul>
+                                <li><a href="#">Essentials</a></li>
+                                <li><a href="#">RPM</a></li>
+                                <li><a href="#">Sleek</a></li>
+                                <li><a href="#">Unveil</a></li>
+                                <li><a href="#">Versatyle</a></li>
+                                <li><a href="#">Wedding</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                        <div class="links-column">
+                            <h3>Shop By Style</h3>
+                            <ul>
+                                <li><a href="#">Fashion</a></li>
+                                <li><a href="#">Work</a></li>
+                                <li><a href="#">Festive</a></li>
+                                <li><a href="#">Sporty</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                        <div class="links-column">
+                            <h3>Shop By Color</h3>
+                            <ul>
+                                <li><a href="#">Black</a></li>
+                                <li><a href="#">Gold</a></li>
+                                <li><a href="#">Brown</a></li>
+                                <li><a href="#">Silver</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="images-section">
+                        <div class="promo-image">
+                            <img src="https://www.sonatawatches.in/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dw6496dcd4/images/So_Header_Men1.jpg" alt="Model with watch">
+                        </div>
+                        <div class="promo-image">
+                            <img src="https://www.sonatawatches.in/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dw67b57e49/images/So_Header_Men2.jpg" alt="Watch close-up">
+                        </div>
+                    </div>
+                </div>
+            </li>
+            
+            <li>
+                <a href="women-watch.html">Women</a>
+                <div class="shop-by-container">
+                    <div class="links-section">
+                        <div class="links-column">
+                            <h3>Shop By Collection</h3>
+                            <ul>
+                                <li><a href="#">Essentials</a></li>
+                                <li><a href="#">Play</a></li>
+                                <li><a href="#">Unveil</a></li>
+                                <li><a href="#">Women Of Steel</a></li>
+                                <li><a href="#">Blush</a></li>
+                                <li><a href="#">Wedding</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                        <div class="links-column">
+                            <h3>Shop By Style</h3>
+                            <ul>
+                                <li><a href="#">Festive</a></li>
+                                <li><a href="#">Fashion</a></li>
+                                <li><a href="#">Work</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                        <div class="links-column">
+                            <h3>Shop By Color</h3>
+                            <ul>
+                                <li><a href="#">Black</a></li>
+                                <li><a href="#">Gold</a></li>
+                                <li><a href="#">Rose Gold</a></li>
+                                <li><a href="#">Silver</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="images-section">
+                        <div class="promo-image">
+                            <img src="https://www.sonatawatches.in/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dw0b7688bb/images/So_Header_Women1.jpg" alt="Model with watch">
+                        </div>
+                        <div class="promo-image">
+                            <img src="https://www.sonatawatches.in/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dw9d8732d4/images/So_Header_Women2.jpg" alt="Watches on pink">
+                        </div>
+                    </div>
+                </div>
+            </li>
+
+            <li>
+                <a href="watch.html">Watches</a>
+                <div class="shop-by-container">
+                    <div class="links-section">
+                        <div class="links-column">
+                            <h3><a href="#">Men</a></h3>
+                            <ul>
+                                <li><a href="#">Essentials</a></li>
+                                <li><a href="#">RPM</a></li>
+                                <li><a href="#">Sleek</a></li>
+                                <li><a href="#">Unveil</a></li>
+                                <li><a href="#">Versatyle</a></li>
+                                <li><a href="#">Volt</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                        <div class="links-column">
+                            <h3><a href="#">Women</a></h3>
+                            <ul>
+                                <li><a href="#">Blush</a></li>
+                                <li><a href="#">Play</a></li>
+                                <li><a href="#">Splash</a></li>
+                                <li><a href="#">Unveil</a></li>
+                                <li><a href="#">Women of steel</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                        <div class="links-column">
+                            <h3><a href="#">Couple</a></h3>
+                            <ul>
+                                <li><a href="#">Bandhan</a></li>
+                                <li><a href="#">Wedding</a></li>
+                            </ul>
+                        </div>
+                        <div class="links-column">
+                            <h3><a href="#">SF</a></h3>
+                            <ul>
+                                <li><a href="#">Hexa</a></li>
+                                <li><a href="#">Hustler</a></li>
+                                <li><a href="#">Xtream Gear</a></li>
+                                <li><a href="#">Ocean Series</a></li>
+                                <li><a href="#">Camp Series</a></li>
+                                <li><a href="#">Carbon Series</a></li>
+                                <li><a href="#">SF CirQle Watches</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="images-section">
+                        <div class="promo-image">
+                            <img src="https://www.sonatawatches.in/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dw31548598/images/So_Header_Watches1.jpg" alt="Couple in jeep">
+                        </div>
+                        <div class="promo-image">
+                            <img src="https://www.sonatawatches.in/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dwfbcbf1bd/images/So_Header_Watches2.jpg" alt="Watch chronograph">
+                        </div>
+                    </div>
+                </div>
+            </li>
+            
+            <li>
+                <a href="#">Trending</a>
+                <div class="shop-by-container">
+                    <div class="links-section">
+                        <div class="links-column">
+                            <h3><a href="#">Shop By Collection</a></h3>
+                            <ul>
+                                <li><a href="#">Essentials</a></li>
+                                <li><a href="#">RPM</a></li>
+                                <li><a href="#">Sleek</a></li>
+                                <li><a href="#">Unveil</a></li>
+                                <li><a href="#">Utsav</a></li>
+                                <li><a href="#">Versatyle</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                        <div class="links-column">
+                            <h3><a href="#">Shop By Style</a></h3>
+                            <ul>
+                                <li><a href="#">Fashion</a></li>
+                                <li><a href="#">Work</a></li>
+                                <li><a href="#">Festive</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                        <div class="links-column">
+                            <h3><a href="#">Shop By Color</a></h3>
+                            <ul>
+                                <li><a href="#">Black</a></li>
+                                <li><a href="#">Gold</a></li>
+                                <li><a href="#">Rose Gold</a></li>
+                                <li><a href="#">Silver</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                        <div class="links-column">
+                            <h3><a href="#">Shop By Price</a></h3>
+                            <ul>
+                                <li><a href="#">Under ₹1000</a></li>
+                                <li><a href="#">Under ₹1500</a></li>
+                                <li><a href="#">Under ₹2000</a></li>
+                                <li><a href="#">Under ₹2500</a></li>
+                                <li><a href="#">Under ₹3000</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="images-section">
+                        <div class="promo-image">
+                            <img src="https://www.sonatawatches.in/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dwf99de705/images/So_Header_Trending1.jpg" alt="Model with watch">
+                        </div>
+                        <div class="promo-image">
+                            <img src="https://www.sonatawatches.in/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dw3a7dfb4a/images/So_Header_Trending2.jpg" alt="Watches collection">
+                        </div>
+                    </div>
+                </div>
+            </li>
+
+            <li>
+                <a href="#">SF Watches</a>
+                <div class="shop-by-container">
+                    <div class="links-section">
+                        <div class="links-column">
+                            <h3><a href="#">Shop By Collection</a></h3>
+                            <ul>
+                                <li><a href="#">Hexa</a></li>
+                                <li><a href="#">Hustler</a></li>
+                                <li><a href="#">Xtream Gear</a></li>
+                                <li><a href="#">Ocean Series</a></li>
+                                <li><a href="#">Camo Series</a></li>
+                                <li><a href="#">Carbon Series</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                        <div class="links-column">
+                            <h3><a href="#">Shop By Function</a></h3>
+                            <ul>
+                                <li><a href="#">Analog</a></li>
+                                <li><a href="#">Digital</a></li>
+                            </ul>
+                        </div>
+                        <div class="links-column">
+                            <h3><a href="#">Shop By Color</a></h3>
+                            <ul>
+                                <li><a href="#">Black</a></li>
+                                <li><a href="#">Blue</a></li>
+                                <li><a href="#">Green</a></li>
+                                <li><a href="#">Grey</a></li>
+                                <li><a href="#">Red</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="images-section">
+                        <div class="promo-image">
+                            <img src="https://www.sonatawatches.in/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dwe8c149e1/images/menu-sf-1.jpg" alt="Digital watches">
+                        </div>
+                        <div class="promo-image">
+                            <img src="https://www.sonatawatches.in/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dw3a39b9a7/images/menu-sf-2.jpg" alt="Model with watch">
+                        </div>
+                    </div>
+                </div>
+            </li>
+
+            <li>
+                <a href="#">Poze by Sonata</a>
+                <div class="shop-by-container" id="poze-dropdown">
+                    <div class="links-section">
+                        <div class="links-column">
+                            <h3><a href="#">Shop By Gender</a></h3>
+                            <ul>
+                                <li><a href="#">Men</a></li>
+                                <li><a href="#">Women</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                        <div class="links-column">
+                            <h3><a href="#">Shop By Dial Color</a></h3>
+                            <ul>
+                                <li><a href="#">Black</a></li>
+                                <li><a href="#">Blue</a></li>
+                                <li><a href="#">Brown</a></li>
+                                <li><a href="#">Green</a></li>
+                                <li><a href="#">White</a></li>
+                                <li><a href="#">Rose Gold</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                        <div class="links-column">
+                            <h3><a href="#">Shop By Strap Color</a></h3>
+                            <ul>
+                                <li><a href="#">Black</a></li>
+                                <li><a href="#">Blue</a></li>
+                                <li><a href="#">Brown</a></li>
+                                <li><a href="#">Green</a></li>
+                                <li><a href="#">White</a></li>
+                                <li><a href="#">Rose Gold</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                        <div class="links-column">
+                            <h3><a href="#">Shop By Strap Materi...</a></h3>
+                            <ul>
+                                <li><a href="#">Leather</a></li>
+                                <li><a href="#">Metal</a></li>
+                                <li><a href="#" class="view-all">View All</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </li>
+
+            <li>
+                <a href="#">Sale</a>
+                <div class="shop-by-container" id="sale-dropdown">
+                    <div class="links-section">
+                        <div class="links-column">
+                            <h3><a href="#">Shop By Discount</a></h3>
+                            <ul>
+                                <li><a href="#">Upto 20% Off</a></li>
+                                <li><a href="#">20% - 30% Off</a></li>
+                                <li><a href="#">30% - 40% Off</a></li>
+                                <li><a href="#">40% - 50% Off</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </li>
+
+            <li>
+                <a href="#">More</a>
+                <div class="shop-by-container" id="more-dropdown">
+                    <div class="links-section"> <div class="links-column">
+                            <h3><a href="#">Explore More</a></h3>
+                            <ul>
+                                <li><a href="#">Our Brands</a></li>
+                                <li><a href="#">Encircle</a></li>
+                                <li><a href="#">Corporate Gifting</a></li>
+                                <li><a href="#">Book An Appointment</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+        <div class="location-selector">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Select a location to see product availability</span>
+            <a href="#">Add Address</a>
+        </div>
+    </nav>
+
+    <main>
+        
+        <section class="hero-section">
+            <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dw9b065cea/images/homepage/desktop/Magna_Watches_D.jpg" alt="Sonata Hero Banner">
+            <div class="slider-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+            
+        </section>
+
+        <section class="picks-section">
+            <h2>What's Your Pick?</h2>
+            <div class="picks-container">
+                <div class="pick-item"> <div class="pick-image"><img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dwb237c562/images/homepage/desktop/ShopBy_Sale_D.jpg" alt="Sale Watch"></div> <span class="pick-label">Sale</span> </div>
+                <div class="pick-item"> <div class="pick-image"><img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dw761c751a/images/homepage/desktop/ShopBy_Men_D.jpg" alt="For Him"></div> <span class="pick-label">For Him</span> </div>
+                <div class="pick-item"> <div class="pick-image"><img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dw71681026/images/homepage/desktop/ShopBy_Women_D.jpg  " alt="For Her"></div> <span class="pick-label">For Her</span> </div>
+                <div class="pick-item"> <div class="pick-image"><img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dw5052334b/images/homepage/desktop/ShopBy_Couple_D.jpg" alt="Couple"></div> <span class="pick-label">Couple</span> </div>
+                <div class="pick-item"> <div class="pick-image"><img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dw5a3debe2/images/homepage/desktop/ShopBy_Bestsellers_D.jpg" alt="Bestseller"></div> <span class="pick-label">Bestseller</span> </div>
+            </div>
+            <div class="arrow left"> <i class="fa-solid fa-chevron-left"></i> </div>
+            <div class="arrow right"> <i class="fa-solid fa-chevron-right"></i> </div>
+        </section>
+
+        <div class="just-in-section">
+            <h2>Just In</h2>
+            <div class="banner-box">
+                <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dw4784c93e/images/homepage/desktop/So_Homepage_MainBanner1_D.jpg" alt="Woman model wearing Sonata watch" class="model-image model-left">
+                <!-- <div class="banner-content"> <p>THE NEW</p> <h1>SONATA</h1> <a href="#" class="shop-button">Shop Now</a> </div> -->
+            </div>
+        </div>
+
+        <section class="trending-section">
+            <h2>Trending Watches</h2>
+            <button class="slider-arrow arrow-left">&lsaquo;</button>
+            <div class="slider-container">
+                <div class="product-card"> <div class="img-container"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Sites-titan-master-catalog/default/dwa50f8711/images/Sonata/Catalog/77149SM02_1.jpg?sw=360&sh=360" alt="Green Dial Silver Watch"> <div class="rating-badge">4.4 (53)</div> </div> <div class="card-content"> <p class="product-name">Sonata Quartz Analog Green Dial Silver Stainless St...</p> <div class="product-price-group"> <p class="product-price">₹ 1895</p> </div> </div> </div>
+                <div class="product-card"> <div class="img-container"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Sites-titan-master-catalog/default/dwc99411b4/images/Sonata/Catalog/77146BM01_1.jpg?sw=360&sh=360" alt="Multifunction Blue Dial Watch"> <div class="rating-badge">4.4 (16)</div> </div> <div class="card-content"> <p class="product-name">Sonata Wedding Edit Quartz Multifunction Blue Dial ...</p> <div class="product-price-group"> <p class="product-price">₹ 4695</p> </div> </div> </div>
+                <div class="product-card"> <div class="img-container"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Sites-titan-master-catalog/default/dw773e1744/images/Sonata/Catalog/77145YM01_1.jpg?sw=360&sh=360" alt="Multifunction Green Dial Golden Watch"> <div class="rating-badge">4.6 (43)</div> </div> <div class="card-content"> <p class="product-name">Sonata Quartz Multifunction Green Dial Golden Stain...</p> <div class="product-price-group"> <p class="product-price">₹ 3895</p> </div> </div> </div>
+                <div class="product-card"> <div class="img-container"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Sites-titan-master-catalog/default/dw8e41a7ea/images/Sonata/Catalog/77146WL01_1.jpg?sw=360&sh=360" alt="Multifunction Pink Dial Watch"> <div class="rating-badge">4.7 (12)</div> </div> <div class="card-content"> <p class="product-name">Sonata Wedding Edit Quartz Multifunction Pink Dial ...</p> <div class="product-price-group"> <p class="product-price">₹ 3945</p> </div> </div> </div>
+            </div>
+            <button class="slider-arrow arrow-right">&rsaquo;</button>
+        </section>
+
+        <div class="trust-banner-wrapper">
+            <section class="trust-banner">
+                <div class="text-feature"> India's <span class="highlight">Largest</span><br> Watch Selling Brand </div>
+                <div class="features-group">
+                    <div class="feature-item"> <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle class="icon-stroke" cx="12" cy="12" r="10"/> <path class="icon-stroke icon-stroke-linecap" d="m8 12.5 3 3 5-5"/> </svg> <div class="text-content"> <strong>100%</strong> <span>Original</span> </div> </div>
+                    <div class="feature-item"> <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle class="icon-stroke" cx="12" cy="12" r="10"/> <path class="icon-stroke icon-stroke-linecap" d="M12 8v4l2.5 2.5"/> <path class="icon-stroke icon-stroke-linecap" d="M16.9 14.9A5 5 0 1 0 15 17.6"/> </svg> <div class="text-content"> <strong>7 Day</strong> <span>Return</span> </div> </div>
+                    <div class="feature-item"> <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle class="icon-stroke" cx="12" cy="12" r="10"/> <path class="icon-stroke icon-stroke-linecap" d="M8 14h5m-8 0H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-1m2 0h2a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-2m-3 5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm-5 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/> </svg> <div class="text-content"> <strong>Free</strong> <span>Shipping</span> </div> </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="collection-section">
+            <h2>Shop By Collection</h2>
+            <div class="slider-wrapper">
+                <button class="slider-arrow arrow-left">&lsaquo;</button>
+                <div class="collection-grid">
+                    <div class="collection-card"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dw0c2fb74b/images/homepage/desktop/AW2024_D.jpg" alt="A/W 2024 Collection"> <div class="card-overlay"> <span>A/W 2024</span> </div> </div>
+                    <div class="collection-card"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dwcf81189c/images/homepage/desktop/Poze_D.jpg" alt="Poze Collection"> <div class="card-overlay"> <span>Poze</span> </div> </div>
+                    <div class="collection-card"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Library-Sites-SonataSharedLibrary/default/dwfee643cf/images/homepage/desktop/Blush_D.jpg" alt="Blush Collection"> <div class="card-overlay"> <span>Blush</span> </div> </div>
+                </div>
+                <button class="slider-arrow arrow-right">&rsaquo;</button>
+            </div>
+        </section>
+
+        <section class="bestsellers-section">
+            <h2>Bestsellers</h2>
+            <button class="slider-arrow arrow-left">&lsaquo;</button>
+            <div class="slider-container">
+                <div class="product-card"> <div class="img-container"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Sites-titan-master-catalog/default/dwfd4b4d55/images/Sonata/Catalog/77086PP11W_1.jpg?sw=360&sh=360" alt="Camo Multicoloured Watch"> <div class="rating-badge">4.2 (89)</div> </div> <div class="card-content"> <p class="product-name">Camo Multicoloured Dial Plastic Strap Watch For Men...</p> <div class="product-price-group"> <p class="product-price">₹ 775</p> </div> </div> </div>
+                <div class="product-card"> <div class="img-container"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Sites-titan-master-catalog/default/dw38760e82/images/Sonata/Catalog/77134PM01W_1.jpg?sw=360&sh=360" alt="SF Digital Dial Silver Stainless Steel Strap Watch"> <div class="rating-badge">4.1 (88)</div> </div> <div class="card-content"> <p class="product-name">SF Digital Dial Silver Stainless Steel Strap Watch ...</p> <div class="product-price-group"> <p class="product-price">₹ 1495</p> </div> </div> </div>
+                <div class="product-card"> <div class="img-container"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Sites-titan-master-catalog/default/dwe06c9c99/images/Sonata/Catalog/SP70039SL01W_1.jpg?sw=360&sh=360" alt="Sonata Poze Quartz Analog Black Dial Leather Strap Watch"> <div class="rating-badge">4.2 (60)</div> </div> <div class="card-content"> <p class="product-name">Sonata Poze Quartz Analog Black Dial Leather Strap ...</p> <div class="product-price-group"> <p class="product-price">₹ 725</p> <p class="original-price">₹ 1499</p> <p class="discount-percentage">51% off</p> </div> </div> </div>
+                <div class="product-card"> <div class="img-container"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Sites-titan-master-catalog/default/dwa50f8711/images/Sonata/Catalog/77149SM02_1.jpg?sw=360&sh=360" alt="Sonata Quartz Analog Green Dial Silver Stainless Steel Watch"> <div class="rating-badge">4.4 (53)</div> </div> <div class="card-content"> <p class="product-name">Sonata Quartz Analog Green Dial Silver Stainless St...</p> <div class="product-price-group"> <p class="product-price">₹ 1895</p> </div> </div> </div>
+            </div>
+            <button class="slider-arrow arrow-right">&rsaquo;</button>
+        </section>
+
+        <section class="community-section" id="section-1">
+            <h2>Community Roundup</h2>
+            <div class="post-grid">
+                <a href="#" class="grid-item post-1"> <img src="https://cdn-yotpo-images-production.yotpo.com/instagram/4/18031025069203404/standard_resolution.jpg" alt="Couple in jeep with Verdant Vogue watch"> <div class="instagram-icon"> <div class="instagram-svg-wrapper"> <svg class="instagram-svg"><use xlink:href="#instagram-icon"></use></svg> </div> </div> <div class="text-overlay top-left">VERDANT & VOGUE</div> </a>
+                <a href="#" class="grid-item post-2"> <img src="https://cdn-yotpo-images-production.yotpo.com/instagram/22/18023699093139822/standard_resolution.jpg" alt="Collection of green dial watches"> <div class="instagram-icon"> <div class="instagram-svg-wrapper"> <svg class="instagram-svg"><use xlink:href="#instagram-icon"></use></svg> </div> </div> <div class="text-overlay top-left hash-tag">#VerdantVogue</div> <div class="text-overlay bottom-right hash-tag">Emerald Elegance</div> </a>
+                <a href="#" class="grid-item post-3"> <img src="https://cdn-yotpo-images-production.yotpo.com/instagram/44/18008680466376644/standard_resolution.jpg" alt="Two green watches with text overlays"> <div class="instagram-icon"> <div class="instagram-svg-wrapper"> <svg class="instagram-svg"><use xlink:href="#instagram-icon"></use></svg> </div> </div> <div class="text-overlay top-left hash-tag">Sage Sophistication</div> <div class="text-overlay top-right hash-tag">Jade Dazzle</div> </a>
+                <a href="#" class="grid-item post-4"> <img src="https://cdn-yotpo-images-production.yotpo.com/instagram/71/17915087447987271/standard_resolution.jpg" alt="Coming Soon watches"> <div class="instagram-icon"> <div class="instagram-svg-wrapper"> <svg class="instagram-svg"><use xlink:href="#instagram-icon"></use></svg> </div> </div> <div class="text-overlay center"> COMING<br> SOON </div> </a>
+                <a href="#" class="grid-item post-5"> <img src="https://cdn-yotpo-images-production.yotpo.com/instagram/46/18010525397624946/standard_resolution.jpg" alt="Woman with 'Unique' message"> <div class="instagram-icon"> <div class="instagram-svg-wrapper"> <svg class="instagram-svg"><use xlink:href="#instagram-icon"></use></svg> </div> </div> <div class="text-overlay top-left large-bold-text"> UNIQUE<br> <span>"INNOVATE<br>YOUR LOOK"</span> </div> </a>
+                <a href="#" class="grid-item post-6"> <img src="https://cdn-yotpo-images-production.yotpo.com/instagram/38/17970956282771038/standard_resolution.jpg" alt="Man with 'Relaxed Elegance' message"> <div class="instagram-icon"> <div class="instagram-svg-wrapper"> <svg class="instagram-svg"><use xlink:href="#instagram-icon"></use></svg> </div> </div> <div class="text-overlay bottom-left large-bold-text"> 'RELAXED<br>ELEGANCE'<br> <span>CASUAL CORD</span> </div> <div class="chat-icon-bottom"> S </div> </a>
+            </div>
+        </section>
+
+        <section class="community-section" id="section-2">
+            <div class="post-grid">
+                <a href="#" class="grid-item post-s2-1"> <img src="https://cdn-yotpo-images-production.yotpo.com/instagram/41/18031652711275141/standard_resolution.jpg" alt="Woman with 'Urban Vibe' watch"> <div class="instagram-icon"> <div class="instagram-svg-wrapper"> <svg class="instagram-svg"><use xlink:href="#instagram-icon"></use></svg> </div> </div> <div class="overlay-content"> <div class="hash-tag">#TURN HEADS</div> <div class="large-text">URBAN VIBE</div> </div> </a>
+                <a href="#" class="grid-item post-s2-2"> <img src="https://cdn-yotpo-images-production.yotpo.com/instagram/48/18033930473146848/standard_resolution.jpg" alt="Man with 'Chill Mode' watch"> <div class="instagram-icon"> <div class="instagram-svg-wrapper"> <svg class="instagram-svg"><use xlink:href="#instagram-icon"></use></svg> </div> </div> <div class="overlay-content"> <div class="hash-tag">NEW DRIP WHO DIS?</div> <div class="large-text">CHILL MODE</div> </div> </a>
+                <a href="#" class="grid-item post-s2-3"> <img src="https://cdn-yotpo-images-production.yotpo.com/instagram/15/18023982632520115/standard_resolution.jpg" alt="Person with 'Iconic' watch"> <div class="instagram-icon"> <div class="instagram-svg-wrapper"> <svg class="instagram-svg"><use xlink:href="#instagram-icon"></use></svg> </div> </div> <div class="overlay-content"> <div class="large-text">ICONIC</div> <div class="small-text">STAND OUT FROM<br>THE CROWD</div> </div> </a>
+                <a href="#" class="grid-item post-s2-4"> <img src="https://cdn-yotpo-images-production.yotpo.com/instagram/79/17964740855787979/standard_resolution.jpg" alt="Woman with 'Chill Zone' watch"> <div class="instagram-icon"> <div class="instagram-svg-wrapper"> <svg class="instagram-svg"><use xlink:href="#instagram-icon"></use></svg> </div> </div> <div class="overlay-content"> <div class="hash-tag">#DRESS YOUR MOOD</div> <div class="large-text">CHILL ZONE</div> </div> </a>
+                <a href="#" class="grid-item post-s2-5"> <img src="https://cdn-yotpo-images-production.yotpo.com/instagram/46/17972605541762446/standard_resolution.jpg" alt="Man with 'Own Your Style' watch"> <div class="instagram-icon"> <div class="instagram-svg-wrapper"> <svg class="instagram-svg"><use xlink:href="#instagram-icon"></use></svg> </div> </div> <div class="overlay-content"> <div class="hash-tag">#COMMAND THE ROOM</div> <div class="large-text">OWN YOUR STYLE</div> </div> </a>
+                <a href="#" class="grid-item post-s2-6"> <img src="https://cdn-yotpo-images-production.yotpo.com/instagram/21/17925845987933221/standard_resolution.jpg" alt="Woman with 'Slay Bae' watch"> <div class="instagram-icon"> <div class="instagram-svg-wrapper"> <svg class="instagram-svg"><use xlink:href="#instagram-icon"></use></svg> </div> </div> <div class="overlay-content"> <div class="large-text">SLAY BAE</div> <div class="small-text">UNLEASH<br>THE DIVA</div> </div> </a>
+                <a href="#" class="grid-item post-s2-7"> <img src="https://cdn-yotpo-images-production.yotpo.com/instagram/77/17957169281699977/standard_resolution.jpg" alt="Couple in field with Verdant Vogue logo"> <div class="instagram-icon"> <div class="instagram-svg-wrapper"> <svg class="instagram-svg"><use xlink:href="#instagram-icon"></use></svg> </div> </div> <div class="overlay-content"> <div class="verdant-logo">VERDANT & VOGUE</div> </div> </a>
+            </div>
+            <div class="load-more-container"> <a href="#" class="load-more-button">LOAD MORE</a> </div>
+        </section>
+    </main>
+
+    <div class="top-bar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+            <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547c.52-.13 1.071-.008 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/>
+        </svg>
+        <div>Reach Us AT <b>1800-266-0123</b></div>
+    </div>
+
+    <footer class="footer-container">
+        <div class="footer-content">
+            <div class="footer-top"> <img src="" alt="SONATA" class="footer-logo"> <div class="currency-selector"> INR (₹) ▼ </div> </div>
+            <div class="footer-links">
+                <div class="footer-column"> <h4>CUSTOMER SERVICES</h4> <ul> <li><a href="#">Payment Options</a></li> <li><a href="#">Track Order</a></li> <li><a href="#">Find a Store</a></li> <li><a href="#">Encircle Program</a></li> <li><a href="#">FAQs</a></li> </ul> </div>
+                <div class="footer-column"> <h4>CONTACT US</h4> <ul> <li class="no-link">1800-266-0123</li> <li><a href="mailto:customercare@titan.co.in">customercare@titan.co.in</a></li> <li><a href="#">Help & Contact</a></li> <li><a href="#">Corporate</a></li> <li><a href="#">Careers</a></li> </ul> </div>
+                <div class="footer-column"> <h4>POLICIES</h4> <ul> <li><a href="#">Terms & Conditions</a></li> <li><a href="#">Privacy Policy</a></li> <li><a href="#">Wearable Privacy Policy</a></li> </ul> </div>
+                <div class="footer-column"> </div>
+                <div class="footer-column"> <h4>TITAN WORLD</h4> <div class="app-badges"> <a href="#"> <img src="" alt="Download on the App Store"> </a> <a href="#"> <img src="" alt="Get it on Google Play"> </a> </div> </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-about"> <h3>SONATA WATCHES FOR ALL</h3> <p>India's largest selling watch brand, Sonata offers a wide range of styles at a great value. Make a statement with the latest trendy designs with superior quality standards.</p> <p>Perfectly combining style and functionality, Sonata offers a watch for every wrist and occasion, continuing to evoke pride and confidence in every customer. Sonata offers watches online at great prices and top-class services such as Cash on Delivery, free shipping and seamless return/ exchange policies.</p> <p>Get a wide variety of wrist watches for all. You can find watches for men, watches for women, and couple watches too. Check out our newest collections of trendy and stylish watches.</p> </div>
+            <div class="footer-bottom">
+                <div class="social-icons"> <a href="#" aria-label="Facebook"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"> <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/> </svg> </a> <a href="#" aria-label="Twitter"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"> <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865l8.875 11.633Z"/> </svg> </a> <a href="#" aria-label="Instagram"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"> <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.703.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm0 1.442c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.282.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.283.11-.706.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.598-.919c-.11-.282-.24-.705-.275-1.485C1.45 10.44 1.442 10.173 1.442 8s.007-2.389.046-3.232c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276C5.61 1.45 5.827 1.442 8 1.442zm0 2.448a4.106 4.106 0 1 0 0 8.212 4.106 4.106 0 0 0 0-8.212zm0 1.442a2.664 2.664 0 1 1 0 5.328 2.664 2.664 0 0 1 0-5.328zm6.406-1.182a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92z"/> </svg> </a> <a href="#" aria-label="YouTube"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"> <path d="M8.051 1.999a.6.6 0 0 1 .587.63l-.003.515a.5.5 0 0 1-.5.5H8a.5.5 0 0 1-.5-.5L7.498 3.13a.6.6 0 0 1 .587-.63l.003.001zM11.54 4.247a1.8 1.8 0 0 0-1.448-1.57C8.512 2.5 8 2.5 8 2.5s-.512 0-2.092.177a1.8 1.8 0 0 0-1.448 1.57A18.4 18.4 0 0 0 4 8c0 2.45.163 3.498.46 3.753a1.8 1.8 0 0 0 1.448 1.57C6.012 13.5 8 13.5 8 13.5s3.988 0 5.54-.177a1.8 1.8 0 0 0 1.448-1.57A18.4 18.4 0 0 0 12 8c0-2.45-.163-3.498-.46-3.753zM6.4 10.5V5.5l4.133 2.5L6.4 10.5z"/> </svg> </a> </div>
+                <p class="copyright">©2024 Titan Company Limited. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="chat-icon">
+        S
+    </div>
+
+    <a class="fab" href="#"> <img src="https://storage.googleapis.com/fastrack/Sonata%20Live%20chat%20icon.svg" alt="Sonata Support"> </a>
+
+</body>
+</html>

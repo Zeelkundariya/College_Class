@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Songs</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* --- Basic Setup --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            padding: 40px;
+        }
+
+        /* --- Main Container --- */
+        .latest-songs {
+            width: 100%;
+            max-width: 1200px; /* You can adjust this max-width */
+            margin: 0 auto;
+        }
+
+        /* --- Header: "Latest Songs >" --- */
+        .list-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .list-header h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .list-header h2:hover {
+            text-decoration: underline;
+        }
+
+        /* This styles the ">" icon */
+        .list-header h2::after {
+            content: '›'; /* This is the specific character */
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #888;
+            margin-left: 8px;
+            position: relative;
+            top: 2px;
+        }
+
+        /* --- The 3-Column Song Grid --- */
+        .song-grid {
+            display: grid;
+            /* Creates 3 equal-width columns */
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 16px 24px; /* 16px space between rows, 24px between columns */
+        }
+
+        /* --- Individual Song Item --- */
+        .song-item {
+            display: flex;
+            align-items: center;
+            /* Faint line between rows, just like in the picture */
+            border-bottom: 1px solid #2a2a2a;
+            padding-bottom: 8px;
+        }
+
+        .song-item img {
+            width: 48px;
+            height: 48px;
+            border-radius: 4px;
+            margin-right: 12px;
+        }
+
+        /* This container holds the Title and Artist */
+        .song-info {
+            flex-grow: 1; /* This is key: it takes up all the middle space */
+            min-width: 0; /* Prevents text from overflowing */
+        }
+
+        .song-info .title-line {
+            display: flex;
+            align-items: center;
+        }
+
+        .song-info .title {
+            font-size: 0.95rem;
+            font-weight: 500;
+            /* These 3 lines truncate long text with "..." */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* The little 'E' box for explicit songs */
+        .explicit-icon {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 1px solid #888;
+            border-radius: 2px;
+            font-size: 9px;
+            font-weight: 600;
+            text-align: center;
+            line-height: 14px;
+            color: #888;
+            margin-left: 6px;
+            flex-shrink: 0; /* Prevents it from shrinking */
+        }
+
+        .song-info .artist {
+            font-size: 0.9rem;
+            color: #aaaaaa;
+            /* Truncate long artist names */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* The '...' icon on the right */
+        .more-options {
+            color: #d60017; /* CHANGED: Red color for the dots */
+            padding: 0 12px; /* Makes it easier to click */
+            cursor: pointer;
+        }
+        .more-options:hover {
+            color: #ff334b; /* CHANGED: Brighter red on hover */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="latest-songs">
+        
+        <header class="list-header">
+            <h2>Latest Songs</h2>
+        </header>
+
+        <div class="song-grid">
+            
+            <div class="song-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSycfAv976wAwuE8sMIVJ4SU9FZI6-4pLkucA&s" alt="My Old Ways">
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">My Old Ways</span>
+                        <span class="explicit-icon">E</span>
+                    </div>
+                    <span class="artist">Tame Impala</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <img src="https://i1.sndcdn.com/artworks-b1MFBCg2JEGf-0-t500x500.jpg" alt="Back Cooking">
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Back Cooking</span>
+                        <span class="explicit-icon">E</span>
+                    </div>
+                    <span class="artist">Gucci Mane, OJ da Juiceman</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <img src="https://hips.hearstapps.com/hmg-prod/images/el-choosin-texas-single-art-68f16c749d902.jpg?crop=1xw:1xh;center,top&resize=640:*" alt="Choosin' Texas">
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Choosin' Texas</span>
+                    </div>
+                    <span class="artist">Ella Langley</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbJBbaB3cZr-FEwCwZeDEs1eFe2GY7vpNN1w&s" alt="Delulu">
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Delulu</span>
+                    </div>
+                    <span class="artist">Muni Long</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBeoC6QrgfY81-QMtdOCpmnkz0YupWmVEr0g&s" alt="Cherry">
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Cherry</span>
+                        <span class="explicit-icon">E</span>
+                    </div>
+                    <span class="artist">King Princess</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <img src="https://i1.sndcdn.com/artworks-G9yD94FyVLSA-0-t500x500.jpg" alt="jackie chan">
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">jackie chan</span>
+                    </div>
+                    <span class="artist">WHATMORE</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz5xycCrCi5c3mdCSg-ZNMQjxnDj8vLzUfZQ&s" alt="It Depends">
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">It Depends (The Remix) [feat. Bryson Ti...</span>
+                        <span class="explicit-icon">E</span>
+                    </div>
+                    <span class="artist">Chris Brown</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3v9mtg0SIm05lz5D3YVNK--fzceGB8JY0ow&s" alt="Big Dawg Status">
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Big Dawg Status</span>
+                        <span class="explicit-icon">E</span>
+                    </div>
+                    <span class="artist">Bossman Dlow, OJ da Juiceman</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbTSGbbFdHAUlIZNjjqgzDi0Mf1nRIKPzuxQ&s" alt="SAN ANDREAS">
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">SAN ANDREAS</span>
+                        <span class="explicit-icon">E</span>
+                    </div>
+                    <span class="artist">Tommy Richman</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDKGJvk2wPnTG2kMbGSfAt3MAkkJjiKvVjKA&s" alt="Graveyard Whistling">
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Graveyard Whistling</span>
+                    </div>
+                    <span class="artist">Morgan Wallen</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <img src="https://i1.sndcdn.com/artworks-ClaHwOnRorEQ-0-t500x500.jpg" alt="Old Tricks">
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Old Tricks (feat. Niall Horan)</span>
+                    </div>
+                    <span class="artist">Thomas Rhett</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="song-item">
+                <img src="https://i1.sndcdn.com/artworks-SUJOHFwbRyAO-0-t500x500.jpg" alt="Skin Cleared">
+                <div class="song-info">
+                    <div class="title-line">
+                        <span class="title">Skin Cleared</span>
+                        <span class="explicit-icon">E</span>
+                    </div>
+                    <span class="artist">Ashnikko</span>
+                </div>
+                <div class="more-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+        </div> </div> </body>
+</html>

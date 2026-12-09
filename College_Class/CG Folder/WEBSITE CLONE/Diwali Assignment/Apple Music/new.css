@@ -1,0 +1,1411 @@
+/* --- Basic Setup --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background-color: #121212;
+    color: #ffffff;
+    overflow: hidden; 
+}
+
+/* --- Header Styles --- */
+.music-header {
+    display: flex;
+    align-items: stretch; 
+    height: 52px; 
+    background-color: #2c2c2e; 
+    color: #f0f0f0;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    background-color: #1e1e1e; 
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.nav-left .logo-icon {
+    margin-right: 6px;
+}
+
+.nav-main {
+    flex-grow: 1; 
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-left: 24px; 
+    justify-self: start; 
+}
+
+.player-controls button {
+    background: none;
+    border: none;
+    color: #b0b0b0;
+    font-size: 18px; 
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.player-controls button:hover {
+    color: #ffffff;
+}
+
+.player-controls .play-button {
+    font-size: 24px; 
+    color: #f0f0f0;
+}
+ 
+.player-controls .music-note-icon {
+    color: #b0b0b0; 
+    font-size: 18px;
+}
+
+.center-logo-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #3c3c3c; 
+    height: 100%; 
+    padding: 0 50px; 
+    justify-self: center; 
+}
+ 
+.center-logo-box .center-apple-icon {
+    color: #c5c5c5; 
+    font-size: 28px;
+}
+
+.right-controls {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-right: 24px; 
+    justify-self: end; 
+}
+
+.right-controls .icon-btn {
+    color: #b0b0b0;
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.right-controls .icon-btn:hover {
+    color: #ffffff;
+}
+
+.volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 80px;
+    height: 4px;
+    background: #555;
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: #ffffff;
+    border-radius: 50%;
+}
+.volume-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: #ffffff;
+    border-radius: 50%;
+    border: none;
+}
+ 
+.btn-signin {
+    background-color: #d60017;
+    color: white;
+    border: none;
+    border-radius: 15px; 
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* --- App Layout Styles --- */
+.music-app {
+    display: flex;
+    height: calc(100vh - 52px); 
+}
+
+.sidebar {
+    width: 240px;
+    background-color: #1a1a1a;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0; 
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: #333333;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.search-box .material-icons {
+    color: #aaaaaa;
+    font-size: 20px;
+    margin-right: 8px;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    width: 100%;
+}
+
+.search-box input:focus {
+    outline: none;
+}
+
+.main-nav {
+    margin-top: 20px;
+}
+
+.main-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.main-nav li a {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    text-decoration: none;
+    color: #aaaaaa;
+    font-weight: 500;
+    border-radius: 8px;
+    margin-bottom: 5px;
+}
+
+.main-nav li a .material-icons {
+    margin-right: 15px;
+    font-size: 24px;
+}
+
+.main-nav li a.active {
+    background-color: #333333;
+    color: #ffffff;
+}
+
+.main-nav li a:hover {
+    background-color: #2a2a2a;
+}
+
+.content {
+    flex: 1; 
+    padding: 20px 40px;
+    overflow-y: auto; 
+    background-color: #121212;
+    height: calc(100vh - 52px); 
+}
+
+.content h1 {
+    font-size: 2.5rem;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+/* --- Showcase (Top Cards) --- */
+.showcase {
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 24px; 
+    margin-bottom: 40px; 
+}
+
+.card {
+    /* Basic card container */
+}
+
+.card-header h4 {
+    color: #aaaaaa;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.card-header h2 {
+    font-size: 1.5rem;
+    margin: 5px 0;
+}
+
+.card-header h3 {
+    font-size: 1.5rem;
+    color: #aaaaaa;
+    font-weight: 500;
+    margin: 0 0 15px 0;
+}
+
+.card-image {
+    aspect-ratio: 4 / 3; 
+    overflow: hidden; 
+    border-radius: 8px;
+    position: relative; 
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+}
+ 
+.caption {
+    font-size: 0.9rem;
+    color: #ffffff;
+    position: absolute; 
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 20px 12px 12px; 
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+}
+
+/* --- Common Section Styles --- */
+.section-header, 
+.list-header { 
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2,
+.list-header h2 {
+    font-size: 1.8rem;
+    margin: 0;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.section-header h2:hover,
+.list-header h2:hover {
+    text-decoration: underline;
+}
+
+.section-header h2::after,
+.list-header h2::after {
+    content: '›'; 
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: #888;
+    margin-left: 8px;
+    position: relative;
+    top: 2px;
+}
+
+/* Explicit Icon Style (Common) */
+.explicit-icon,
+.explicit-icon-small {
+    display: inline-block;
+    border: 1px solid #777; 
+    border-radius: 2px;
+    font-weight: 600;
+    text-align: center;
+    color: #777; 
+    margin-left: 5px; 
+    flex-shrink: 0;
+}
+.explicit-icon { 
+    width: 14px;
+    height: 14px;
+    font-size: 9px;
+    line-height: 14px;
+}
+.explicit-icon-small { 
+    width: 12px;
+    height: 12px;
+    font-size: 8px;
+    line-height: 12px;
+}
+
+
+/* --- CSS FOR "LATEST SONGS" & "TRENDING SONGS" --- */
+.latest-songs,
+.trending-songs {
+    width: 100%;
+    margin: 40px auto 0;
+}
+ 
+.song-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 16px 24px; 
+}
+
+.song-item {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #2a2a2a;
+    padding-bottom: 8px;
+}
+ 
+/* --- HOVER EFFECT CSS (TRENDING/LATEST SONGS) --- */
+.album-art { /* Applies to Latest/Trending Songs */
+    position: relative; 
+    width: 48px;
+    height: 48px;
+    margin-right: 12px;
+    flex-shrink: 0; 
+}
+
+.song-item img { 
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    display: block; 
+}
+
+.play-icon-overlay { /* Specific for Latest/Trending Songs */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.5); 
+    color: white;
+    font-size: 20px;
+    border-radius: 4px;
+    opacity: 0; 
+    transition: opacity 0.2s ease; 
+    cursor: pointer;
+}
+
+.album-art:hover .play-icon-overlay {
+    opacity: 1; 
+}
+
+.album-art:hover + .song-info .artist {
+    color: #ffffff; 
+}
+.album-art:hover + .song-info .title {
+    text-decoration: underline; 
+}
+
+.song-info {
+    flex-grow: 1; 
+    min-width: 0; 
+}
+
+.song-info .title-line {
+    display: flex;
+    align-items: center;
+}
+
+.song-info .title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.song-info .artist {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s ease; 
+}
+
+.more-options {
+    color: #d60017; 
+    padding: 0 12px; 
+    cursor: pointer;
+    margin-left: auto; 
+    flex-shrink: 0;
+}
+.more-options:hover {
+    color: #ff334b; 
+}
+ 
+/* --- CSS FOR "NEW RELEASES" --- */
+.new-releases {
+    width: 100%;
+    margin: 40px auto 0;
+}
+
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 24px;
+}
+
+.album-item {
+    /* Basic styling */
+}
+
+.album-art-container {
+    position: relative; 
+    aspect-ratio: 1 / 1; 
+    overflow: hidden;
+    border-radius: 6px; 
+    margin-bottom: 8px;
+}
+
+.album-art-container img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transition: transform 0.3s ease; 
+}
+
+.album-title-line {
+    display: flex;
+    align-items: center;
+}
+ 
+.album-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.album-artist {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block; 
+}
+ 
+/* --- CSS FOR "UPDATED PLAYLISTS" --- */
+.updated-playlists {
+    width: 100%;
+    margin: 40px auto 0;
+}
+
+.playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 24px;
+}
+
+.playlist-item {
+    /* Basic styling */
+}
+
+.playlist-art-container {
+    position: relative; 
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.playlist-art-container img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.playlist-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+.playlist-source {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+ 
+/* --- CSS FOR "ARTISTS IN THEIR OWN WORDS" --- */
+.artists-section {
+    width: 100%;
+    margin: 40px auto 0;
+}
+
+.artists-row {
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+    gap: 24px;
+}
+
+.artist-item {
+    /* Width controlled by grid */
+}
+
+.artist-card-visual {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    overflow: hidden; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff; 
+}
+
+.artist-card-visual.theme-light {
+    color: #000000;
+}
+
+.apple-music-logo {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    font-size: 13px;
+    font-weight: 600;
+    color: currentColor;
+}
+ 
+.apple-music-logo .fa-apple {
+    font-size: 14px;
+    margin-right: 2px;
+}
+
+.track-by-track-label {
+    position: absolute;
+    z-index: 1;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    transform-origin: center;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #000000;
+    opacity: 0.15;
+}
+ 
+.artist-card-visual.theme-light .track-by-track-label {
+    color: #ffffff;
+    opacity: 0.4;
+}
+
+.artist-album-art {
+    position: relative;
+    z-index: 2;
+    width: 75%;
+    height: 75%;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    
+}
+
+.artist-card-info {
+    margin-top: 12px;
+}
+
+.artist-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #ffffff;
+    display: block;
+    line-height: 1.3;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+.artist-source {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    display: block;
+}
+
+/* Background Color Helpers */
+.bg-brown { background-color: #a1887f; }
+.bg-blue { background-color: #5c6bc0; }
+.bg-tan { background-color: #d7ccc8; }
+.bg-indigo { background-color: #7986cb; }
+.bg-orange { background-color: #ffb74d; }
+
+/* --- CSS FOR "EVERYONE'S LISTENING TO" --- */
+.listening-section {
+    width: 100%;
+    margin: 40px auto 0;
+}
+
+.listening-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+    gap: 24px;
+}
+
+.listening-item {
+    /* Width controlled by grid */
+}
+
+.listening-art-container {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+ 
+.listening-art-container img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+ 
+.essentials-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 100%);
+}
+ 
+.apple-music-logo-large {
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    opacity: 0.8;
+}
+ 
+.apple-music-logo-large .fa-apple {
+    font-size: 14px;
+    margin-right: 2px;
+}
+ 
+.essentials-text {
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-top: 10px;
+    display: block;
+}
+
+.listening-info {
+    display: flex;
+    align-items: center;
+}
+ 
+.listening-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.listening-source {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- CSS FOR "NEW FOR OCTOBER" --- */
+.new-for-october {
+    width: 100%;
+    margin: 40px auto 0;
+}
+ 
+.new-for-october-title { 
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0 0 20px 0;
+    color: #ffffff;
+}
+
+.cards-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 24px;
+}
+
+.card-item {
+    /* Width controlled by grid */
+}
+
+.card-image-container {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+ 
+.card-image-container img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+ 
+.card-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #ffffff;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- CSS FOR "DAILY TOP 100" --- */
+.daily-charts-section {
+    width: 100%;
+    margin: 40px auto 0;
+}
+
+.charts-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+    gap: 24px;
+}
+
+.top-100-card {
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    padding: 12px;
+    color: #000;
+    margin-bottom: 8px;
+    position: relative; /* Added for overlay positioning */
+}
+ 
+.card-top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+ 
+.top-100-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+/* Black Apple Music logo for light backgrounds */
+.apple-music-logo-dark {
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    opacity: 0.8;
+}
+.apple-music-logo-dark .fa-apple {
+    font-size: 14px;
+    margin-right: 2px;
+}
+ 
+.region-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    line-height: 1.1;
+    min-height: 60px; /* Ensures space for text */
+}
+
+.chart-image-wrapper { /* New wrapper for positioning */
+    position: relative;
+    display: block;
+}
+ 
+.chart-image {
+    width: 100%;
+    display: block;
+    border-radius: 4px;
+    aspect-ratio: 1 / 1; 
+    object-fit: cover; 
+}
+ 
+.chart-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #ffffff;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chart-source {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    display: block;
+}
+
+/* --- CSS FOR "CITY CHARTS" --- */
+.city-charts-section {
+    width: 100%;
+    margin: 40px auto 0;
+}
+
+.city-charts-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+    gap: 24px;
+}
+
+.city-chart-card {
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    padding: 12px;
+    color: #000;
+    margin-bottom: 8px;
+}
+ 
+.city-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+ 
+.city-chart-title-small {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+ 
+.city-chart-title-large {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+ 
+.city-image-container {
+    aspect-ratio: 2.1 / 1; /* Keep original ratio */
+    overflow: hidden;
+    border-radius: 4px;
+    position: relative; /* Added for overlay */
+}
+
+.city-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+ 
+.city-chart-caption-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #ffffff;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.city-chart-caption-source {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    display: block;
+}
+
+/* --- CSS FOR "LIVE RADIO" --- */
+.live-radio-section {
+    width: 100%;
+    margin: 40px auto 0;
+}
+
+.radio-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+    gap: 24px;
+}
+
+.radio-card {
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    aspect-ratio: 1 / 1;
+    padding: 12px;
+    color: #000;
+    margin-bottom: 8px;
+    position: relative; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+ 
+.station-logo {
+    width: 80%;
+    height: auto;
+    object-fit: contain;
+}
+ 
+/* Play overlay specifically for Radio section (Already existed) */
+.play-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(240, 240, 240, 0.2); /* Slightly different background */
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+}
+.radio-card:hover .play-overlay { /* Show on hover */
+    opacity: 1;
+}
+ 
+.play-circle {
+    width: 50px;
+    height: 50px;
+    background-color: #ff3b30; /* Red play button */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.radio-card .apple-music-logo-dark { 
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    opacity: 1; /* Always visible */
+}
+ 
+.live-indicator {
+    position: absolute;
+    bottom: 15px;
+    right: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #ff3b30; /* Red live indicator */
+    letter-spacing: -1px;
+}
+
+.apple-music-radio-logo-bottom {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+}
+ 
+.apple-music-radio-logo-bottom .fa-apple {
+    font-size: 14px;
+    margin-right: 2px;
+}
+ 
+.radio-logo-text {
+    font-weight: 600;
+}
+.radio-blue { color: #007aff; }
+.radio-orange { color: #f59b2a; }
+.radio-pink { color: #eb5aa0; }
+.radio-black { color: #000; }
+ 
+.radio-info {
+    display: flex;
+    align-items: center;
+}
+ 
+.radio-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.radio-source {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    display: block;
+}
+
+/* --- CSS FOR "NEW RADIO EPISODES" --- */
+.radio-episodes-section {
+    width: 100%;
+    margin: 40px auto 0;
+}
+
+.episodes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px 24px;
+}
+ 
+.episode-item {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #2a2a2a; 
+    padding-bottom: 10px; 
+}
+
+.episode-art {
+    width: 80px;
+    height: 80px;
+    margin-right: 15px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative; /* Added for overlay */
+}
+ 
+.episode-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+ 
+.episode-info {
+    flex-grow: 1;
+    min-width: 0;
+}
+ 
+.show-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #aaaaaa;
+    text-transform: uppercase;
+    display: block;
+}
+ 
+.episode-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    display: block;
+    margin: 2px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+ 
+.episode-description {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.episode-options {
+    padding-left: 15px;
+    color: #888;
+    font-size: 16px;
+    cursor: pointer;
+    align-self: center;
+    margin-left: auto; 
+    flex-shrink: 0;
+}
+ 
+.episode-options:hover {
+    color: #ffffff;
+}
+
+/* --- CSS FOR "WATCH INTERVIEWS" --- */
+.interviews-section {
+    width: 100%;
+    margin: 40px auto 0;
+}
+
+.interviews-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 24px;
+}
+ 
+.interview-image-container {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    background-color: #333; /* Fallback */
+}
+ 
+.interview-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+ 
+.interview-image-split {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+ 
+.split-image {
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+}
+ 
+.interview-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #ffffff;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.interview-subtitle {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    display: block;
+}
+
+/*--- CSS FOR "COMING SOON" --- */
+.coming-soon-section {
+    width: 100%;
+    margin: 40px auto 0;
+}
+
+.coming-soon-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+    gap: 24px;
+}
+
+.coming-soon-art-container {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    background-color: #222; /* Fallback */
+}
+ 
+.coming-soon-art-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+ 
+.coming-soon-info {
+    display: flex;
+    align-items: center;
+}
+ 
+.coming-soon-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.coming-soon-artist {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- CSS FOR "MORE TO EXPLORE" --- */
+.more-to-explore-section {
+    width: 100%;
+    margin: 40px auto 0;
+}
+ 
+.explore-title { 
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0 0 20px 0;
+    color: #ffffff;
+}
+
+.explore-grid {
+    display: grid;
+    /* Changed to exactly 3 columns */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 16px;
+}
+ 
+.explore-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2a2a2a;
+    padding: 22px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+ 
+.explore-item:hover {
+    background-color: #383838;
+}
+
+.explore-item span {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fa5757; /* Red text */
+}
+
+.explore-item .chevron {
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: #a0a0a0;
+    line-height: 1;
+}
+
+/* --- GENERIC PLAY BUTTON OVERLAY --- */
+.play-overlay-hover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 30px; /* Adjust size */
+    border-radius: inherit; /* Inherit from parent */
+    opacity: 0; /* Hidden */
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+    z-index: 5; /* Above image */
+    box-sizing: border-box; 
+}
+
+/* Specific radius adjustments if needed */
+.chart-image-wrapper .play-overlay-hover,
+.city-image-container .play-overlay-hover {
+    border-radius: 4px; /* Match image */
+}
+
+/* Show overlay on hover of the specific containers */
+.album-art-container:hover .play-overlay-hover,
+.playlist-art-container:hover .play-overlay-hover,
+.listening-art-container:hover .play-overlay-hover,
+.chart-image-wrapper:hover .play-overlay-hover, /* For Daily Charts */
+.city-image-container:hover .play-overlay-hover, /* For City Charts */
+.episode-art:hover .play-overlay-hover,
+.interview-image-container:hover .play-overlay-hover,
+.coming-soon-art-container:hover .play-overlay-hover {
+    opacity: 1;
+}
+
+
+/* --- FOOTER CSS ADDED HERE --- */
+ 
+.apple-footer {
+    background-color: #333333; /* Dark grey background */
+    color: #888888;          /* Muted grey for pipes and copyright */
+    font-size: 12px;
+    padding: 25px 40px; /* Adjusted padding */
+    margin-top: 40px; /* Add space above the footer */
+    border-top: 1px solid #444; /* Separator line */
+    box-sizing: border-box; /* Include padding */
+}
+
+/* Row 1: Languages */
+.footer-languages {
+    margin-bottom: 15px; /* Space between language list and copyright */
+    text-align: left; /* Align left */
+}
+
+/* Row 2 & 3 Container */
+.footer-bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    gap: 10px; /* Space between items if they wrap */
+}
+
+
+/* Row 2: Copyright */
+.footer-copyright {
+    margin: 0; /* Remove default margin */
+    white-space: nowrap; /* Prevent wrapping */
+}
+
+/* Row 3: Legal links */
+.footer-legal-links {
+    /* No extra margin needed */
+    text-align: right; /* Align right */
+}
+
+/* Styling for all links in the footer */
+.apple-footer a {
+    color: #cccccc;          /* Light grey for links */
+    text-decoration: none;  /* Remove underline */
+    margin: 0 4px;          /* Small horizontal space around links */
+    white-space: nowrap; /* Prevent wrapping */
+}
+
+/* Add underline on hover for links */
+.apple-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Separator Pipes */
+.footer-languages a:not(:last-child)::after,
+.footer-legal-links a:not(:last-child)::after {
+    content: "|";
+    color: #888888; /* Match muted text color */
+    margin-left: 8px; /* Space after link before pipe */
+    pointer-events: none; /* Make pipe unclickable */
+}
+
+/* Remove extra margin from the very first link in each list */
+.footer-languages a:first-child,
+.footer-legal-links a:first-child {
+    margin-left: 0;
+}

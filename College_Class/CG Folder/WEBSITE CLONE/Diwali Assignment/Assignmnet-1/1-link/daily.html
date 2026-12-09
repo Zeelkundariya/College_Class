@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Top 100 Section</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* --- Basic Setup --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            padding: 40px;
+        }
+
+        /* --- Section Header Style (from your previous code) --- */
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .section-header h2:hover {
+            text-decoration: underline;
+        }
+
+        /* Styles the ">" icon */
+        .section-header h2::after {
+            content: '›'; 
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #888;
+            margin-left: 8px;
+            position: relative;
+            top: 2px;
+        }
+        
+        /* --- NEW CSS FOR "DAILY TOP 100" --- */
+
+        .daily-charts-section {
+            width: 100%;
+            max-width: 1200px; /* Adjust as needed */
+            margin: 40px auto 0;
+        }
+
+        /* The 5-column grid */
+        .charts-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+        }
+
+        /* The light-colored card */
+        .top-100-card {
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            padding: 12px;
+            color: #000;
+            margin-bottom: 8px;
+        }
+        
+        .card-top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+        
+        .top-100-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        /* Black Apple Music logo for light backgrounds */
+        .apple-music-logo-dark {
+            font-size: 13px;
+            font-weight: 600;
+            color: #000;
+            opacity: 0.8;
+        }
+        
+        .apple-music-logo-dark .fa-apple {
+            font-size: 14px;
+            margin-right: 2px;
+        }
+        
+        .region-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            line-height: 1.1; /* Helps stack "United States of America" */
+            min-height: 60px; /* Ensures all cards have same text height */
+        }
+        
+        .chart-image {
+            width: 100%;
+            display: block;
+            border-radius: 4px; /* Slight rounding on the image itself */
+        }
+        
+        /* Text below the card */
+        .chart-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #ffffff;
+            display: block;
+            
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chart-source {
+            font-size: 0.9rem;
+            color: #aaaaaa;
+            display: block;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="daily-charts-section">
+        
+        <header class="section-header">
+            <h2>Daily Top 100</h2>
+        </header>
+
+        <div class="charts-row">
+            
+            <div class="chart-item">
+                <div class="top-100-card">
+                    <div class="card-top-header">
+                        <span class="top-100-title">Top 100</span>
+                        <span class="apple-music-logo-dark">
+                            <i class="fa-brands fa-apple"></i> Music
+                        </span>
+                    </div>
+                    <h3 class="region-title">Global</h3>
+                    <img src="https://framerusercontent.com/images/lS8RxuE38j3tglVr0XjQujZDVA.jpg" alt="Top 100 Global" class="chart-image">
+                </div>
+                <span class="chart-title">Top 100: Global</span>
+                <span class="chart-source">Apple Music</span>
+            </div>
+
+            <div class="chart-item">
+                <div class="top-100-card">
+                    <div class="card-top-header">
+                        <span class="top-100-title">Top 100</span>
+                        <span class="apple-music-logo-dark">
+                            <i class="fa-brands fa-apple"></i> Music
+                        </span>
+                    </div>
+                    <h3 class="region-title">United States of America</h3>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREXmOPipOglVLeJt7o9PsGnH9OcB0IgSJ-uw&s" alt="Top 100 USA" class="chart-image">
+                </div>
+                <span class="chart-title">Top 100: USA</span>
+                <span class="chart-source">Apple Music</span>
+            </div>
+
+            <div class="chart-item">
+                <div class="top-100-card">
+                    <div class="card-top-header">
+                        <span class="top-100-title">Top 100</span>
+                        <span class="apple-music-logo-dark">
+                            <i class="fa-brands fa-apple"></i> Music
+                        </span>
+                    </div>
+                    <h3 class="region-title">México</h3>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRE1BukxgHLZN3o_Nq-r2uY380JIARgxFvWGw&s" alt="Top 100 Mexico" class="chart-image">
+                </div>
+                <span class="chart-title">Top 100: Mexico</span>
+                <span class="chart-source">Apple Music</span>
+            </div>
+
+            <div class="chart-item">
+                <div class="top-100-card">
+                    <div class="card-top-header">
+                        <span class="top-100-title">Top 100</span>
+                        <span class="apple-music-logo-dark">
+                            <i class="fa-brands fa-apple"></i> Music
+                        </span>
+                    </div>
+                    <h3 class="region-title">United Kingdom</h3>
+                    <img src="https://pbs.twimg.com/media/GyndsqKXsAAKbZl.jpg" alt="Top 100 UK" class="chart-image">
+                </div>
+                <span class="chart-title">Top 100: UK</span>
+                <span class="chart-source">Apple Music</span>
+            </div>
+
+            <div class="chart-item">
+                <div class="top-100-card">
+                    <div class="card-top-header">
+                        <span class="top-100-title">Top 100</span>
+                        <span class="apple-music-logo-dark">
+                            <i class="fa-brands fa-apple"></i> Music
+                        </span>
+                    </div>
+                    <h3 class="region-title">Canada</h3>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWy7k4iRO19K-w7JFXNKLlwVGk8gG7eB-6Xg&s" alt="Top 100 Canada" class="chart-image">
+                </div>
+                <span class="chart-title">Top 100: Canada</span>
+                <span class="chart-source">Apple Music</span>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

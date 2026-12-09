@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Elements Showcase</title>
+    <style>
+        .row1{
+            background-color: black;
+        }
+    </style>
+</head>
+<body>
+
+
+    <h1 id="top">HTML Elements Showcase – Inline vs Block</h1>
+
+
+    <p>
+        In HTML, elements are broadly divided into two categories: 
+        <b>block-level</b> and <b>inline</b>. 
+        Block elements take up the full width and always start on a new line, 
+        while inline elements only take as much space as needed within a line.
+    </p>
+
+
+    <nav>
+        <a href="#block">[Block Elements]</a> 
+        <a href="#inline">[Inline Elements]</a> 
+        <a href="#comparison">[Comparison]</a>
+    </nav>
+
+    <hr>
+
+  
+    <section id="block">
+        <h2>Block Elements</h2>
+
+        <div>This is a &lt;div&gt; element</div>
+        <p>Explanation: Div is a generic block container.</p>
+
+        <p>This is a &lt;p&gt; element</p>
+        <p>Explanation: Paragraph defines a block of text that starts on a new line.</p>
+
+        <h1>This is h1</h1>
+        <h2>This is h2</h2>
+        <h3>This is h3</h3>
+        <h4>This is h4</h4>
+        <h5>This is h5</h5>
+        <h6>This is h6</h6>
+        <p>Explanation: Headings are block-level elements that structure content.</p>
+
+        <ul>
+            <li>Item One</li>
+            <li>Item Two</li>
+        </ul>
+        <p>Explanation: Unordered list defines bullet points.</p>
+
+        <ol>
+            <li>First</li>
+            <li>Second</li>
+        </ol>
+        <p>Explanation: Ordered list defines numbered items.</p>
+
+        <blockquote>
+            "Coding is the new literacy."
+        </blockquote>
+        <p>Explanation: Blockquote is a block container for quotations.</p>
+
+        <hr>
+        <p>Explanation: The hr tag defines a horizontal separator.</p>
+
+        <table border="1">
+            <tr><td id="row1">Row 1 Col 1</td><td id="row2">Row 1 Col 2</td></tr>
+            <tr><td id="row2">Row 2 Col 1</td><td id="row1">Row 2 Col 2</td></tr>
+        </table>
+        <p>Explanation: Table creates a grid structure.</p>
+    </section>
+
+    <hr>
+
+    
+    <section id="inline">
+        <h2>Inline Elements</h2>
+
+        <p>This is inside a <span>span element</span>.</p>
+        <p>Explanation: Span is an inline container with no new line.</p>
+
+        <p>Visit <a href="https://example.com">this link</a> for more info.</p>
+        <p>Explanation: The a tag defines hyperlinks.</p>
+
+        <p>This is <b>bold</b> text.</p>
+        <p>Explanation: b makes text bold.</p>
+
+        <p>This is <i>italic</i> text.</p>
+        <p>Explanation: i makes text italic.</p>
+
+        <p>This is <u>underlined</u> text.</p>
+        <p>Explanation: u underlines text.</p>
+
+        <p>This is <strong>strong</strong> text.</p>
+        <p>Explanation: strong adds importance with bold emphasis.</p>
+
+        <p>This is <em>emphasized</em> text.</p>
+        <p>Explanation: em italicizes with emphasis.</p>
+
+        <p>E = mc<sup>2</sup></p>
+        <p>Explanation: sup defines superscript text.</p>
+
+        <p>H<sub>2</sub>O is water.</p>
+        <p>Explanation: sub defines subscript text.</p>
+
+        <p>This is <mark>highlighted</mark> text.</p>
+        <p>Explanation: mark highlights text.</p>
+
+        <p>HTML stands for 
+            <abbr title="HyperText Markup Language">HTML</abbr>.
+        </p>
+        <p>Explanation: abbr defines an abbreviation.</p>
+
+        <p>Example code: <code>console.log("Hello World")</code></p>
+        <p>Explanation: code represents inline programming text.</p>
+    </section>
+
+    <hr>
+
+    
+    <section id="comparison">
+        <h2>Inline vs Block Comparison</h2>
+        <table border="1">
+            <caption>Differences Between Inline and Block Elements</caption>
+            <tr>
+                <th>Block Elements</th>
+                <th>Inline Elements</th>
+            </tr>
+            <tr><td>&lt;div&gt;</td><td>&lt;span&gt;</td></tr>
+            <tr><td>&lt;p&gt;</td><td>&lt;a&gt;</td></tr>
+            <tr><td>&lt;h1&gt;</td><td>&lt;b&gt;</td></tr>
+            <tr><td>&lt;ul&gt;</td><td>&lt;i&gt;</td></tr>
+            <tr><td>&lt;blockquote&gt;</td><td>&lt;abbr&gt;</td></tr>
+            <tr><td>&lt;table&gt;</td><td>&lt;code&gt;</td></tr>
+            <tr><td>&lt;hr&gt;</td><td>&lt;sup&gt;</td></tr>
+            <tr><td>&lt;section&gt;</td><td>&lt;mark&gt;</td></tr>
+        </table>
+    </section>
+
+    <hr>
+
+   
+    <p><a href="#top">[Back to Top]</a></p>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New for October Section</title>
+    
+    <style>
+        /* --- Basic Setup --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            padding: 40px;
+        }
+
+        /* --- NEW CSS FOR "NEW FOR OCTOBER" --- */
+
+        .new-for-october {
+            width: 100%;
+            max-width: 1200px; /* Adjust as needed */
+            margin: 40px auto 0;
+        }
+        
+        /* "New for October" Title */
+        .new-for-october-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 0 0 20px 0;
+            color: #ffffff;
+        }
+
+        /* The row of cards */
+        .cards-row {
+            display: grid;
+            /* Creates 4 equal columns */
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 24px;
+        }
+
+        /* Container for the card + text below */
+        .card-item {
+            /* Width is controlled by the grid */
+        }
+
+        /* The rectangular image container */
+        .card-image-container {
+            position: relative;
+            aspect-ratio: 16 / 9; /* Matches the rectangular shape */
+            border-radius: 8px; /* Rounded corners */
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        
+        .card-image-container img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Cover the area without stretching */
+        }
+        
+        /* Text below the card */
+        .card-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #ffffff;
+            display: block;
+            
+            /* Truncation (if needed) */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="new-for-october">
+        
+        <h2 class="new-for-october-title">New for October</h2>
+
+        <div class="cards-row">
+            
+            <div class="card-item">
+                <div class="card-image-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoq2ZZQGhwh-CkUllGaGOruXI8xRtRz_Ubzg&s" alt="Halloween">
+                </div>
+                <span class="card-title">Halloween</span>
+            </div>
+
+            <div class="card-item">
+                <div class="card-image-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL2oryogfAGyFKcHiJZcRmw4E7LZ81EsK01w&s" alt="Road to Halftime">
+                </div>
+                <span class="card-title">Road to Halftime</span>
+            </div>
+            
+            <div class="card-item">
+                <div class="card-image-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIObSMwjZVgh7z6t1YOIydGxAilJh-iYn8Mw&s" alt="Taylor Swift's New Act">
+                </div>
+                <span class="card-title">Taylor Swift's New Act</span>
+            </div>
+            
+            <div class="card-item">
+                <div class="card-image-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_GBtLLU_n_eHhYuW2YXX-_dL5kVmKCaVFBQ&s" alt="Sound Therapy">
+                </div>
+                <span class="card-title">Sound Therapy</span>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

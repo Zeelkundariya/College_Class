@@ -1,0 +1,9 @@
+{
+    "name":"Task-1",
+    "description":"To change the color if user ckick the button",
+    "version":"1.0.0",
+    "manifest_version":3,
+    "action":{ "default_icon":"bmw.png",
+    "default_popup":"index.html"
+} 
+}

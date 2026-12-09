@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veeba Hot Sauce Hero Banner - Single Product</title>
+    <style>
+        /* --- General Setup --- */
+        body {
+            font-family: Arial, sans-serif; /* Placeholder for the actual font */
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+        }
+
+        /* --- 1. Main Hero Section Container --- */
+        .hero-banner {
+            position: relative;
+            background-color: #ffe9d7; /* Light orange/peach background color */
+            min-height: 550px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; 
+        }
+
+        /* --- 2. Central Text and CTA --- */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            /* Adjust margin-top to make space for the centered bottle */
+            margin-top: 150px; /* Pushes content down slightly */
+        }
+
+        .hero-title {
+            font-size: 5vw; /* Responsive scaling for the large text */
+            font-weight: 900;
+            color: #3b3a69; /* Dark Navy Blue */
+            line-height: 1.1;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5vw;
+            color: #3b3a69;
+            margin-bottom: 30px;
+        }
+
+        .shop-now-button {
+            background-color: #3b3a69;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3vw;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- 3. Single Product Bottle Styling (Centered) --- */
+        .product-bottle-single {
+            position: absolute;
+            z-index: 5;
+            width: 18%; /* Slightly larger for a single bottle */
+            max-width: 220px; /* Increased max-width */
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+            background-color: #cc2200; /* Placeholder color */
+            border-radius: 10px;
+            
+            top: 50%; /* Center vertically */
+            left: 50%; /* Center horizontally */
+            transform: translate(-50%, -80%) rotate(-3deg); /* Adjust to be above text, slight rotation */
+        }
+        .product-bottle-single img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- 4. Footer Strip --- */
+        .footer-strip {
+            background-color: #3b3a69;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px 0;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        .footer-text {
+            padding: 0 40px;
+            position: relative;
+        }
+        .footer-text::before {
+            content: '🌶️'; /* Unicode separator placeholder */
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* --- Media Queries for Responsiveness --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 8vw; }
+            .hero-subtitle { font-size: 2.5vw; }
+            .shop-now-button { font-size: 2.5vw; padding: 12px 30px; }
+            .product-bottle-single { width: 30%; max-width: 150px; transform: translate(-50%, -70%) rotate(-3deg); }
+            .hero-content { margin-top: 100px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-banner { min-height: 400px; }
+            .hero-title { font-size: 10vw; }
+            .hero-subtitle { font-size: 3.5vw; margin-bottom: 20px; }
+            .shop-now-button { font-size: 3.5vw; padding: 10px 25px; }
+            .product-bottle-single { width: 40%; max-width: 120px; transform: translate(-50%, -60%) rotate(-3deg); }
+            .hero-content { margin-top: 80px; }
+            .footer-strip { font-size: 12px; }
+            .footer-text { padding: 0 20px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero-banner">
+        
+        <div class="product-bottle-single">
+            <img src="peri_peri_hot_sauce_url.png" alt="Veeba Hot Sauce"> 
+        </div>
+
+    </div>
+
+    <div class="footer-strip">
+        <div class="footer-text">MEHNAT KA PHAL VEEBA HOTA HAI</div>
+        <div class="footer-text">TASTE OF HARDWORK IS VEEBA</div>
+        <div class="footer-text">MEHNAT KA PHAL VEEBA HOTA HAI</div>
+        <div class="footer-text">TASTE OF HARDWORK IS VEEBA</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Change Text</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        p { font-size: 1.2rem; color: #333; }
+        button { padding: 10px 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <p id="message">Good Morning.</p>
+
+    <button onclick="changeText()">Change Text</button>
+
+    <script>
+        function changeText() {
+            const paragraph = document.getElementById("message");
+
+            paragraph.textContent = "Good Night.";
+        }
+    </script>
+
+</body>
+</html>

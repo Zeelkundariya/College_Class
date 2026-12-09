@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Music Clone</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* --- Basic Page Setup --- */
+        body {
+            margin: 0;
+            background-color: #111; 
+            color: #fff; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 
+                         Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            
+            /* --- FOOTER FIX: Added Flexbox properties --- */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Ensure body takes full viewport height */
+        }
+
+        /* --- Header Styles --- */
+        .apple-music-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1c1c1e;
+            color: #f2f2f7;
+            height: 48px;
+            padding: 0 20px;
+            box-sizing: border-box;
+            border-bottom: 1px solid #333;
+             /* --- FOOTER FIX: Prevent header shrinking --- */
+            flex-shrink: 0; 
+        }
+        .logo { font-size: 20px; font-weight: 600; }
+        .logo i { margin-right: 4px; }
+        .player-controls { display: flex; align-items: center; gap: 18px; }
+        .control-btn { background: none; border: none; color: #c7c7cc; font-size: 16px; cursor: pointer; padding: 0; }
+        .control-btn:hover { color: #f2f2f7; }
+        .control-btn.play-btn { font-size: 24px; color: #f2f2f7; }
+        .search-bar-placeholder { background-color: #3a3a3c; border-radius: 8px; width: 250px; height: 32px; color: #8e8e93; font-size: 18px; display: flex; justify-content: center; align-items: center; }
+        .right-controls { display: flex; align-items: center; gap: 18px; }
+        .right-controls .menu-icon, .right-controls .fa-volume-low { color: #c7c7cc; font-size: 16px; cursor: pointer; }
+        .right-controls .menu-icon:hover, .right-controls .fa-volume-low:hover { color: #f2f2f7; }
+        .volume-slider { -webkit-appearance: none; appearance: none; width: 80px; height: 4px; background: #505054; border-radius: 2px; outline: none; cursor: pointer; }
+        .volume-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 12px; height: 12px; background: #f2f2f7; border-radius: 50%; }
+        .volume-slider::-moz-range-thumb { width: 12px; height: 12px; background: #f2f2f7; border-radius: 50%; border: none; }
+        .sign-in-btn { background-color: #fa2d48; color: white; border: none; border-radius: 15px; padding: 8px 16px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+        .sign-in-btn:hover { background-color: #fb4f67; }
+
+        /* --- Main App Layout Styles --- */
+        .app-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            /* --- FOOTER FIX: Allow layout to grow --- */
+            flex-grow: 1; 
+            /* height: calc(100vh - 48px); <-- Removed height */
+             /* --- FOOTER FIX: Prevent potential overflow issues --- */
+            overflow: hidden; 
+        }
+
+        /* --- Sidebar Styles --- */
+        .sidebar {
+            background-color: #1c1c1e;
+            padding: 20px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+             /* --- FOOTER FIX: Ensure sidebar content scrolls if needed --- */
+            overflow-y: auto; 
+        }
+        .search-bar { position: relative; padding: 0 10px; flex-shrink: 0; /* Prevent search bar shrinking */}
+        .search-bar .fa-search { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: #8e8e93; }
+        .search-bar input { background-color: #3a3a3c; border: none; border-radius: 8px; padding: 10px 10px 10px 35px; width: calc(100% - 45px); color: #fff; font-size: 14px; box-sizing: border-box; /* Include padding in width */}
+        .search-bar input::placeholder { color: #8e8e93; }
+        .main-nav { flex-grow: 1; /* Allow nav to take space */ }
+        .main-nav ul { list-style: none; margin: 0; padding: 0 10px; }
+        .main-nav li { margin-bottom: 5px; }
+        .main-nav a { display: flex; align-items: center; gap: 12px; padding: 10px 10px; text-decoration: none; color: #c7c7cc; font-size: 16px; font-weight: 500; border-radius: 6px; }
+        .main-nav a i { width: 20px; text-align: center; }
+        .main-nav li.active a { background-color: #3a3a3c; color: #fff; }
+        .main-nav a:hover { background-color: #2c2c2e; }
+
+        /* --- Main Content Styles --- */
+        .main-content {
+            padding: 30px 40px;
+            overflow-y: auto; /* Allows content to scroll */
+            /* max-height: calc(100vh - 48px); <-- Removed max-height */
+            box-sizing: border-box; 
+        }
+        .main-content h1 { font-size: 32px; margin: 0 0 10px 0; }
+        .main-content h2 { font-size: 20px; font-weight: 600; color: #c7c7cc; margin-bottom: 20px; }
+
+        /* --- Station Grid Styles ('On Air Now') --- */
+        .station-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; }
+        .station-card { background-color: #fff; border-radius: 12px; padding: 15px; text-decoration: none; color: #111; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 1 / 1; transition: transform 0.2s ease; }
+        .station-card:hover { transform: scale(1.03); }
+        .station-card img { width: 100%; object-fit: contain; flex-grow: 1; min-height: 0; }
+        .station-label { font-size: 13px; font-weight: 500; color: #333; margin-top: 10px; flex-shrink: 0; }
+        .station-label .apple-logo { font-weight: 600; }
+
+        /* --- Generic Section Styles --- */
+        .section-title { font-size: 22px; font-weight: 600; margin-bottom: 20px; display: inline-block; color: #fff; text-decoration: none; }
+        .section-title:hover { color: #ccc; }
+
+        /* --- Episodes Section Styles --- */
+        .episodes-section { max-width: 1200px; margin-top: 40px; }
+        .episodes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 20px; }
+        .episode-card { display: flex; align-items: center; }
+        .episode-card img { width: 100px; height: 100px; border-radius: 8px; margin-right: 15px; flex-shrink: 0; }
+        .card-details { flex-grow: 1; min-width: 0; }
+        .card-category { font-size: 11px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 0.5px; }
+        .card-title { font-size: 16px; font-weight: 600; color: #fff; margin: 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card-description { font-size: 14px; color: #999; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card-more { font-size: 20px; font-weight: bold; color: #999; cursor: pointer; padding: 10px; margin-left: 10px; letter-spacing: 1px; }
+        
+        /* --- Interviews Section Styles --- */
+        .interviews-section { max-width: 1200px; margin-top: 40px; overflow: hidden; }
+        .interviews-row { display: flex; overflow-x: auto; gap: 15px; padding: 2px; -ms-overflow-style: none; scrollbar-width: none; }
+        .interviews-row::-webkit-scrollbar { display: none; }
+        .interview-card { width: 280px; flex-shrink: 0; }
+        .card-thumbnail { width: 100%; display: block; border-radius: 8px; aspect-ratio: 16 / 9; object-fit: cover; background-color: #333; margin-bottom: 10px; }
+        .interview-card-title { font-size: 15px; font-weight: 500; color: #f0f0f0; margin: 0 0 4px 0; }
+        .interview-card-duration { font-size: 13px; color: #999; margin: 0; }
+        
+        /* --- Broadcasters Section Styles (Local & Intl) --- */
+        .broadcasters-section { max-width: 1200px; margin-top: 40px; }
+        .broadcasters-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px 20px; }
+        .station-item { display: flex; align-items: center; }
+        .station-logo { width: 80px; height: 80px; border-radius: 8px; margin-right: 15px; flex-shrink: 0; background-color: #333; }
+        .station-logo.npr, .logo-white { background-color: #fff; } /* Combined rules */
+        .logo-black { background-color: #000; }
+        .station-details { flex-grow: 1; min-width: 0; }
+        .station-title { font-size: 16px; font-weight: 500; color: #fff; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .station-subtitle { font-size: 14px; color: #999; margin: 4px 0 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .station-more { font-size: 20px; font-weight: bold; color: #999; cursor: pointer; padding: 10px; margin-left: 10px; letter-spacing: 1px; }
+
+        /* --- Footer Styles --- */
+        .site-footer {
+            max-width: 1200px; 
+            margin: 0 auto;
+            padding: 25px 20px;
+            background-color: #1c1c1e; /* Match header */
+            border-top: 1px solid #444;
+            /* margin-top: 40px; <-- Removed */
+            /* --- FOOTER FIX: Prevent footer shrinking --- */
+            flex-shrink: 0; 
+            box-sizing: border-box; /* Ensure padding doesn't add height unexpectedly */
+        }
+        .footer-languages { margin-bottom: 18px; }
+        .footer-languages a { color: #ccc; text-decoration: none; font-size: 12px; margin-right: 12px; font-weight: 400; }
+        .footer-languages a.active { color: #f5f5f7; font-weight: 500; }
+        .footer-languages a:hover { color: #fff; }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; /* Allow wrapping on small screens */ gap: 10px; /* Add gap for wrapping */}
+        .footer-copyright { color: #999; font-size: 12px; font-weight: 400; margin: 0; }
+        .footer-service-links { display: flex; gap: 8px; flex-wrap: wrap; /* Allow wrapping */}
+        .footer-service-links a { color: #f5f5f7; text-decoration: none; font-size: 12px; font-weight: 400; }
+        .footer-service-links a:hover { color: #fff; text-decoration: underline; }
+        .footer-service-links a:not(:last-child)::after { content: '|'; color: #555; margin-left: 10px; }
+
+    </style>
+</head>
+<body>
+
+    <header class="apple-music-header">
+        <div class="logo"><i class="fa-brands fa-apple"></i> Music</div>
+        <div class="player-controls">
+            <button class="control-btn" title="Shuffle"><i class="fas fa-random"></i></button>
+            <button class="control-btn" title="Previous"><i class="fas fa-backward-step"></i></button>
+            <button class="control-btn play-btn" title="Play"><i class="fas fa-play"></i></button>
+            <button class="control-btn" title="Next"><i class="fas fa-forward-step"></i></button>
+            <button class="control-btn" title="Repeat"><i class="fas fa-repeat"></i></button>
+        </div>
+        <div class="search-bar-placeholder"><i class="fa-brands fa-apple"></i></div>
+        <div class="right-controls">
+            <i class="fas fa-volume-low"></i>
+            <input type="range" class="volume-slider" min="0" max="100" value="30">
+            <i class="fas fa-bars menu-icon" title="Menu"></i>
+            <button class="sign-in-btn"><i class="fas fa-user"></i> Sign In</button>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#"><i class="fas fa-plus-square"></i> New</a></li>
+                    <li class="active"><a href="#"><i class="fas fa-broadcast-tower"></i> Radio</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <h1>Radio</h1>
+            <h2>On Air Now</h2>
+
+            <div class="station-grid">
+                <a href="#" class="station-card"><img src="https://i.imgur.com/8Qp8K8L.png" alt="Music 1"><div class="station-label"><span class="apple-logo"></span>Music <span style="color: #fa2d48;">Radio</span></div></a>
+                <a href="#" class="station-card"><img src="https://i.imgur.com/kS5xN1c.png" alt="Music Hits"><div class="station-label"><span class="apple-logo"></span>Music <span style="color: #007aff;">Radio</span></div></a>
+                <a href="#" class="station-card"><img src="https://i.imgur.com/S3tB2aE.png" alt="Music Country"><div class="station-label"><span class="apple-logo"></span>Music <span style="color: #ff9500;">Radio</span></div></a>
+                <a href="#" class="station-card"><img src="https://i.imgur.com/9vB4wYQ.png" alt="Música Uno"><div class="station-label"><span class="apple-logo"></span>Music <span style="color: #ff2d55;">Radio</span></div></a>
+                <a href="#" class="station-card"><img src="https://i.imgur.com/3T7Yp6s.png" alt="Club"><div class="station-label"><span class="apple-logo"></span>Music <span style="color: #5856d6;">Radio</span></div></a>
+                <a href="#" class="station-card"><img src="https://i.imgur.com/wI7Rj8K.png" alt="Chill"><div class="station-label"><span class="apple-logo"></span>Music <span style="color: #5ac8fa;">Radio</span></div></a>
+            </div>
+            
+            <div class="episodes-section">
+                <a href="#" class="section-title">Subscribe to Play Episodes &rsaquo;</a>
+                <div class="episodes-grid">
+                    <div class="episode-card"><img src="https://via.placeholder.com/100/3498DB/FFFFFF?text=ART" alt="The Dotty Show"><div class="card-details"><span class="card-category">THE DOTTY SHOW</span><h3 class="card-title">Soundclash BTS</h3><p class="card-description">Dotty relives the best of Soundclash 2025.</p></div><div class="card-more">&hellip;</div></div>
+                    <div class="episode-card"><img src="https://via.placeholder.com/100/555555/FFFFFF?text=ART" alt="Soulection"><div class="card-details"><span class="card-category">SOULECTION</span><h3 class="card-title">Episode 705</h3><p class="card-description">A D'Angelo Tribute by Joe Kay & Sahar Habibi.</p></div><div class="card-more">&hellip;</div></div>
+                    <div class="episode-card"><img src="https://via.placeholder.com/100/E7B000/000000?text=ART" alt="Charlie Sloth Rap Show"><div class="card-details"><span class="card-category">CHARLIE SLOTH RAP SHOW</span><h3 class="card-title">Mobb Deep Mix</h3><p class="card-description">A special mix to celebrate the Queensbridge rap duo.</p></div><div class="card-more">&hellip;</div></div>
+                    <div class="episode-card"><img src="https://via.placeholder.com/100/EEEEEE/000000?text=ART" alt="The Matt Wilkinson Show"><div class="card-details"><span class="card-category">THE MATT WILKINSON SHOW</span><h3 class="card-title">Monday Mixtape: Tame Impala 2.0</h3><p class="card-description">Deadbeat selections and Kevin Parker collaborations.</p></div><div class="card-more">&hellip;</div></div>
+                    <div class="episode-card"><img src="https://via.placeholder.com/100/C418E0/FFFFFF?text=ART" alt="Rocket Hour"><div class="card-details"><span class="card-category">ROCKET HOUR</span><h3 class="card-title">Sam Fender</h3><p class="card-description">Sam and Elton John talk about their collab "Talk to You."</p></div><div class="card-more">&hellip;</div></div>
+                    <div class="episode-card"><img src="https://via.placeholder.com/100/E04A18/FFFFFF?text=ART" alt="Somos"><div class="card-details"><span class="card-category">SOMOS</span><h3 class="card-title">100 años de Celia Cruz</h3><p class="card-description">A tribute to the Queen of Salsa.</p></div><div class="card-more">&hellip;</div></div>
+                </div>
+            </div>
+
+            <div class="interviews-section">
+                <a href="#" class="section-title">Watch Interviews for Free &rsaquo;</a>
+                <div class="interviews-row">
+                    <div class="interview-card"><img src="https://via.placeholder.com/320x180/E89F30/000000?text=Interview+1" alt="Chappell Roan" class="card-thumbnail"><h3 class="interview-card-title">Chappell Roan chats to Zane Lowe</h3><p class="interview-card-duration">9 min 38 sec</p></div>
+                    <div class="interview-card"><img src="https://via.placeholder.com/320x180/4A3C32/FFFFFF?text=Interview+2" alt="Elton John" class="card-thumbnail"><h3 class="interview-card-title">Elton John's Rocket Hour with Gia Ford</h3><p class="interview-card-duration">5 min 23 sec</p></div>
+                    <div class="interview-card"><img src="Access-Control-Allow-Origin: *://via.placeholder.com/320x180/373C44/FFFFFF?text=Interview+3" alt="Elton John and Brandi Carlile" class="card-thumbnail"><h3 class="interview-card-title">Elton John and Brandi Carlile on "Swing for the Fences"</h3><p class="interview-card-duration">4 min 54 sec</p></div>
+                    <div class="interview-card"><img src="https://via.placeholder.com/320x180/4A3C32/FFFFFF?text=Interview+4" alt="Elton John and Humble the Great" class="card-thumbnail"><h3 class="interview-card-title">Elton John's Rocket Hour with Humble the Great</h3><p class="interview-card-duration">4 min 33 sec</p></div>
+                </div>
+            </div>
+
+            <div class="broadcasters-section">
+                <a href="#" class="section-title">Local Broadcasters &rsaquo;</a>
+                <div class="broadcasters-grid">
+                    <div class="station-item"><img src="https://via.placeholder.com/80/FFFFFF/000000?text=NPR" alt="NPR Logo" class="station-logo npr"><div class="station-details"><h3 class="station-title">NPR News and Culture</h3><p class="station-subtitle">Stories that inform, inspire, and entertain.</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://via.placeholder.com/80/333333/FFFFFF?text=Z100" alt="Z100 Logo" class="station-logo"><div class="station-details"><h3 class="station-title">Z100</h3><p class="station-subtitle">iHeartRadio</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://via.placeholder.com/80/333333/FFFFFF?text=V101" alt="V101.1 Logo" class="station-logo"><div class="station-details"><h3 class="station-title">V101.1</h3><p class="station-subtitle">iHeartRadio</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://via.placeholder.com/80/333333/FFFFFF?text=KIIS" alt="KIIS-FM Logo" class="station-logo"><div class="station-details"><h3 class="station-title">102.7 KIIS-FM Los Angeles</h3><p class="station-subtitle">iHeartRadio</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://via.placeholder.com/80/333333/FFFFFF?text=ROCK" alt="Rock 95.5 Logo" class="station-logo"><div class="station-details"><h3 class="station-title">Rock 95.5</h3><p class="station-subtitle">iHeartRadio</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://via.placeholder.com/80/333333/FFFFFF?text=KTU" alt="1035 KTU Logo" class="station-logo"><div class="station-details"><h3 class="station-title">1035 KTU</h3><p class="station-subtitle">iHeartRadio</p></div><div class="station-more">&hellip;</div></div>
+                </div>
+            </div>
+
+            <div class="broadcasters-section">
+                <a href="#" class="section-title">International Broadcasters &rsaquo;</a>
+                <div class="broadcasters-grid">
+                    <div class="station-item"><img src="https://via.placeholder.com/80/000000/FFFFFF?text=BBC+1" alt="BBC Radio 1 Logo" class="station-logo logo-black"><div class="station-details"><h3 class="station-title">BBC Radio 1</h3><p class="station-subtitle">TuneIn</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://via.placeholder.com/80/FFFFFF/000000?text=ONE+FM" alt="ONE FM 91.3 Logo" class="station-logo logo-white"><div class="station-details"><h3 class="station-title">ONE FM 91.3</h3><p class="station-subtitle">TuneIn</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://via.placeholder.com/80/FFFFFF/000000?text=CAPITAL" alt="Radio Capital Logo" class="station-logo logo-white"><div class="station-details"><h3 class="station-title">Radio Capital</h3><p class="station-subtitle">TuneIn</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://via.placeholder.com/80/FFFFFF/000000?text=SMOOTH" alt="Smooth FM 95.3 Logo" class="station-logo logo-white"><div class="station-details"><h3 class="station-title">Smooth FM 95.3</h3><p class="station-subtitle">TuneIn</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://via.placeholder.com/80/000000/FFFFFF?text=BBC+2" alt="BBC Radio 2 Logo" class="station-logo logo-black"><div class="station-details"><h3 class="station-title">BBC Radio 2</h3><p class="station-subtitle">TuneIn</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://via.placeholder.com/80/FFFFFF/000000?text=COMERCIAL" alt="Radio Comercial Logo" class="station-logo logo-white"><div class="station-details"><h3 class="station-title">Radio Comercial</h3><p class="station-subtitle">TuneIn</p></div><div class="station-more">&hellip;</div></div>
+                </div>
+            </div>
+
+        </main>
+    </div> <footer class="site-footer">
+        <nav class="footer-languages">
+            <a href="#" class="active">United States</a><a href="#">Español (México)</a><a href="#">العربية</a><a href="#">Русский</a><a href="#">简体中文</a><a href="#">Français (France)</a><a href="#">한국어</a><a href="#">Português (Brazil)</a><a href="#">Tiếng Việt</a><a href="#">繁體中文 (台灣)</a>
+        </nav>
+        <div class="footer-bottom">
+            <p class="footer-copyright">Copyright © 2025 Apple Inc. All rights reserved.</p>
+            <nav class="footer-service-links">
+                <a href="#">Internet Service Terms</a><a href="#">Apple Music & Privacy</a><a href="#">Cookie Warning</a><a href="#">Support</a><a href="#">Feedback</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>

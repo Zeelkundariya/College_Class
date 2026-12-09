@@ -1,0 +1,30 @@
+p {
+    font-size: 16px;
+    line-height: 16px;
+}
+
+
+#site-title {
+    background-color: #333;
+    color: white;
+    padding: 10px;
+}
+
+
+.muted {
+    color: gray;
+}
+
+
+.highlight {
+    background-color: #ffeb3b; 
+}
+
+.highlight-text {
+    background-color: lightblue;
+}
+
+
+#override {
+    background-color: yellow !important;
+}

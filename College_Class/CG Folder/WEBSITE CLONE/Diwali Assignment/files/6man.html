@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Gallery Row 3</title>
+    <style>
+        /* --- GLOBAL STYLES --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f8f8f8;
+        }
+
+        /* --- GALLERY LAYOUT (FLEXBOX) --- */
+        .product-gallery {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: flex-start;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* --- INDIVIDUAL PRODUCT CARD --- */
+        .product-card {
+            /* flex-grow: 1, flex-shrink: 1, flex-basis: 220px */
+            flex: 1 1 220px; 
+            max-width: 280px;
+            text-align: left;
+            overflow: hidden;
+            background-color: white; /* Ensures content area is white */
+        }
+
+        /* --- IMAGE AND WISHLIST CONTAINER --- */
+        .product-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- WISHLIST BUTTON (HEART ICON) --- */
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            font-size: 18px;
+            line-height: 1;
+            color: #ccc;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .wishlist-btn:hover {
+            color: #d84545;
+            border-color: #d84545;
+        }
+
+        /* --- PRODUCT TEXT DETAILS --- */
+        .product-details {
+            padding-top: 10px;
+        }
+
+        .product-name {
+            font-size: 15px;
+            color: #333;
+            margin: 0 0 4px 0;
+            line-height: 1.2;
+        }
+
+        .product-price {
+            font-weight: bold;
+            font-size: 16px;
+            color: #000;
+            margin: 0 0 6px 0;
+        }
+
+        /* --- COLOR SWATCHES --- */
+        .color-options {
+            display: flex;
+            gap: 4px;
+            margin-top: 5px;
+        }
+
+        .color-swatch {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+        
+        /* Specific colors based on the image */
+        .color-swatch.yellow { background-color: #ffcc00; }
+        .color-swatch.blue { background-color: #0000ff; }
+        .color-swatch.purple { background-color: #800080; }
+        .color-swatch.black { background-color: black; }
+        .color-swatch.red { background-color: #ff0000; }
+        .color-swatch.maroon { background-color: #800000; }
+        
+        /* Styles for the selected/active color swatch */
+        .color-swatch.selected {
+            border: 2px solid black;
+            padding: 1px;
+            box-shadow: 0 0 0 1px white; 
+        }
+        
+        /* Style for the '+X' indicator on the last swatch */
+        .color-swatch.more {
+            background-color: #f8f8f8;
+            border: 1px solid #000;
+            color: #000;
+            font-size: 10px;
+            line-height: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="product-gallery">
+
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="path/to/image_1.jpg" alt="Olive Slim Fit Shirt" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Olive Slim Fit Shirt</p>
+            <p class="product-price">₹1199</p>
+            <div class="color-options">
+                <span class="color-swatch yellow"></span>
+                <span class="color-swatch blue selected"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="path/to/image_2.jpg" alt="Octet Elbow Patch Shirt" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Octet Elbow Patch Shirt</p>
+            <p class="product-price">₹1199</p>
+            <div class="color-options">
+                <span class="color-swatch black selected"></span>
+                <span class="color-swatch red"></span>
+                <span class="color-swatch more">+6</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="path/to/image_3.jpg" alt="Octet Elbow Patch Oxford Shirt" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Octet Elbow Patch Oxford Shirt</p>
+            <p class="product-price">₹1199</p>
+            <div class="color-options">
+                <span class="color-swatch purple selected"></span>
+                <span class="color-swatch black"></span>
+                <span class="color-swatch more">+6</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="path/to/image_4.jpg" alt="Linen Look Mandarin Shirt" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Linen Look Mandarin Shirt</p>
+            <p class="product-price">₹1199</p>
+            </div>
+    </div>
+    
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="path/to/image_5.jpg" alt="Regular Fit Mandarin Shirt" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Regular Fit Mandarin Shirt</p>
+            <p class="product-price">₹1199</p>
+            </div>
+    </div>
+
+</div>
+
+</body>
+</html>

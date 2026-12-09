@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combined Music App</title>
+    
+    <link rel="stylesheet" href="index.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <header class="music-header">
+        <div class="nav-left">
+            <i class="fa-brands fa-apple logo-icon"></i>
+            <span>Music</span>
+        </div>
+
+        <div class="nav-main">
+            <div class="player-controls">
+                <button title="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+                <button title="Previous"><i class="fa-solid fa-backward-step"></i></button>
+                <button title="Play" class="play-button"><i class="fa-solid fa-play"></i></button>
+                <button title="Next"><i class="fa-solid fa-forward-step"></i></button>
+                <button title="Repeat"><i class="fa-solid fa-repeat"></i></button>
+                <i class="fa-solid fa-music music-note-icon"></i>
+            </div>
+
+            <div class="center-logo-box">
+                <i class="fa-brands fa-apple center-apple-icon"></i>
+            </div>
+
+            <div class="right-controls">
+                <i class="fa-solid fa-volume-high icon-btn"></i>
+                <input type="range" class="volume-slider" min="0" max="100" value="80">
+                <i class="fa-solid fa-list-ul icon-btn"></i>
+                <button class="btn-signin">
+                    <i class="fa-solid fa-user"></i>
+                    Sign In
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="music-app">
+        
+        <aside class="sidebar">
+            <div class="search-box">
+                <span class="material-icons">search</span>
+                <input type="text" placeholder="Search">
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    <li>
+                        <a href="home.html">
+                            <span class="material-icons">home</span> Home
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="active">
+                            <span class="material-icons">new_releases</span> New
+                        </a>
+                    </li>
+                    <li>
+                        <a href="radio.html">
+                            <span class="material-icons">radio</span> Radio
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <h1>New</h1>
+            
+            <div class="showcase">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>UPDATED PLAYLIST</h4>
+                        <h2>New Music Daily</h2>
+                        <h3>Apple Music</h3>
+                    </div>
+                    <div class="card-image">
+                        <img src="new-music-daily-1.jpg" alt="New Music Daily Playlist">
+                        <p class="caption">Kevin Parker is back into "My Old Ways" on Tame Impala's latest.</p>
+                        </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h4>NEW ALBUM</h4>
+                        <h2>Deadbeat</h2>
+                        <h3>Tame Impala</h3>
+                    </div>
+                    <div class="card-image">
+                        <img src="deadbeat.jpg" alt="Deadbeat Album">
+                        <p class="caption">The Aussie psych auteur completes his journey from lock to rave.</p>
+                        </div>
+                </div>
+            </div>
+
+            <div class="latest-songs">
+                <header class="list-header">
+                    <h2>Latest Songs</h2>
+                </header>
+                <div class="song-grid">
+                    <div class="song-item"> <div class="album-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQHVNBr2EYY8o_rrNqgHFsnXgLzrtR0voozg&s" alt="My Old Ways"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">My Old Ways</span> <span class="explicit-icon">E</span> </div> <span class="artist">Tame Impala</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQA8XaUTie-7kIHehgT4Xk13UCwCid3rrAlwA&s" alt="Back Cooking"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Back Cooking</span> <span class="explicit-icon">E</span> </div> <span class="artist">Gucci Mane, OJ da Juiceman</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://hips.hearstapps.com/hmg-prod/images/el-press-photo-credit-caylee-robillard-jpg-68f16ab7731bd.jpg?crop=1.00xw:0.668xh;0,0.127xh&resize=640:*" alt="Choosin' Texas"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Choosin' Texas</span> </div> <span class="artist">Ella Langley</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaeSYZhattLv0XeJX4v6qcLLwhMpHtiZtK8w&s" alt="Delulu"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Delulu</span> </div> <span class="artist">Muni Long</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://i.scdn.co/image/ab67616d0000b273789ca9e5059aa52e3559a122" alt="Cherry"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Cherry</span> <span class="explicit-icon">E</span> </div> <span class="artist">King Princess</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://i.scdn.co/image/ab67616d0000b27342449dc8d72faa3e65b147d0" alt="jackie chan"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">jackie chan</span> </div> <span class="artist">WHATMORE</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://i.scdn.co/image/ab67616d0000b2733f3e9b76bb402edc64b2ed6b" alt="It Depends"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">It Depends (The Remix) [feat. Bryson Ti...</span> <span class="explicit-icon">E</span> </div> <span class="artist">Chris Brown</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://i.scdn.co/image/ab67616d0000b2730b086eb5d5292778a6ba4e8b" alt="Big Dawg Status"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Big Dawg Status</span> <span class="explicit-icon">E</span> </div> <span class="artist">Bossman Dlow, OJ da Juiceman</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbTSGbbFdHAUlIZNjjqgzDi0Mf1nRIKPzuxQ&s" alt="SAN ANDREAS"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">SAN ANDREAS</span> <span class="explicit-icon">E</span> </div> <span class="artist">Tommy Richman</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://i.scdn.co/image/ab67616d0000b27358d1643766174dd66a25d8b9" alt="Graveyard Whistling"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Graveyard Whistling</span> </div> <span class="artist">Morgan Wallen</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK9u6CS7Gha1IXK_oNSIOJV7pDDi7uZsC2wg&s" alt="Old Tricks"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Old Tricks (feat. Niall Horan)</span> </div> <span class="artist">Thomas Rhett</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://i.scdn.co/image/ab67616d0000b27313fc358abacf786a591467ff" alt="Skin Cleared"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Skin Cleared</span> <span class="explicit-icon">E</span> </div> <span class="artist">Ashnikko</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                </div> 
+            </div> 
+            
+            <div class="new-releases">
+                <header class="section-header">
+                    <h2>New Releases</h2>
+                </header>
+                <div class="album-grid">
+                    <div class="album-item"> <div class="album-art-container"> <img src="deadbeat.jpg" alt="Deadbeat"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="album-title-line"> <span class="album-title">Deadbeat</span> <span class="explicit-icon-small">E</span> </div> <span class="album-artist">Tame Impala</span> </div>
+                    <div class="album-item"> <div class="album-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZYUH9vuhmfw8JUWEJm_YJh9c1jcVBFSQ28g&s" alt="From The Pyre"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="album-title-line"> <span class="album-title">From The Pyre</span> </div> <span class="album-artist">The Last Dinner Party</span> </div>
+                    <div class="album-item"> <div class="album-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSSGMuviMtbwdub2mBGo2cqqGdIEpJWWpjbw&s" alt="Episodes"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="album-title-line"> <span class="album-title">Episodes</span> <span class="explicit-icon-small">E</span> </div> <span class="album-artist">Gucci Mane</span> </div>
+                    <div class="album-item"> <div class="album-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIqk5pCj0DUKiS9d6-NI6BOi-qo6F6FYCFEA&s" alt="Smoochies"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="album-title-line"> <span class="album-title">Smoochies</span> <span class="explicit-icon-small">E</span> </div> <span class="album-artist">Ashnikko</span> </div>
+                    <div class="album-item"> <div class="album-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSG_7qRnsKPSqfJqLg_-97p1O2CkcTN8mnHaw&s" alt="One Night Only"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="album-title-line"> <span class="album-title">One Night Only</span> </div> <span class="album-artist">Gunna</span> </div>
+                    <div class="album-item"> <div class="album-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7FjfpzFR8x98W3Bnj581Q9XuNQTb_sEuXcQ&s" alt="Kicking My Feet"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="album-title-line"> <span class="album-title">Kicking My Feet</span> </div> <span class="album-artist">Dual</span> </div>
+                    <div class="album-item"> <div class="album-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgnmjZhyvG00VhChm4nf9fQBWNi4NvGMnLFA&s" alt="TYCOON"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="album-title-line"> <span class="album-title">TYCOON</span> <span class="explicit-icon-small">E</span> </div> <span class="album-artist">To Della Sine</span> </div>
+                    <div class="album-item"> <div class="album-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-yyxCEbkiWPh-oMa_FTqesDht7OTsGRhdQg&s" alt="Karma 4"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="album-title-line"> <span class="album-title">Karma 4</span> <span class="explicit-icon-small">E</span> </div> <span class="album-artist">Dave East</span> </div>
+                    <div class="album-item"> <div class="album-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSckHWGqbg4oxQqM6vCHUWOm3rqHv53PSMfJA&s" alt="Play (The Remixes) - EP"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="album-title-line"> <span class="album-title">Play (The Remixes) - EP</span> </div> <span class="album-artist">Ed Sheeran</span> </div>
+                    <div class="album-item"> <div class="album-art-container"> <img src="https://media.pitchfork.com/photos/5cef5e12c13a455b07e836c7/1:1/w_1500,h_1500,c_limit/Liam-Gallagher-GettyImages-980745236%20(1).jpg" alt="I quit. (deluxe)"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="album-title-line"> <span class="album-title">I quit. (deluxe)</span> </div> <span class="album-artist">LIA M</span> </div>
+                </div> 
+            </div>
+
+            <div class="updated-playlists">
+                <header class="section-header">
+                    <h2>Updated Playlists</h2>
+                </header>
+                <div class="playlist-grid">
+                    <div class="playlist-item"> <div class="playlist-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-OPG9Bso73bmFSLbpLUxzJ-fOa-pGMYBaWw&s" alt="New Music Daily"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <span class="playlist-title">New Music Daily</span> <span class="playlist-source">Apple Music</span> </div>
+                    <div class="playlist-item"> <div class="playlist-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwM5HaoQ0bOMF4IVsbal4bPWI6AczGE1VSDQ&s" alt="Viral Syncs"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <span class="playlist-title">Viral Syncs</span> <span class="playlist-source">Apple Music</span> </div>
+                    <div class="playlist-item"> <div class="playlist-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRZFjEEEWUeexBI1GbqL5q6JPCtj2lHROmOA&s" alt="A-List Pop"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <span class="playlist-title">A-List Pop</span> <span class="playlist-source">Apple Music Pop</span> </div>
+                    <div class="playlist-item"> <div class="playlist-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzFd9-gaglM7JysAhMvh5PWraIKZyhdVy1zQ&s" alt="As Heard at the Movies"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <span class="playlist-title">As Heard at the Movies</span> <span class="playlist-source">Apple Music Film, TV & Stage</span> </div>
+                    <div class="playlist-item"> <div class="playlist-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRvyEJ2wrcGqi8FZ978atSknBdtHrIHhgDQQ&s" alt="Alpha"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <span class="playlist-title">Alpha</span> <span class="playlist-source">Apple Music</span> </div>
+                    <div class="playlist-item"> <div class="playlist-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTexBDNdHrYEqK6iKFeAFlMKRT_dycXPr7kfQ&s" alt="Halloween Screenfest!"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <span class="playlist-title">Halloween Screenfest!</span> <span class="playlist-source">Apple Music</span> </div>
+                    <div class="playlist-item"> <div class="playlist-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFCVa-gEOeLGvEBHhSmudfpcSF3abKgLMRMQ&s" alt="Today's Hits"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <span class="playlist-title">Today's Hits</span> <span class="playlist-source">Apple Music Hits</span> </div>
+                    <div class="playlist-item"> <div class="playlist-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtStHzOX_Qu88hFzg5oG1zOhiIJEi-nGdMlg&s" alt="Headspace"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <span class="playlist-title">Headspace</span> <span class="playlist-source">Apple Music Electronic</span> </div>
+                    <div class="playlist-item"> <div class="playlist-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQz-QCYz0U1nc7zfNea_XcriqgzffMC17pvIw&s" alt="¡Dale Play!"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <span class="playlist-title">¡Dale Play!</span> <span class="playlist-source">Apple Music Latin</span> </div>
+                    <div class="playlist-item"> <div class="playlist-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3sBo175C7dauxaHBHFWNwf0QcjlLeJhA6JQ&s" alt="FEELS"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <span class="playlist-title">FEELS</span> <span class="playlist-source">Apple Music Chill</span> </div>
+                </div> 
+            </div>
+            
+            <div class="artists-section">
+                <header class="section-header">
+                    <h2>Artists in Their Own Words</h2>
+                </header>
+                <div class="artists-row">
+                    <div class="artist-item"> <div class="artist-card-visual bg-brown"> <span class="apple-music-logo"> <i class="fa-brands fa-apple"></i> Music </span> <span class="track-by-track-label">Track by Track</span> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAdZRIYGtPrrHPdupia4QlQapXYrGOX1cdkg&s" alt="TEN: The Story Goes On" class="artist-album-art"> </div> <div class="artist-card-info"> <span class="artist-title">Track by Track: TWICE on TEN: The Story Goes On</span> <span class="artist-source">Apple Music K-Pop</span> </div> </div>
+                    <div class="artist-item"> <div class="artist-card-visual bg-blue"> <span class="apple-music-logo"> <i class="fa-brands fa-apple"></i> Music </span> <span class="track-by-track-label">Track by Track</span> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBvlJ5hu47SrcnRT0fYW9KwAKL3IwXPsnkwQ&s" alt="Armageddon" class="artist-album-art"> </div> <div class="artist-card-info"> <span class="artist-title">Track by Track: aespa on Rich Man - The 6th Mini Album</span> <span class="artist-source">Apple Music K-Pop</span> </div> </div>
+                    <div class="artist-item"> <div class="artist-card-visual bg-tan theme-light"> <span class="apple-music-logo"> <i class="fa-brands fa-apple"></i> Music </span> <span class="track-by-track-label">Track by Track</span> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXbTqnkOByCcdVUIifOxm3HRhjv2-9Y_p41w&s" alt="Cancionera" class="artist-album-art"> </div> <div class="artist-card-info"> <span class="artist-title">Track by Track: Natalia Lafourcade on Cancionera</span> <span class="artist-source">Apple Music Latin</span> </div> </div>
+                    <div class="artist-item"> <div class="artist-card-visual bg-indigo"> <span class="apple-music-logo"> <i class="fa-brands fa-apple"></i> Music </span> <span class="track-by-track-label">Track by Track</span> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgBL-9uTAbcLliGpf3KxTIvvoPKoTT2_4lGw&s" alt="KARMA" class="artist-album-art"> </div> <div class="artist-card-info"> <span class="artist-title">Track by Track: Stray Kids on KARMA</span> <span class="artist-source">Apple Music K-Pop</span> </div> </div>
+                    <div class="artist-item"> <div class="artist-card-visual bg-orange theme-light"> <span class="apple-music-logo"> <i class="fa-brands fa-apple"></i> Music </span> <span class="track-by-track-label">Track by Track</span> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsOCnHuyHXIYLZ-UMRamf_C_s_c6gSSIYWZQ&s" alt="POR SI ALGUIEN NOS ESCUCHA" class="artist-album-art"> </div> <div class="artist-card-info"> <span class="artist-title">Track by Track: Kapo on POR SI ALGUIEN NOS ESCUCHA</span> <span class="artist-source">Apple Music Latino</span> </div> </div>
+                </div>
+            </div>
+
+            <div class="trending-songs"> 
+                <header class="list-header">
+                    <h2>Trending Songs</h2> 
+                </header>
+                <div class="song-grid">
+                    <div class="song-item"> <div class="album-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTB65hK6jk57JNOVUXa4nDpWQNYva2rrJyQdg&s" alt="Untitled (How Does It Feel)"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Untitled (How Does It Feel)</span> </div> <span class="artist">D'Angelo</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxxYKuOKatUXuRIBJOeKUU0FVcs3qaJ8HNUA&s" alt="Maui Wowie"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Maui Wowie</span> <span class="explicit-icon">E</span> </div> <span class="artist">Kid Cudi</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt4RIHYF7OaY4-dJ_WHvEkcUwRVLDwDvy4GQ&s" alt="Actually Romantic"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Actually Romantic</span> <span class="explicit-icon">E</span> </div> <span class="artist">Taylor Swift</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5uLaoSEhBxu4gDE2I2kxHj-agbO4W_7vokA&s" alt="Folded"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Folded</span> </div> <span class="artist">Kehlani</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzgso-zho4CVbuc-ovQN9jMFwqvU1SG6Fp0A&s" alt="When Did You Get Hot?"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">When Did You Get Hot?</span> </div> <span class="artist">Sabrina Carpenter</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRO2HfyH4eIkiJUyXp02-iP4pMj2lkfg1JWIg&s" alt="TIT FOR TAT"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">TIT FOR TAT</span> <span class="explicit-icon">E</span> </div> <span class="artist">Tate McRae</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://upload.wikimedia.org/wikipedia/en/c/c3/Man_I_Need_by_Olivia_Dean.png" alt="Man I Need"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Man I Need</span> </div> <span class="artist">Olivia Dean</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrcfDsiTLLu7eFGCHruA4fr4ob6VTuIv08XA&s" alt="Pretty & Petty"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Pretty & Petty</span> <span class="explicit-icon">E</span> </div> <span class="artist">Cardi B</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVU4h9fuL3Bnz1lzMIONVk-THnem6To7DKlg&s" alt="DtMF"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">DtMF</span> <span class="explicit-icon">E</span> </div> <span class="artist">Bad Bunny</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPgBdN02BgEEAne-TpvRLYvgjh222Tkn5-2A&s" alt="YUKON"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">YUKON</span> </div> <span class="artist">Justin Bieber</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzUcgx5J4cBHwkCjeHZ-DueKz1I06bm85GCw&s" alt="Friend Zone"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Friend Zone</span> </div> <span class="artist">Thundercat</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="song-item"> <div class="album-art"> <img src="https://i.ytimg.com/vi/iUZyn_w6Y1Q/hqdefault.jpg?v=68dc225a" alt="Take Me Thru Dere"> <div class="play-icon-overlay"> <i class="fa-solid fa-play"></i> </div> </div> <div class="song-info"> <div class="title-line"> <span class="title">Take Me Thru Dere</span> <span class="explicit-icon">E</span> </div> <span class="artist">Metro Boomin, Quavo, Breskii, YKNIECE</span> </div> <div class="more-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                </div> 
+            </div> 
+
+            <div class="listening-section">
+                <header class="section-header">
+                    <h2>Everyone's Listening To</h2>
+                </header>
+                <div class="listening-row">
+                    <div class="listening-item"> <div class="listening-art-container"> <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/7d/71/c5/7d71c5d6-c73d-75cd-7d96-3180723f386f/mza_7300933506351380236.png/486x486bb.png" alt="D'Angelo Essentials"> <div class="essentials-overlay"> <span class="apple-music-logo-large"> <i class="fa-brands fa-apple"></i> Music </span> <span class="essentials-text">Essentials</span> </div> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="listening-info"> <span class="listening-title">D'Angelo Essentials</span> </div> <span class="listening-source">Apple Music R&B</span> </div>
+                    <div class="listening-item"> <div class="listening-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgs7U_VvULwLn4AcOZ9OFsgTfDIBa02zIqlw&s" alt="The Life of a Showgirl"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="listening-info"> <span class="listening-title">The Life of a Showgirl</span> <span class="explicit-icon-small">E</span> </div> <span class="listening-source">Taylor Swift</span> </div>
+                    <div class="listening-item"> <div class="listening-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxRSeDIdDwQh4d9dItTe20bpNdtUA21c7kYA&s" alt="Sincerely: P.S."> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="listening-info"> <span class="listening-title">Sincerely: P.S.</span> <span class="explicit-icon-small">E</span> </div> <span class="listening-source">Kali Uchis</span> </div>
+                    <div class="listening-item"> <div class="listening-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvZwpHQ3HIzE49Si-OUyjtq2ipvdVIfrgnwg&s" alt="Solace & The Vices"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="listening-info"> <span class="listening-title">Solace & The Vices</span> <span class="explicit-icon-small">E</span> </div> <span class="listening-source">Bryson Tiller</span> </div>
+                    <div class="listening-item"> <div class="listening-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTk7TkQVye1zXlrxC2NasVMByFynkSSbCWB_A&s" alt="F1 The Album"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="listening-info"> <span class="listening-title">F1 The Album</span> <span class="explicit-icon-small">E</span> </div> <span class="listening-source">Various Artists</span> </div>
+                </div>
+            </div>
+
+            <div class="new-for-october">
+                <h2 class="new-for-october-title">New for October</h2>
+                <div class="cards-row">
+                    <div class="card-item"> <div class="card-image-container"> <img src="https://upload.wikimedia.org/wikipedia/commons/a/a2/Jack-o%27-Lantern_2003-10-31.jpg" alt="Halloween"> </div> <span class="card-title">Halloween</span> </div>
+                    <div class="card-item"> <div class="card-image-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRZ9jeqNQXDcrgeoWW1TmAOfl0vz5hV3jvYg&s" alt="Road to Halftime"> </div> <span class="card-title">Road to Halftime</span> </div>
+                    <div class="card-item"> <div class="card-image-container"> <img src="https://ca-times.brightspotcdn.com/dims4/default/4dceaae/2147483647/strip/true/crop/5464x5464+0+0/resize/1200x1200!/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2Fe2%2Ff1%2F4d39cccb4e7fb4832f85e430cff6%2Ftloaspromo.JPG" alt="Taylor Swift's New Act"> </div> <span class="card-title">Taylor Swift's New Act</span> </div>
+                    <div class="card-item"> <div class="card-image-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXnsgO_LbyknXRcKRYFmZSHY1vNdsbty8uZw&s" alt="Sound Therapy"> </div> <span class="card-title">Sound Therapy</span> </div>
+                </div>
+            </div>
+
+            <div class="daily-charts-section">
+                <header class="section-header">
+                    <h2>Daily Top 100</h2>
+                </header>
+                <div class="charts-row">
+                    <div class="chart-item"> <div class="top-100-card"> <div class="card-top-header"> <span class="top-100-title">Top 100</span> <span class="apple-music-logo-dark"> <i class="fa-brands fa-apple"></i> Music </span> </div> <h3 class="region-title">Global</h3> <div class="chart-image-wrapper"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaAO1cJZPk1ETmcW7Ke6CAYbWs2LqAqk2qvA&s" alt="Top 100 Global" class="chart-image"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> </div> <span class="chart-title">Top 100: Global</span> <span class="chart-source">Apple Music</span> </div>
+                    <div class="chart-item"> <div class="top-100-card"> <div class="card-top-header"> <span class="top-100-title">Top 100</span> <span class="apple-music-logo-dark"> <i class="fa-brands fa-apple"></i> Music </span> </div> <h3 class="region-title">United States of America</h3> <div class="chart-image-wrapper"><img src="https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/5a/9a/09/5a9a098c-9be3-52de-678b-bfb622419cfe/532c1a0a-fca6-4d47-8c2f-04e7c8a042ab.png/1200x600wp-60.jpg" alt="Top 100 USA" class="chart-image"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> </div> <span class="chart-title">Top 100: USA</span> <span class="chart-source">Apple Music</span> </div>
+                    <div class="chart-item"> <div class="top-100-card"> <div class="card-top-header"> <span class="top-100-title">Top 100</span> <span class="apple-music-logo-dark"> <i class="fa-brands fa-apple"></i> Music </span> </div> <h3 class="region-title">México</h3> <div class="chart-image-wrapper"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMyBQ7MSanL6VJetrP8u4nSlTrl14odNqpVg&s" alt="Top 100 Mexico" class="chart-image"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> </div> <span class="chart-title">Top 100: Mexico</span> <span class="chart-source">Apple Music</span> </div>
+                    <div class="chart-item"> <div class="top-100-card"> <div class="card-top-header"> <span class="top-100-title">Top 100</span> <span class="apple-music-logo-dark"> <i class="fa-brands fa-apple"></i> Music </span> </div> <h3 class="region-title">United Kingdom</h3> <div class="chart-image-wrapper"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFwmtANTZL7WOX-uBxUBb3IpxDTzZXMxllPQ&s" alt="Top 100 UK" class="chart-image"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> </div> <span class="chart-title">Top 100: UK</span> <span class="chart-source">Apple Music</span> </div>
+                    <div class="chart-item"> <div class="top-100-card"> <div class="card-top-header"> <span class="top-100-title">Top 100</span> <span class="apple-music-logo-dark"> <i class="fa-brands fa-apple"></i> Music </span> </div> <h3 class="region-title">Canada</h3> <div class="chart-image-wrapper"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaDUA0zLDqUR8P2vj8ezgDXAR6t478HoV4dg&s" alt="Top 100 Canada" class="chart-image"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> </div> <span class="chart-title">Top 100: Canada</span> <span class="chart-source">Apple Music</span> </div>
+                </div>
+            </div>
+            
+            <div class="city-charts-section">
+                <header class="section-header">
+                    <h2>City Charts</h2>
+                </header>
+                <div class="city-charts-row">
+                    <div class="city-chart-item"> <div class="city-chart-card"> <div class="city-card-header"> <span class="city-chart-title-small">Top 25</span> <span class="apple-music-logo-dark"> <i class="fa-brands fa-apple"></i> Music </span> </div> <h3 class="city-chart-title-large">New York City</h3> <div class="city-image-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAEhB56Dd1-K49LD-xkBbCwFaAtzMkmsH9tg&s" alt="New York City skyline"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> </div> <span class="city-chart-caption-title">Top 25: New York City</span> <span class="city-chart-caption-source">Apple Music</span> </div>
+                    <div class="city-chart-item"> <div class="city-chart-card"> <div class="city-card-header"> <span class="city-chart-title-small">Top 25</span> <span class="apple-music-logo-dark"> <i class="fa-brands fa-apple"></i> Music </span> </div> <h3 class="city-chart-title-large">Los Angeles</h3> <div class="city-image-container"> <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/65/62/1d/65621dfc-53db-4fe3-7fb4-6a2d52ac543e/U0MtTVMtV1ctVG9wXzI1LUxvc19BbmdlbGVzLUFEQU1fSUQ9MTU1NTk5MzY0Ny5wbmc.png/1200x630wp-60.jpg" alt="Los Angeles skyline"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> </div> <span class="city-chart-caption-title">Top 25: Los Angeles</span> <span class="city-chart-caption-source">Apple Music</span> </div>
+                    <div class="city-chart-item"> <div class="city-chart-card"> <div class="city-card-header"> <span class="city-chart-title-small">Top 25</span> <span class="apple-music-logo-dark"> <i class="fa-brands fa-apple"></i> Music </span> </div> <h3 class="city-chart-title-large">Atlanta</h3> <div class="city-image-container"> <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/97/65/1a/97651ac2-a24c-0f40-1809-84c08075a2da/U0MtTVMtV1ctVG9wXzI1LUF0bGFudGEtQURBTV9JRD0xNTU1OTkzODkwLnBuZw.png/1200x600wp-60.jpg" alt="Atlanta skyline"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> </div> <span class="city-chart-caption-title">Top 25: Atlanta</span> <span class="city-chart-caption-source">Apple Music</span> </div>
+                    <div class="city-chart-item"> <div class="city-chart-card"> <div class="city-card-header"> <span class="city-chart-title-small">Top 25</span> <span class="apple-music-logo-dark"> <i class="fa-brands fa-apple"></i> Music </span> </div> <h3 class="city-chart-title-large">Nashville</h3> <div class="city-image-container"> <img src="https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/34/4c/1f/344c1f00-f95f-03b0-cab9-7a8b91275a7e/U0MtTVMtV1ctVG9wXzI1LU5hc2h2aWxsZS1BREFNX0lEPTE1NTU5OTQwNDgucG5n.png/1200x630wp-60.jpg" alt="Nashville skyline"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> </div> <span class="city-chart-caption-title">Top 25: Nashville</span> <span class="city-chart-caption-source">Apple Music</span> </div>
+                    <div class="city-chart-item"> <div class="city-chart-card"> <div class="city-card-header"> <span class="city-chart-title-small">Top 25</span> <span class="apple-music-logo-dark"> <i class="fa-brands fa-apple"></i> Music </span> </div> <h3 class="city-chart-title-large">Miami</h3> <div class="city-image-container"> <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/a1/0b/9d/a10b9da6-efd4-b2c1-7279-5aca8d5ec75c/U0MtTVMtV1ctVG9wXzI1LU1pYW1pLUFEQU1fSUQ9MTU1NTk5NDAyMy5wbmc.png/1200x630wp-60.jpg" alt="Miami skyline"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> </div> <span class="city-chart-caption-title">Top 25: Miami</span> <span class="city-chart-caption-source">Apple Music</span> </div>
+                </div>
+                </div>
+
+            <div class="live-radio-section">
+                <header class="section-header">
+                    <h2>Listen to Live Radio Now</h2>
+                </header>
+                <div class="radio-row">
+                    <div class="radio-item"> <div class="radio-card"> <img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Apple_Music_1_Logo.svg" alt="Apple Music 1" class="station-logo"> <div class="play-overlay"> <div class="play-circle"> <i class="fa-solid fa-play" style="margin-left: 3px;"></i> </div> </div> <span class="apple-music-logo-dark"> <i class="fa-brands fa-apple"></i> Music </span> <span class="live-indicator">···</span> </div> <div class="radio-info"> <span class="radio-title">Apple Music 1</span> </div> <span class="radio-source">Apple Music</span> </div>
+                    <div class="radio-item"> <div class="radio-card"> <img src="https://media.idownloadblog.com/wp-content/uploads/2020/08/Apple-Music-Hits-image-001.jpg" alt="Apple Music Hits" class="station-logo"> <div class="play-overlay"> <div class="play-circle"> <i class="fa-solid fa-play" style="margin-left: 3px;"></i> </div> </div> <div class="apple-music-radio-logo-bottom"> <span><i class="fa-brands fa-apple"></i> Music</span> <span class="radio-logo-text radio-blue"> Radio</span> </div> </div> <div class="radio-info"> <span class="radio-title">Apple Music Hits</span> </div> <span class="radio-source">Apple Music</span> </div>
+                    <div class="radio-item"> <div class="radio-card"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNEeHt3W092GdLqAOuFfVlvuJpIfDQIH06Qg&s" alt="Apple Música Uno" class="station-logo"> <div class="play-overlay"> <div class="play-circle"> <i class="fa-solid fa-play" style="margin-left: 3px;"></i> </div> </div> <div class="apple-music-radio-logo-bottom"> <span><i class="fa-brands fa-apple"></i> Music</span> <span class="radio-logo-text radio-pink"> Radio</span> </div> </div> <div class="radio-info"> <span class="radio-title">Apple Música Uno</span> <span class="explicit-icon-small">E</span> </div> <span class="radio-source">Apple Music</span> </div>
+                    <div class="radio-item"> <div class="radio-card"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThDLO9UT0l9wNGytNXrtGFMrkFM_UWRCzAIA&s" alt="Apple Music Club" class="station-logo"> <div class="play-overlay"> <div class="play-circle"> <i class="fa-solid fa-play" style="margin-left: 3px;"></i> </div> </div> <div class="apple-music-radio-logo-bottom"> <span><i class="fa-brands fa-apple"></i> Music</span> <span class="radio-logo-text radio-black"> Radio</span> </div> </div> <div class="radio-info"> <span class="radio-title">Apple Music Club</span> <span class="explicit-icon-small">E</span> </div> <span class="radio-source">Apple Music</span> </div>
+                    <div class="radio-item"> <div class="radio-card"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIln3YaoXBj9I85FeZTwAAAQbzfQpbbn_tOA&s" alt="Apple Music Country" class="station-logo"> <div class="play-overlay"> <div class="play-circle"> <i class="fa-solid fa-play" style="margin-left: 3px;"></i> </div> </div> <div class="apple-music-radio-logo-bottom"> <span><i class="fa-brands fa-apple"></i> Music</span> <span class="radio-logo-text radio-orange"> Radio</span> </div> </div> <div class="radio-info"> <span class="radio-title">Apple Music Country</span> </div> <span class="radio-source">Apple Music</span> </div>
+                </div>
+            </div>
+
+            <div class="radio-episodes-section">
+                <header class="section-header">
+                    <h2>New Radio Episodes</h2>
+                </header>
+                <div class="episodes-grid">
+                    <div class="episode-item"> <div class="episode-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwnQCgYhSZA2giYUXoxWr3DLwHSmRh4nY1aw&s" alt="Soulection Episode 705"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="episode-info"> <span class="show-title">Soulection</span> <span class="episode-title">Episode 705</span> <span class="episode-description">A D'Angelo Tribute by Joe Kay & Sahar Habibi.</span> </div> <div class="episode-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="episode-item"> <div class="episode-art"> <img src="https://is1-ssl.mzstatic.com/image/thumb/PodcastSource211/v4/27/f5/81/27f581a5-4bee-054e-90a1-dd8d59e0a742/c1ccd278-fa3c-406d-b18f-c354af095b09.png/1200x1200bf-60.jpg" alt="Mobb Deep Mix"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="episode-info"> <span class="show-title">Charlie Sloth Rap Show</span> <span class="episode-title">Mobb Deep Mix</span> <span class="episode-description">A special mix to celebrate the Queensbridge rap duo.</span> </div> <div class="episode-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="episode-item"> <div class="episode-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPpAT_HLMtRaElOUleW_G_r6fpXfl41g4UsQ&s" alt="CORTIS, Olivia Dean and Oliver Sim"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="episode-info"> <span class="show-title">The Zane Lowe Show</span> <span class="episode-title">CORTIS, Olivia Dean and Oliver Sim</span> <span class="episode-description">All three artists join Zane live.</span> </div> <div class="episode-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="episode-item"> <div class="episode-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZogDglx5F9ZLip6Zih4JNJe5NOVswnT-zwA&s" alt="Sam Fender"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="episode-info"> <span class="show-title">Rocket Hour</span> <span class="episode-title">Sam Fender</span> <span class="episode-description">Sam and Elton John talk about their collab "Talk to You."</span> </div> <div class="episode-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="episode-item"> <div class="episode-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJvp9xHCZHdwXZjyWmjP4IMbo7mYBMJntMNA&s" alt="Tame Impala"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="episode-info"> <span class="show-title">New Music Daily Radio</span> <span class="episode-title">Tame Impala</span> <span class="episode-description">Kevin Parker dives into the world of Deadbeat.</span> </div> <div class="episode-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                    <div class="episode-item"> <div class="episode-art"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTClfNTPBStAyyqucaCLMuPLXH6lBwMAm1i2w&s" alt="100 años de Celia Cruz"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="episode-info"> <span class="show-title">Somos</span> <span class="episode-title">100 años de Celia Cruz</span> <span class="episode-description">Homenaje a la reina de la salsa.</span> </div> <div class="episode-options"> <i class="fa-solid fa-ellipsis"></i> </div> </div>
+                </div>
+                </div>
+
+            <div class="interviews-section">
+                <header class="section-header">
+                    <h2>Watch Interviews and More</h2>
+                </header>
+                <div class="interviews-row">
+                    <div class="interview-item"> <div class="interview-image-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6UWA07CjAMWz3xrb58OFp0YfJye4iPur4Cg&s" alt="Silvana Estrada interview"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <span class="interview-title">Silvana Estrada: The Zane Lowe Interview</span> <span class="interview-subtitle">Silvana Estrada, Zane Lowe</span> </div>
+                    <div class="interview-item"> <div class="interview-image-container"> <div class="interview-image-split"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTEhs-ADIhnLhTegvsqbVBScAP34O0_61q4g&s" alt="Elton John" class="split-image"> <img src="https://static.standard.co.uk/2021/11/17/09/elton-john-sam-fender-1.jpg?width=1200" alt="Sam Fender" class="split-image"> </div> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <span class="interview-title">Elton John's Rocket Hour with Sam Fender</span> <span class="interview-subtitle">5 min 2 sec</span> </div>
+                    <div class="interview-item"> <div class="interview-image-container"> <img src="https://townsquare.media/site/204/files/2025/07/attachment-Chris-Young-new-album.jpg?w=1200&q=75&format=natural" alt="Chris Young interview"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <span class="interview-title">Chris Young talks I Didn't Come Here To Leave</span> <span class="interview-subtitle">8 min 54 sec</span> </div>
+                    <div class="interview-item"> <div class="interview-image-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVzjRBO1OY1aNQ7oQTAO30Z2jU0hA451bvCw&s" alt="Maria Zardoya interview"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <span class="interview-title">Maria on Not for Radio</span> <span class="interview-subtitle">23 min 33 sec</span> </div>
+                </div>
+                </div>
+                
+                <div class="coming-soon-section">
+                <header class="section-header">
+                    <h2>Coming Soon</h2>
+                </header>
+                <div class="coming-soon-row">
+                    <div class="coming-soon-item"> <div class="coming-soon-art-container"> <img src="https://images.genius.com/b46f7570a251b8b1504b626e41a06b7e.1000x1000x1.png" alt="Finally Over It"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="coming-soon-info"> <span class="coming-soon-title">Finally Over It</span> <span class="explicit-icon-small">E</span> </div> <span class="coming-soon-artist">Summer Walker</span> </div>
+                    <div class="coming-soon-item"> <div class="coming-soon-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFlKEL4kc5dux63-G5FUHgA7PeIkXrD7TQIQ&s" alt="Everybody Scream"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="coming-soon-info"> <span class="coming-soon-title">Everybody Scream</span> <span class="explicit-icon-small">E</span> </div> <span class="coming-soon-artist">Florence + the Machine</span> </div>
+                    <div class="coming-soon-item"> <div class="coming-soon-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOAqhcYL8eut3WB_SRUiMgyYNWUFRUU44i3g&s" alt="Just Getting Started"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="coming-soon-info"> <span class="coming-soon-title">Just Getting Started</span> <span class="explicit-icon-small">E</span> </div> <span class="coming-soon-artist">Kodak Black</span> </div>
+                    <div class="coming-soon-item"> <div class="coming-soon-art-container"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTgiiIGpGsIzA_e1brKn41F1QLBVWCtwo5Sg&s" alt="USB"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="coming-soon-info"> <span class="coming-soon-title">USB</span> <span class="explicit-icon-small">E</span> </div> <span class="coming-soon-artist">Fred again..</span> </div>
+                    <div class="coming-soon-item"> <div class="coming-soon-art-container"> <img src="https://images.genius.com/ac34b9df223882a6449490622d634798.1000x1000x1.png" alt="Wicked: For Good - The Soundtrack"> <div class="play-overlay-hover"><i class="fa-solid fa-play"></i></div> </div> <div class="coming-soon-info"> <span class="coming-soon-title">Wicked: For Good - The Soundtrack</span> <span class="explicit-icon-small">E</span> </div> <span class="coming-soon-artist">Wicked Movie Cast, Cynthia Erivo, Ariana Grande</span> </div>
+                </div>
+            </div>
+
+            <div class="more-to-explore-section">
+                <h2 class="explore-title">More to Explore</h2>
+                <div class="explore-grid">
+                    <a href="#" class="explore-item"> <span>Spatial Audio</span> <span class="chevron">›</span> </a>
+                    <a href="#" class="explore-item"> <span>Charts</span> <span class="chevron">›</span> </a>
+                    <a href="#" class="explore-item"> <span>Decades</span> <span class="chevron">›</span> </a>
+                    <a href="#" class="explore-item"> <span>Music Videos</span> <span class="chevron">›</span> </a>
+                    <a href="#" class="explore-item"> <span>Browse by Genre</span> <span class="chevron">›</span> </a>
+                    <a href="#" classs="explore-item"> <span>Moods and Activities</span> <span class="chevron">›</span> </a>
+                </div>
+            </div>
+
+            <footer class="apple-footer">
+                <div class="footer-languages">
+                    <a href="#">United States</a> 
+                    <a href="#">Español (México)</a> 
+                    <a href="#">العربية</a> 
+                    <a href="#">Русский</a> 
+                    <a href="#">简体中文</a> 
+                    <a href="#">Français (France)</a> 
+                    <a href="#">한국어</a> 
+                    <a href="#">Português (Brazil)</a> 
+                    <a href="#">Tiếng Việt</a> 
+                    <a href="#">繁體中文 (台灣)</a>
+                </div>
+                <div class="footer-bottom-row">
+                    <div class="footer-copyright">
+                        Copyright &copy; 2025 Apple Inc. All rights reserved.
+                    </div>
+                    <div class="footer-legal-links">
+                        <a href="#">Internet Service Terms</a> 
+                        <a href="#">Apple Music & Privacy</a> 
+                        <a href="#">Cookie Warning</a> 
+                        <a href="#">Support</a> 
+                        <a href="#">Feedback</a>
+                    </div>
+                    </div>
+            </footer>
+
+        </main>
+    </div>
+    
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Styled Card</title>
+  <style>
+    body {
+      background: rgb(78, 170, 167);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    #hoverCard {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 320px;
+      height: 120px;
+      border: 2px solid #fff;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+      font-size: 1.2rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    #hoverCard:hover {
+      background: #fff;
+      color: #000;
+      transform: scale(1.05);
+      box-shadow: 0 12px 25px rgba(255,255,255,0.2);
+    }
+
+    #name1 {
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      width: 280px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    #name1:focus {
+      box-shadow: 0 0 8px #00ffcc;
+    }
+
+    #btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #00ffcc;
+      color: #000;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #btn:hover {
+      background: #00cc99;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,255,204,0.4);
+    }
+  </style>
+</head>
+<body>
+    <h1>Add Event Listner</h1>
+    <h2>3. Mouse Enter / Leave - Highlight Card </h2>
+    <div 
+    id="hoverCard"
+    style="
+            width: 400px;
+            height: 200px;
+            border: 1px solid gray;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            "
+            >
+              Move your mouse over
+            </div>
+
+            <p>content 1</p>
+
+            <input id="name1" type="text" placeholder="Enter Name" />
+            <button id="btn">Submit</button>
+    <script src="index.js"> </script>
+    
+</body>
+</html>

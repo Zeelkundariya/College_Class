@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Gallery Clone</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f8f8f8;
+        }
+
+        .product-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start; 
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            flex: 1 1 200px; 
+            max-width: 280px; 
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .product-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            font-size: 18px;
+            line-height: 1;
+            color: #ccc;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .wishlist-btn:hover {
+            color: #d84545; 
+            border-color: #d84545;
+        }
+
+        .product-details {
+            padding-top: 10px;
+        }
+
+        .product-name {
+            font-size: 15px;
+            color: #333;
+            margin: 0 0 4px 0;
+            line-height: 1.2;
+        }
+
+        .product-price {
+            font-weight: bold;
+            font-size: 16px;
+            color: #000;
+            margin: 0 0 6px 0;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 4px;
+            margin-top: 5px;
+        }
+
+        .color-swatch {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+        
+        .color-swatch.black { background-color: black; }
+        .color-swatch.lightpink { background-color: #f7e1df; }
+        .color-swatch.beige { background-color: #e6d3c2; }
+        .color-swatch.white { background-color: white; }
+        .color-swatch.green { background-color: #556b2f; }
+
+
+        .color-swatch.selected {
+            border: 2px solid black;
+            padding: 1px;
+            box-shadow: 0 0 0 1px white; 
+        }
+        
+        .color-swatch.more {
+            background-color: #f8f8f8;
+            border: 1px solid #000;
+            color: #000;
+            font-size: 10px;
+            line-height: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="product-gallery">
+
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="https://cdn.shopify.com/s/files/1/0420/7073/7058/files/4mss4431-04_1.jpg?v=1761059872&quality=80" alt="Linen Blend Regular Fit Shirt" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Linen Blend Regular Fit Shirt</p>
+            <p class="product-price">₹1399</p>
+            <div class="color-options">
+                <span class="color-swatch black selected"></span>
+                <span class="color-swatch lightpink"></span>
+                <span class="color-swatch white"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="https://cdn.shopify.com/s/files/1/0420/7073/7058/files/4msn1310-18_1.jpg?v=1760528405&quality=80" alt="Octet Elbow Patch Shirt" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Octet Elbow Patch Shirt</p>
+            <p class="product-price">₹1199</p>
+            <div class="color-options">
+                <span class="color-swatch black selected"></span>
+                <span class="color-swatch white"></span>
+                <span class="color-swatch green"></span>
+                <span class="color-swatch more">+6</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="https://cdn.shopify.com/s/files/1/0420/7073/7058/files/4msn1310-17_1.jpg?v=1761588594&quality=80" alt="Octet Elbow Patch Oxford Shirt" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Octet Elbow Patch Oxford Shirt</p>
+            <p class="product-price">₹1199</p>
+                <span class="color-swatch black selected"></span>
+                <span class="color-swatch white"></span>
+                <span class="color-swatch green"></span>
+                <span class="color-swatch more">+6</span>
+
+            </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="https://cdn.shopify.com/s/files/1/0420/7073/7058/files/4mss4387-03_1.jpg?v=1761059902&quality=80" alt="Slim Fit Checks Shirt" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Slim Fit Checks Shirt</p>
+            <p class="product-price">₹1199</p>
+            <div class="color-options">
+
+            </div>
+        </div>
+    </div>
+    
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="https://cdn.shopify.com/s/files/1/0420/7073/7058/files/4msn1310-19_1.jpg?v=1761059878&quality=80" alt="Octet Elbow Patch Shirt" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Octet Elbow Patch Shirt</p>
+            <p class="product-price">₹1199</p>
+            <div class="color-options">
+                <span class="color-swatch black"></span>
+                <span class="color-swatch white selected"></span>
+                <span class="color-swatch green"></span>
+                <span class="color-swatch more">+6</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

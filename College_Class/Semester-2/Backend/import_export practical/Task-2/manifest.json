@@ -1,0 +1,9 @@
+{
+    "name":"Converter",
+    "description":"km to cm, miles and feet",
+    "version":"1.0.0",
+    "manifest_version":3,
+    "action":{ 
+    "default_popup":"index.html"
+} 
+}

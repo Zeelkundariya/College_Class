@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veeba Deals and Promotions</title>
+    <style>
+        /* --- General Setup --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #e9f0f9; /* Light blue/grey background to match the image */
+        }
+        
+        /* Main Container for the entire section */
+        .promo-section-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px; 
+            margin: 0 auto;
+            background-color: #e9f0f9; /* Ensure background color matches the surrounding area */
+            padding: 30px 0;
+        }
+
+        /* --- 1. Deals Grid (Main Left Area) --- */
+        .deals-grid-area {
+            flex-grow: 1;
+            display: flex;
+            justify-content: flex-start; /* Aligns deals to the left */
+            gap: 40px; /* Space between deal columns */
+            padding-right: 50px;
+        }
+
+        .deal-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 120px; /* Fixed width for each deal column */
+            cursor: pointer;
+        }
+
+        .deal-graphic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* Styling for the first three circular deal graphics */
+        .deal-graphic.buy4 {
+            /* Placeholder for BUY 4 @ 589 graphic */
+            background-color: #ffccb5; /* Light peach/orange background */
+            font-size: 16px;
+            font-weight: bold;
+            color: #d1510d;
+            line-height: 1.2;
+            padding: 10px;
+            background-image: url('deal4_graphic_url.png'); 
+        }
+
+        .deal-graphic.buy3 {
+            /* Placeholder for BUY 3 @ 469 graphic */
+            background-color: #ffeea5; /* Light yellow background */
+            font-size: 16px;
+            font-weight: bold;
+            color: #d1a50d;
+            line-height: 1.2;
+            padding: 10px;
+            background-image: url('deal3_graphic_url.png'); 
+        }
+
+        .deal-graphic.flash {
+            /* Placeholder for FLASH SALE graphic */
+            background-color: #ffdf7a; /* Bright yellow background */
+            font-size: 16px;
+            font-weight: bold;
+            color: #8c7322;
+            line-height: 1.2;
+            padding: 10px;
+            background-image: url('flash_graphic_url.png'); 
+        }
+        
+        /* Styling for the fourth deal which is product images */
+        .deal-graphic.combo img {
+            width: 120px; /* Wider to accommodate bottles */
+            height: 100px;
+            object-fit: contain;
+            border-radius: 0;
+            background-color: transparent; /* No circular background */
+        }
+
+        .deal-name {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        /* --- 2. Promotional Sidebar (Right Area) --- */
+        .promo-sidebar {
+            width: 300px;
+            padding: 0 30px;
+            /* No border-left in this screenshot, but keeping the layout separation */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .promo-image {
+            max-width: 100%;
+            height: 250px; 
+            margin-bottom: 15px;
+            border-radius: 5px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Added box shadow to simulate the raised edge around the image */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); 
+        }
+
+        .promo-actual-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .promo-text {
+            font-size: 18px;
+            font-weight: 500;
+            color: #3b3a69; 
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .shop-button {
+            background-color: #3b3a69; 
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="promo-section-container">
+        
+        <div class="deals-grid-area">
+            
+            <div class="deal-item">
+                <div class="deal-graphic buy4">
+                    <img src="buy4_at_589_url.png" alt="Buy 4 at 589" class="deal-graphic-img">
+                </div>
+                <span class="deal-name">Buy 4 at 589</span>
+            </div>
+
+            <div class="deal-item">
+                <div class="deal-graphic buy3">
+                    <img src="buy3_at_469_url.png" alt="Buy 3 at 469" class="deal-graphic-img">
+                </div>
+                <span class="deal-name">Buy 3 at 469</span>
+            </div>
+
+            <div class="deal-item">
+                <div class="deal-graphic flash">
+                    <img src="flash_sale_url.png" alt="Flash Sale" class="deal-graphic-img">
+                </div>
+                <span class="deal-name">Flash Deals</span>
+            </div>
+
+            <div class="deal-item">
+                <div class="deal-graphic combo">
+                    <img src="combo_deal_products_url.png" alt="Combo Deals Products">
+                </div>
+                <span class="deal-name">Combo Deals</span>
+            </div>
+
+        </div>
+
+        <div class="promo-sidebar">
+            <div class="promo-image">
+                <img class="promo-actual-image" src="promo_image_url.png" alt="Discover our Range of Sauces, Spreads & Dressings">
+            </div>
+            
+            <p class="promo-text">
+                **Discover our Range of<br>Sauces, Spreads & Dressings**
+            </p>
+            
+            <a href="#" class="shop-button">
+                Shop by Category
+            </a>
+        </div>
+
+    </div>
+</body>
+</html>

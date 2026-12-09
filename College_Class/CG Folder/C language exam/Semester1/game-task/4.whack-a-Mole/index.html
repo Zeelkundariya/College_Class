@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whack-a-Mole Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+        <h1>🔨 Whack-a-Mole 🔨</h1>
+
+        <div class="scoreboard">
+            <div class="score-box">
+                <h3>Score</h3>
+                <div id="score">0</div>
+            </div>
+
+            <div class="score-box">
+                <h3>Time</h3>
+                <div id="timeLeft">30</div>
+            </div>
+
+            <div class="score-box">
+                <h3>Hits</h3>
+                <div id="hits">0</div>
+            </div>
+
+            <div class="score-box">
+                <h3>Best</h3>
+                <div id="maxScore">0</div>
+            </div>
+        </div>
+
+        <p id="lastGame" style="text-align:center;color:white;"></p>
+        <p id="fastHit" style="text-align:center;color:white;"></p>
+
+        <div class="whack-msg" id="whackMsg">Whack!</div>
+
+        <button id="startBtn" class="start-btn">Start Game</button>
+        <button id="resetBtn" class="reset-btn">Reset Game</button>
+        <button id="pauseBtn" class="pause-btn">Pause Game</button>
+
+        <div class="game-board">
+            <div class="hole"><div class="mole"></div></div>
+            <div class="hole"><div class="mole"></div></div>
+            <div class="hole"><div class="mole"></div></div>
+            <div class="hole"><div class="mole"></div></div>
+            <div class="hole"><div class="mole"></div></div>
+            <div class="hole"><div class="mole"></div></div>
+        </div>
+</div>
+
+
+    <video id="bg-video" autoplay muted loop>
+        <source src="./WhatsApp Video 2025-11-03 at 09.33.45_8e0358a1 - Copy.mp4" type="video/mp4">
+    </video>
+
+    
+    <script src="index.js"></script>
+</body>
+</html>

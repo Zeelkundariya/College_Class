@@ -1,0 +1,1204 @@
+{
+    "questions": [
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where salaryLPA is greater than 30?",
+            "options": [
+                "{ salaryLPA: { $gte: 30 } }",
+                "{ salaryLPA: { $gt: 30 } }",
+                "{ salaryLPA: 30 }",
+                "{ salaryLPA > 30 }"
+            ],
+            "answer": "{ salaryLPA: { $gt: 30 } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where experience is exactly 3?",
+            "options": [
+                "{ experience: { $eq: 3 } }",
+                "{ experience: 3 }",
+                "Both A and B",
+                "{ experience == 3 }"
+            ],
+            "answer": "Both A and B",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Find jobs where company is Google AND location is Bangalore.",
+            "options": [
+                "{ company:\"Google\", location:\"Bangalore\" }",
+                "{ $and:[ {company:\"Google\"}, {location:\"Bangalore\"} ] }",
+                "Both A and B",
+                "{ company:\"Google\" || location:\"Bangalore\" }"
+            ],
+            "answer": "Both A and B",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where salaryLPA is between 20 and 30 inclusive?",
+            "options": [
+                "{ salaryLPA:{ $gt:20,$lt:30 } }",
+                "{ salaryLPA:{ $gte:20,$lte:30 } }",
+                "{ salaryLPA:[20,30] }",
+                "{ salaryLPA:{ $range:[20,30] } }"
+            ],
+            "answer": "{ salaryLPA:{ $gte:20,$lte:30 } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where experience is NOT equal to 2?",
+            "options": [
+                "{ experience:{ $ne:2 } }",
+                "{ experience:{ $not:2 } }",
+                "{ experience !=2 }",
+                "{ experience:{ $exclude:2 } }"
+            ],
+            "answer": "{ experience:{ $ne:2 } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query ensures both \"MongoDB\" and \"Node.js\" exist in skills?",
+            "options": [
+                "{ skills:{ $in:[\"MongoDB\",\"Node.js\"] } }",
+                "{ skills:{ $all:[\"MongoDB\",\"Node.js\"] } }",
+                "{ skills:[\"MongoDB\",\"Node.js\"] }",
+                "{ skills:{ $size:2 } }"
+            ],
+            "answer": "{ skills:{ $all:[\"MongoDB\",\"Node.js\"] } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query checks experience is even?",
+            "options": [
+                "{ experience:{ $mod:[2,0] } }",
+                "{ experience:{ $even:true } }",
+                "{ experience%2==0 }",
+                "Not possible"
+            ],
+            "answer": "{ experience:{ $mod:[2,0] } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query compares salaryLPA and experience?",
+            "options": [
+                "{ salaryLPA:{ $gt:experience } }",
+                "{ $expr:{ $gt:[\"$salaryLPA\",\"$experience\"] } }",
+                "{ $compare:[\"salaryLPA\",\"experience\"] }",
+                "Not possible"
+            ],
+            "answer": "{ $expr:{ $gt:[\"$salaryLPA\",\"$experience\"] } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Projection to show only company and salaryLPA without _id:",
+            "options": [
+                "{ company:1, salaryLPA:1 }",
+                "{ company:1, salaryLPA:1, _id:0 }",
+                "{ company:true, salaryLPA:true }",
+                "{ company:1, salaryLPA:0 }"
+            ],
+            "answer": "{ company:1, salaryLPA:1, _id:0 }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Correct skip value for page=3, size=10:",
+            "options": [
+                "20",
+                "30",
+                "10",
+                "40"
+            ],
+            "answer": "20",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which index best supports filtering by location and sorting by salaryLPA descending?",
+            "options": [
+                "{ salaryLPA:-1 }",
+                "{ location:1, salaryLPA:-1 }",
+                "{ salaryLPA:-1, location:1 }",
+                "{ location:1 }"
+            ],
+            "answer": "{ location:1, salaryLPA:-1 }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "If explain() shows COLLSCAN, it means:",
+            "options": [
+                "Index used",
+                "Full collection scanned",
+                "Join performed",
+                "Error"
+            ],
+            "answer": "Full collection scanned",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which stage groups jobs by company?",
+            "options": [
+                "$match",
+                "$group",
+                "$project",
+                "$sort"
+            ],
+            "answer": "$group",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "To count total jobs per company:",
+            "options": [
+                "$group with $sum:1",
+                "$count",
+                "Both A and B",
+                "$size"
+            ],
+            "answer": "Both A and B",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which pipeline is correct to find average salary per location?",
+            "options": [
+                "$group only",
+                "$match \u2192 $group",
+                "$group \u2192 $match",
+                "$sort \u2192 $group"
+            ],
+            "answer": "$match \u2192 $group",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where salaryLPA is less than or equal to 20?",
+            "options": [
+                "{ salaryLPA: { $lt: 20 } }",
+                "{ salaryLPA: { $lte: 20 } }",
+                "{ salaryLPA: 20 }",
+                "{ salaryLPA: { $le: 20 } }"
+            ],
+            "answer": "{ salaryLPA: { $lte: 20 } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where location is NOT \"Remote\"?",
+            "options": [
+                "{ location: { $ne: \"Remote\" } }",
+                "{ location: { $not: \"Remote\" } }",
+                "{ location != \"Remote\" }",
+                "{ location: { $exclude: \"Remote\" } }"
+            ],
+            "answer": "{ location: { $ne: \"Remote\" } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where experience is either 2, 4, or 6?",
+            "options": [
+                "{ experience: [2,4,6] }",
+                "{ experience: { $in: [2,4,6] } }",
+                "{ experience: { $all: [2,4,6] } }",
+                "{ experience: { $or: [2,4,6] } }"
+            ],
+            "answer": "{ experience: { $in: [2,4,6] } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query correctly finds jobs where company is neither Google nor Amazon?",
+            "options": [
+                "{ company: { $ne: [\"Google\",\"Amazon\"] } }",
+                "{ company: { $nin: [\"Google\",\"Amazon\"] } }",
+                "{ $nor: [{company:\"Google\"}, {company:\"Amazon\"}] }",
+                "Both B and C"
+            ],
+            "answer": "Both B and C",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where salaryLPA is greater than 25 AND experience is at least 3?",
+            "options": [
+                "{ salaryLPA:{ $gt:25 }, experience:{ $gte:3 } }",
+                "{ $and:[{salaryLPA:{ $gt:25 }},{experience:{ $gte:3 }}] }",
+                "Both A and B",
+                "{ $or:[...] }"
+            ],
+            "answer": "Both A and B",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which projection hides only the skills field?",
+            "options": [
+                "{ skills:0 }",
+                "{ skills:false }",
+                "{ skills:null }",
+                "{ skills:remove }"
+            ],
+            "answer": "{ skills:0 }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which projection shows only company, role, and location?",
+            "options": [
+                "{ company:1, role:1, location:1 }",
+                "{ company:true, role:true, location:true }",
+                "Both A and B (excluding _id by default)",
+                "{ company:1, role:1, location:1, _id:0 }"
+            ],
+            "answer": "{ company:1, role:1, location:1, _id:0 }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "If index is { location:1, salaryLPA:-1 }, which query uses prefix rule correctly?",
+            "options": [
+                "Filter by location only",
+                "Filter by salary only",
+                "Sort by salary only",
+                "Filter by experience"
+            ],
+            "answer": "Filter by location only",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "If query filters only by salaryLPA but index is { location:1, salaryLPA:1 }, what happens?",
+            "options": [
+                "Full index used",
+                "Partial index used",
+                "Prefix rule violated",
+                "Error"
+            ],
+            "answer": "Prefix rule violated",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which aggregation finds total jobs per location?",
+            "options": [
+                "$group: { _id:\"$location\", total:{ $sum:1 } }",
+                "$match: { location }",
+                "$project: { location }",
+                "$sort: { location:1 }"
+            ],
+            "answer": "$group: { _id:\"$location\", total:{ $sum:1 } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which aggregation calculates average salary per company?",
+            "options": [
+                "$group: { _id:\"$company\", avgSalary:{ $avg:\"$salaryLPA\" } }",
+                "$group: { company:{ $avg:\"$salaryLPA\" } }",
+                "$avg: \"$salaryLPA\"",
+                "$project: { avgSalary }"
+            ],
+            "answer": "$group: { _id:\"$company\", avgSalary:{ $avg:\"$salaryLPA\" } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which pipeline order is correct for performance?",
+            "options": [
+                "$group \u2192 $match",
+                "$match \u2192 $group",
+                "$sort \u2192 $match",
+                "$limit \u2192 $match"
+            ],
+            "answer": "$match \u2192 $group",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which stage calculates new field doubleSalary = salaryLPA * 2?",
+            "options": [
+                "$project",
+                "$addFields",
+                "$group",
+                "$match"
+            ],
+            "answer": "$addFields",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where salaryLPA is greater than experience \u00d7 6?",
+            "options": [
+                "$expr with $multiply",
+                "$gt only",
+                "$sum",
+                "Not possible"
+            ],
+            "answer": "$expr with $multiply",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which stage sorts jobs by salaryLPA descending?",
+            "options": [
+                "{ $sort: { salaryLPA: -1 } }",
+                "{ $sort: { salaryLPA: 1 } }",
+                "{ $order: { salaryLPA: -1 } }",
+                "{ $arrange: { salaryLPA: -1 } }"
+            ],
+            "answer": "{ $sort: { salaryLPA: -1 } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "To get top 5 highest salary jobs using aggregation:",
+            "options": [
+                "$limit:5 only",
+                "$sort \u2192 $limit",
+                "$limit \u2192 $sort",
+                "$group"
+            ],
+            "answer": "$sort \u2192 $limit",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which explain output stage indicates index usage?",
+            "options": [
+                "COLLSCAN",
+                "IXSCAN",
+                "SORT",
+                "LIMIT"
+            ],
+            "answer": "IXSCAN",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "If docsExamined = 1000 and nReturned = 10, performance is:",
+            "options": [
+                "Efficient",
+                "Poorly optimized",
+                "Perfect",
+                "Indexed"
+            ],
+            "answer": "Poorly optimized",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which index type is best for searching skills using keywords?",
+            "options": [
+                "Compound",
+                "Hashed",
+                "Text",
+                "Multikey"
+            ],
+            "answer": "Text",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Hashed index is best suited for:",
+            "options": [
+                "Range queries",
+                "Sorting",
+                "Equality queries",
+                "Regex"
+            ],
+            "answer": "Equality queries",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where salaryLPA is NOT less than 20?",
+            "options": [
+                "{ salaryLPA:{ $gte:20 } }",
+                "{ salaryLPA:{ $not:{ $lt:20 } } }",
+                "Both A and B",
+                "{ salaryLPA:20 }"
+            ],
+            "answer": "Both A and B",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where experience is less than 3 OR salaryLPA \u2265 30?",
+            "options": [
+                "$or query",
+                "Implicit AND",
+                "$all",
+                "$size"
+            ],
+            "answer": "$or query",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query checks that skills array contains at least one element?",
+            "options": [
+                "{ skills:{ $exists:true } }",
+                "{ skills:{ $size:1 } }",
+                "{ skills:{ $not:{ $size:0 } } }",
+                "{ skills:true }"
+            ],
+            "answer": "{ skills:{ $not:{ $size:0 } } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which stage renames salaryLPA to salary in output?",
+            "options": [
+                "$project:{ salary:\"$salaryLPA\" }",
+                "$group",
+                "$match",
+                "$addFields only"
+            ],
+            "answer": "$project:{ salary:\"$salaryLPA\" }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which aggregation finds maximum experience per role?",
+            "options": [
+                "$group:{ _id:\"$role\", maxExp:{ $max:\"$experience\" } }",
+                "$group:{ role:{ $max:\"$experience\" } }",
+                "$project:{ max:\"$experience\" }",
+                "$match"
+            ],
+            "answer": "$group:{ _id:\"$role\", maxExp:{ $max:\"$experience\" } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which aggregation finds minimum salary per location?",
+            "options": [
+                "$group:{ _id:\"$location\", minSalary:{ $min:\"$salaryLPA\" } }",
+                "$sum",
+                "$avg",
+                "$project"
+            ],
+            "answer": "$group:{ _id:\"$location\", minSalary:{ $min:\"$salaryLPA\" } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which stage reduces dataset size before grouping?",
+            "options": [
+                "$sort",
+                "$match",
+                "$limit",
+                "$lookup"
+            ],
+            "answer": "$match",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "If index supports sort, blocking sort:",
+            "options": [
+                "Happens",
+                "Does not happen",
+                "Always happens",
+                "Never changes"
+            ],
+            "answer": "Does not happen",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where role is Backend Developer AND experience between 2 and 5?",
+            "options": [
+                "Implicit AND with $gte and $lte",
+                "$or",
+                "$all",
+                "Not possible"
+            ],
+            "answer": "Implicit AND with $gte and $lte",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where salaryLPA is either 28, 30, or 35?",
+            "options": [
+                "$in",
+                "$all",
+                "$size",
+                "$nor"
+            ],
+            "answer": "$in",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which aggregation counts total number of jobs?",
+            "options": [
+                "$count",
+                "$group with $sum:1",
+                "Both A and B",
+                "$size"
+            ],
+            "answer": "Both A and B",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which field in explain() shows returned documents?",
+            "options": [
+                "docsExamined",
+                "nReturned",
+                "totalDocs",
+                "winningPlan"
+            ],
+            "answer": "nReturned",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "If index is not used, explain shows:",
+            "options": [
+                "IXSCAN",
+                "COLLSCAN",
+                "TEXTSCAN",
+                "GROUP"
+            ],
+            "answer": "COLLSCAN",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where salaryLPA between 18 and 28 AND experience even?",
+            "options": [
+                "$gte,$lte + $mod",
+                "$in",
+                "$all",
+                "$exists"
+            ],
+            "answer": "$gte,$lte + $mod",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where company starts with letter \"G\"?",
+            "options": [
+                "{ company:{ $regex:\"^G\" } }",
+                "{ company:\"G%\" }",
+                "{ company:{ $startsWith:\"G\" } }",
+                "{ company:G* }"
+            ],
+            "answer": "{ company:{ $regex:\"^G\" } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which index improves filtering by company and experience together?",
+            "options": [
+                "{ company:1, experience:1 }",
+                "{ experience:1 }",
+                "{ company:-1 }",
+                "Text index"
+            ],
+            "answer": "{ company:1, experience:1 }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which stage flattens skills array before grouping?",
+            "options": [
+                "$unwind",
+                "$split",
+                "$flatten",
+                "$explode"
+            ],
+            "answer": "$unwind",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which aggregation finds total salary per company?",
+            "options": [
+                "$group:{ _id:\"$company\", total:{ $sum:\"$salaryLPA\" } }",
+                "$sum",
+                "$project",
+                "$match"
+            ],
+            "answer": "$group:{ _id:\"$company\", total:{ $sum:\"$salaryLPA\" } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where salaryLPA is greater than 40 OR experience \u2265 6?",
+            "options": [
+                "$or query",
+                "Implicit AND",
+                "$all",
+                "$size"
+            ],
+            "answer": "$or query",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which aggregation finds average experience per location?",
+            "options": [
+                "$group:{ _id:\"$location\", avgExp:{ $avg:\"$experience\" } }",
+                "$sum",
+                "$project",
+                "$limit"
+            ],
+            "answer": "$group:{ _id:\"$location\", avgExp:{ $avg:\"$experience\" } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "If too many indexes exist, insert performance:",
+            "options": [
+                "Improves",
+                "Slows down",
+                "Unaffected",
+                "Doubles"
+            ],
+            "answer": "Slows down",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which is best practice in aggregation performance?",
+            "options": [
+                "Group first",
+                "Match early",
+                "Lookup first",
+                "Sort first"
+            ],
+            "answer": "Match early",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which stage joins jobs with another collection?",
+            "options": [
+                "$join",
+                "$lookup",
+                "$merge",
+                "$combine"
+            ],
+            "answer": "$lookup",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds jobs where experience is exactly 5?",
+            "options": [
+                "{ experience:5 }",
+                "{ experience:{ $eq:5 } }",
+                "Both A and B",
+                "{ experience ==5 }"
+            ],
+            "answer": "Both A and B",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which is correct pipeline to get top 3 highest salary jobs?",
+            "options": [
+                "$limit \u2192 $sort",
+                "$sort \u2192 $limit",
+                "$group \u2192 $limit",
+                "$match \u2192 $limit"
+            ],
+            "answer": "$sort \u2192 $limit",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query displays only name and rating without _id?",
+            "options": [
+                "{ name:1, rating:1 }",
+                "{ name:1, rating:1, _id:0 }",
+                "{ name:true, rating:true }",
+                "{ rating:0 }"
+            ],
+            "answer": "{ name:1, rating:1, _id:0 }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query hides only the URL field but shows all other fields?",
+            "options": [
+                "{ URL:0 }",
+                "{ URL:false }",
+                "{ URL:null }",
+                "{ URL:remove }"
+            ],
+            "answer": "{ URL:0 }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query sorts restaurants by rating from highest to lowest?",
+            "options": [
+                ".sort({ rating:1 })",
+                ".sort({ rating:-1 })",
+                ".order({ rating:-1 })",
+                ".sort(rating)"
+            ],
+            "answer": ".sort({ rating:-1 })",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query sorts restaurants alphabetically by name?",
+            "options": [
+                ".sort({ name:1 })",
+                ".sort({ name:-1 })",
+                ".sort(name)",
+                ".order({ name:1 })"
+            ],
+            "answer": ".sort({ name:1 })",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "For page = 3 and page size = 10, what is the correct skip value?",
+            "options": [
+                "10",
+                "20",
+                "30",
+                "40"
+            ],
+            "answer": "20",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query retrieves restaurants where rating is between 4 and 5 inclusive?",
+            "options": [
+                "{ rating:{ $gt:4, $lt:5 } }",
+                "{ rating:{ $gte:4, $lte:5 } }",
+                "{ rating:[4,5] }",
+                "{ rating:{ $in:[4,5] } }"
+            ],
+            "answer": "{ rating:{ $gte:4, $lte:5 } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds restaurants where type_of_food is \"Thai\"?",
+            "options": [
+                "{ type_of_food:\"Thai\" }",
+                "{ type_of_food:{ $eq:\"Thai\" } }",
+                "Both A and B",
+                "{ food:\"Thai\" }"
+            ],
+            "answer": "Both A and B",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds restaurants where name starts with letter \"A\"?",
+            "options": [
+                "{ name:{ $regex:\"^A\" } }",
+                "{ name:\"A%\" }",
+                "{ name:{ $startsWith:\"A\" } }",
+                "{ name:A* }"
+            ],
+            "answer": "{ name:{ $regex:\"^A\" } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds restaurants where postcode ends with \"3JH\"?",
+            "options": [
+                "{ postcode:{ $regex:\"3JH$\" } }",
+                "{ postcode:\"%3JH\" }",
+                "{ postcode:{ $end:\"3JH\" } }",
+                "{ postcode:3JH$ }"
+            ],
+            "answer": "{ postcode:{ $regex:\"3JH$\" } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query sorts first by type_of_food (A\u2192Z) and then by rating (high\u2192low)?",
+            "options": [
+                ".sort({ type_of_food:1, rating:-1 })",
+                ".sort({ rating:-1, type_of_food:1 })",
+                ".sort(type_of_food, rating)",
+                ".order({ type_of_food:1, rating:-1 })"
+            ],
+            "answer": ".sort({ type_of_food:1, rating:-1 })",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query returns the first 5 highest rated restaurants?",
+            "options": [
+                ".limit(5)",
+                ".sort({ rating:-1 }).limit(5)",
+                ".limit(5).sort({ rating:-1 })",
+                ".sort({ rating:1 }).limit(5)"
+            ],
+            "answer": ".sort({ rating:-1 }).limit(5)",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query returns the bottom 3 restaurants based on rating?",
+            "options": [
+                ".sort({ rating:-1 }).limit(3)",
+                ".sort({ rating:1 }).limit(3)",
+                ".limit(3)",
+                ".skip(3)"
+            ],
+            "answer": ".sort({ rating:1 }).limit(3)",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query counts total number of restaurants?",
+            "options": [
+                ".count()",
+                ".countDocuments()",
+                "Aggregation with $count",
+                "All are valid approaches"
+            ],
+            "answer": "All are valid approaches",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "If you sort without an index on rating, explain() will likely show:",
+            "options": [
+                "IXSCAN",
+                "COLLSCAN",
+                "TEXTSCAN",
+                "GROUP"
+            ],
+            "answer": "COLLSCAN",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which index improves sorting by rating?",
+            "options": [
+                "{ rating:1 }",
+                "{ name:1 }",
+                "{ postcode:1 }",
+                "{ type_of_food:1 }"
+            ],
+            "answer": "{ rating:1 }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query hides both address and address_line_2?",
+            "options": [
+                "{ address:0, address_line_2:0 }",
+                "{ address:false, address_line_2:false }",
+                "Both A and B",
+                "{ address:null }"
+            ],
+            "answer": "Both A and B",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query retrieves restaurants where outcode starts with \"CF\"?",
+            "options": [
+                "{ outcode:{ $regex:\"^CF\" } }",
+                "{ outcode:\"CF%\" }",
+                "{ outcode:{ $start:\"CF\" } }",
+                "{ outcode:CF* }"
+            ],
+            "answer": "{ outcode:{ $regex:\"^CF\" } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Why should sorting be applied before pagination?",
+            "options": [
+                "To reduce memory",
+                "To ensure correct page order",
+                "To create index",
+                "To group data"
+            ],
+            "answer": "To ensure correct page order",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "If skip is applied before sort, result will:",
+            "options": [
+                "Be correctly ordered globally",
+                "Skip after sorting automatically",
+                "Potentially return incorrect page ordering",
+                "Cause error"
+            ],
+            "answer": "Potentially return incorrect page ordering",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query returns page 2 of Thai restaurants (5 per page) sorted by rating descending?",
+            "options": [
+                ".find({type_of_food:\"Thai\"}).sort({rating:-1}).skip(5).limit(5)",
+                ".find({type_of_food:\"Thai\"}).limit(5).skip(5).sort({rating:-1})",
+                ".find().skip(5)",
+                ".sort({rating:-1})"
+            ],
+            "answer": ".find({type_of_food:\"Thai\"}).sort({rating:-1}).skip(5).limit(5)",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which stage is used to join users and orders collections?",
+            "options": [
+                "$join",
+                "$lookup",
+                "$link",
+                "$connect"
+            ],
+            "answer": "$lookup",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "In $lookup, which field connects users._id to orders.userId?",
+            "options": [
+                "foreignField",
+                "localField",
+                "joinField",
+                "refField"
+            ],
+            "answer": "localField",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Correct $lookup configuration to join users with orders is:",
+            "options": [
+                "{\n  \"$lookup\":{\n    \"from\":\"orders\",\n    \"localField\":\"_id\",\n    \"foreignField\":\"userId\",\n    \"as\":\"orders\"\n  }\n}",
+                "{\n  \"$lookup\":{\n    \"from\":\"users\",\n    \"localField\":\"userId\",\n    \"foreignField\":\"_id\",\n    \"as\":\"orders\"\n  }\n}",
+                "$join:\"orders\"",
+                "{ $lookup:\"orders\" }"
+            ],
+            "answer": "{\n  \"$lookup\":{\n    \"from\":\"orders\",\n    \"localField\":\"_id\",\n    \"foreignField\":\"userId\",\n    \"as\":\"orders\"\n  }\n}",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "After $lookup, the joined data appears as:",
+            "options": [
+                "Object",
+                "String",
+                "Array",
+                "Number"
+            ],
+            "answer": "Array",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which stage is required to flatten the orders array?",
+            "options": [
+                "$group",
+                "$project",
+                "$unwind",
+                "$match"
+            ],
+            "answer": "$unwind",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which pipeline finds users from Delhi with their orders?",
+            "options": [
+                "[\n { \"$match\":{ \"city\":\"Delhi\" } },\n { \"$lookup\":{ \"from\":\"orders\", \"localField\":\"_id\", \"foreignField\":\"userId\", \"as\":\"orders\" } }\n]",
+                "Only $lookup",
+                "Only $match",
+                "$group"
+            ],
+            "answer": "[\n { \"$match\":{ \"city\":\"Delhi\" } },\n { \"$lookup\":{ \"from\":\"orders\", \"localField\":\"_id\", \"foreignField\":\"userId\", \"as\":\"orders\" } }\n]",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "To find users who have placed at least one order, we should:",
+            "options": [
+                "$match:{ orders:[] }",
+                "$match:{ orders:{ $ne:[] } }",
+                "$group",
+                "$limit"
+            ],
+            "answer": "$match:{ orders:{ $ne:[] } }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "To find users who have NOT placed any order:",
+            "options": [
+                "$match:{ orders:[] }",
+                "$match:{ orders:{ $ne:[] } }",
+                "$unwind",
+                "$sort"
+            ],
+            "answer": "$match:{ orders:[] }",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which stage calculates total spending per user?",
+            "options": [
+                "$project",
+                "$group with $sum",
+                "$match",
+                "$lookup"
+            ],
+            "answer": "$group with $sum",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Correct way to calculate total spending per user:",
+            "options": [
+                "{\n \"$group\":{\n   \"_id\":\"$userId\",\n   \"totalSpending\":{ \"$sum\":\"$price\" }\n }\n}",
+                "{ $sum:\"price\" }",
+                "{ $group:\"price\" }",
+                "{ total:{ $sum } }"
+            ],
+            "answer": "{\n \"$group\":{\n   \"_id\":\"$userId\",\n   \"totalSpending\":{ \"$sum\":\"$price\" }\n }\n}",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which stage must come before grouping if we want city-wise revenue?",
+            "options": [
+                "$lookup",
+                "$match",
+                "$unwind",
+                "$sort"
+            ],
+            "answer": "$unwind",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which accumulator calculates average order value?",
+            "options": [
+                "$sum",
+                "$avg",
+                "$count",
+                "$min"
+            ],
+            "answer": "$avg",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which accumulator finds highest priced order?",
+            "options": [
+                "$min",
+                "$avg",
+                "$max",
+                "$sum"
+            ],
+            "answer": "$max",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "To rename price as orderPrice, which stage is used?",
+            "options": [
+                "$group",
+                "$match",
+                "$project",
+                "$lookup"
+            ],
+            "answer": "$project",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which pipeline correctly sorts users by total spending descending?",
+            "options": [
+                "[\n { \"$lookup\":{...} },\n { \"$unwind\":\"$orders\" },\n { \"$group\":{ \"_id\":\"$_id\", \"total\":{ \"$sum\":\"$orders.price\" } } },\n { \"$sort\":{ \"total\":-1 } }\n]",
+                "$sort only",
+                "$match only",
+                "$limit"
+            ],
+            "answer": "[\n { \"$lookup\":{...} },\n { \"$unwind\":\"$orders\" },\n { \"$group\":{ \"_id\":\"$_id\", \"total\":{ \"$sum\":\"$orders.price\" } } },\n { \"$sort\":{ \"total\":-1 } }\n]",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "If $lookup is used without $unwind, grouping by price will:",
+            "options": [
+                "Fail",
+                "Work on arrays",
+                "Automatically flatten",
+                "Remove documents"
+            ],
+            "answer": "Work on arrays",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which stage reduces fields in final output?",
+            "options": [
+                "$match",
+                "$project",
+                "$group",
+                "$lookup"
+            ],
+            "answer": "$project",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which pipeline order is correct?",
+            "options": [
+                "$group \u2192 $match \u2192 $lookup",
+                "$match \u2192 $lookup \u2192 $group",
+                "$sort \u2192 $match \u2192 $lookup",
+                "$limit \u2192 $group \u2192 $lookup"
+            ],
+            "answer": "$match \u2192 $lookup \u2192 $group",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which query finds top 3 expensive orders with user details?",
+            "options": [
+                "[\n { \"$lookup\":{...} },\n { \"$unwind\":\"$orders\" },\n { \"$sort\":{ \"orders.price\":-1 } },\n { \"$limit\":3 }\n]",
+                "$limit first",
+                "$group only",
+                "$match only"
+            ],
+            "answer": "[\n { \"$lookup\":{...} },\n { \"$unwind\":\"$orders\" },\n { \"$sort\":{ \"orders.price\":-1 } },\n { \"$limit\":3 }\n]",
+            "points": 2
+        },
+        {
+            "kind": "mcq",
+            "text": "Which statement is TRUE about $lookup?",
+            "options": [
+                "It performs inner join only",
+                "It performs left outer join",
+                "It removes unmatched documents",
+                "It modifies data permanently"
+            ],
+            "answer": "It performs left outer join",
+            "points": 2
+        }
+    ]
+}

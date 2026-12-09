@@ -1,0 +1,21 @@
+# 1. Modify your file (using your editor), then stash the changes
+git stash
+
+# 2. Switch to another branch
+git checkout other-branch-name
+
+# 3. Switch back to your original branch
+git checkout -
+
+# 4. Apply the stashed changes and remove them from the stash list
+git stash pop
+
+# 5. Commit your changes (necessary before rebasing)
+git add .
+git commit -m "Your commit message"
+
+# 6. Rebase your branch onto main
+git rebase main
+
+# 7. Tag the specific commit as v2.0
+git tag v2.0

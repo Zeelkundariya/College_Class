@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single Image Display - Bigger</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex; /* Use flexbox to center content */
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+            min-height: 100vh; /* Make body at least viewport height */
+            background-color: #f0f0f0; /* Light background for contrast */
+        }
+
+        .single-image-container {
+            /* ADJUSTMENT: Increased max-width and max-height */
+            max-width: 90%; 
+            max-height: 95vh; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .single-image-container img {
+            max-width: 100%; /* Ensure image fits container */
+            max-height: 100%; /* Ensure image fits container */
+            object-fit: contain; /* Maintain aspect ratio */
+            display: block; /* Remove extra space below image */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* Optional: add a subtle shadow */
+        }
+    </style>
+</head>
+<body>
+    <div class="single-image-container">
+        <img src="your_image_url.png" alt="A single displayed image">
+    </div>
+</body>
+</html>

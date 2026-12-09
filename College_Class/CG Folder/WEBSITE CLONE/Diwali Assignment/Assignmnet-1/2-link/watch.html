@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interviews Row</title>
+    <style>
+        /*
+         * Basic setup for the dark theme
+         */
+        body {
+            /* Using a very dark gray instead of pure black */
+            background-color: #111;
+            color: #f0f0f0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /*
+         * The main container for the whole section
+         */
+        .interviews-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            /* Prevents horizontal scrollbar from appearing on the page */
+            overflow: hidden; 
+        }
+
+        /*
+         * The "Watch Interviews for Free >" title
+         */
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .section-title:hover {
+            color: #ccc;
+        }
+
+        /*
+         * The container for the scrolling row of cards.
+         * This is the most important part.
+         */
+        .interviews-row {
+            display: flex;         /* Aligns children (cards) in a row */
+            overflow-x: auto;    /* Makes the row scroll horizontally */
+            gap: 15px;             /* Creates space BETWEEN the cards */
+            
+            /* Add some padding so content doesn't touch the edge */
+            padding: 2px; 
+            
+            /* Hides the scrollbar visually in Webkit (Chrome/Safari) */
+            /* You can remove this block if you want to see the scrollbar */
+            &::-webkit-scrollbar {
+                display: none; /* Hide scrollbar */
+            }
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        /*
+         * Each individual interview card
+         */
+        .interview-card {
+            /* * Sets a fixed width for each card.
+             * You can change this value.
+             */
+            width: 280px;
+            
+            /* * CRITICAL: This stops the cards from shrinking
+             * to fit the screen. It forces them to stay 280px wide,
+             * which makes the .interviews-row overflow and scroll.
+             */
+            flex-shrink: 0;
+        }
+
+        /*
+         * The video thumbnail image
+         */
+        .card-thumbnail {
+            width: 100%;             /* Fill the card's width */
+            display: block;          /* Removes extra space below image */
+            border-radius: 8px;      /* Rounded corners */
+            
+            /* * Modern CSS to force a 16:9 aspect ratio.
+             * This is perfect for video thumbnails.
+             */
+            aspect-ratio: 16 / 9;
+            
+            /* Ensures image fills the 16:9 box */
+            object-fit: cover;
+            
+            /* Placeholder color while image loads */
+            background-color: #333; 
+            margin-bottom: 10px;     /* Space below image */
+        }
+
+        /*
+         * The title of the interview
+         * (e.g., "Chappell Roan chats to Zane Lowe")
+         */
+        .card-title {
+            font-size: 15px;
+            font-weight: 500; /* Medium weight */
+            color: #f0f0f0;
+            margin: 0 0 4px 0; /* No top margin, 4px bottom margin */
+        }
+
+        /*
+         * The video duration
+         * (e.g., "9 min 38 sec")
+         */
+        .card-duration {
+            font-size: 13px;
+            color: #999; /* Lighter gray color */
+            margin: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="interviews-section">
+        
+        <a href="#" class="section-title">Watch Interviews for Free &rsaquo;</a>
+
+        <div class="interviews-row">
+
+            <div class="interview-card">
+                <img src="https://via.placeholder.com/320x180/E89F30/000000?text=Interview+1" alt="Chappell Roan" class="card-thumbnail">
+                <h3 class="card-title">Chappell Roan chats to Zane Lowe</h3>
+                <p class="card-duration">9 min 38 sec</p>
+            </div>
+
+            <div class="interview-card">
+                <img src="https://via.placeholder.com/320x180/4A3C32/FFFFFF?text=Interview+2" alt="Elton John" class="card-thumbnail">
+                <h3 class="card-title">Elton John's Rocket Hour with Gia Ford</h3>
+                <p class="card-duration">5 min 23 sec</p>
+            </div>
+
+            <div class="interview-card">
+                <img src="https://via.placeholder.com/320x180/373C44/FFFFFF?text=Interview+3" alt="Elton John and Brandi Carlile" class="card-thumbnail">
+                <h3 class="card-title">Elton John and Brandi Carlile on "Swing for the Fences"</h3>
+                <p class="card-duration">4 min 54 sec</p>
+            </div>
+
+            <div class="interview-card">
+                <img src="https://via.placeholder.com/320x180/4A3C32/FFFFFF?text=Interview+4" alt="Elton John and Humble the Great" class="card-thumbnail">
+                <h3 class="card-title">Elton John's Rocket Hour with Humble the Great</h3>
+                <p class="card-duration">4 min 33 sec</p>
+            </div>
+            
+     
+
+        </div>
+    </div>
+
+</body>
+</html>

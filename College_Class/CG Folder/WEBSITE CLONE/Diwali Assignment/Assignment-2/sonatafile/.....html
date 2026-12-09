@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men's Watches - Product Listing Page (32 Cards)</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
+
+    <style>
+        /* ==================================
+          MASTER MERGED CSS STYLES
+          ================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            /* Prioritizing modern sans-serifs */
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f7; 
+            color: #333;
+        }
+
+        /* Overall Layout Container */
+        .overall-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* --- Header/Navigation Styles (from first code block) --- */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo-and-search {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .logo {
+            font-size: 34px;
+            font-weight: bold;
+            color: #007bff; /* Blue */
+            letter-spacing: 1px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 12px 12px;
+            width: 450px;
+        }
+
+        .search-bar i {
+            color: #888;
+            margin-right: 8px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+        }
+        
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            font-size: 20px;
+            color: #333;
+        }
+
+        .main-nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 30px;
+            border-bottom: 1px solid #eee;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 50px;
+            position: relative;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            font-size: 15px;
+            text-transform: uppercase;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+        
+        .location-selector {
+            font-size: 13px;
+            color: #555;
+        }
+        /* --- END Header/Navigation Styles --- */
+
+
+        /* --- Banner & Breadcrumb Styles (from second code block) --- */
+        .watch-banner {
+            display: flex; 
+            border-radius: 12px;
+            overflow: hidden; 
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            height: 300px; 
+            margin: 20px auto; 
+            max-width: 1400px; /* Aligned with overall-container */
+            width: calc(100% - 40px); /* Fill space in overall-container */
+        }
+
+        .banner-left-image { flex-basis: 33%; flex-shrink: 0; }
+        .banner-left-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .banner-right-content { 
+            flex-basis: 67%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-around; 
+            padding: 20px 40px; 
+            background-color: #d9a97c; 
+            position: relative; 
+        }
+        .banner-right-content::before {
+            content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('https://placehold.co/400x400/FFFFFF/CCCCCC?text=Faint+Watch+Dial'); 
+            background-size: contain; background-position: center 60%; background-repeat: no-repeat;
+            opacity: 0.1; z-index: 1; 
+        }
+        .banner-text { position: relative; z-index: 2; margin-right: 50px; }
+        .banner-text h1 { font-family: 'Times New Roman', Times, serif; font-size: 6rem; color: #4a3a2a; margin: 0; }
+        .banner-product-images { display: flex; gap: 20px; position: relative; z-index: 2; }
+        .banner-product-images img { max-width: 140px; height: auto; display: block; }
+
+        .breadcrumbs { margin-bottom: 8px; font-size: 0.9rem; color: #555; padding: 0 20px;}
+        .breadcrumbs a { color: #007bff; text-decoration: none; }
+        .breadcrumbs span { color: #111; font-weight: bold; }
+        .product-count { font-size: 1.3rem; font-weight: 600; color: #333; margin-top: 0; margin-bottom: 20px; padding: 0 20px;}
+
+        /* --- End Banner & Breadcrumb Styles --- */
+
+
+        /* --- Product Listing Page Styles --- */
+        .page-container {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Filters Sidebar */
+        .filters-sidebar {
+            width: 250px; flex-shrink: 0; background-color: #ffffff; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;
+            max-height: calc(100vh - 40px); overflow-y: auto; position: sticky; top: 20px; 
+        }
+        .filter-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e0e0e0; padding-bottom: 10px; margin-bottom: 20px; }
+        .filter-header h3 { margin: 0; }
+        .clear-all { font-size: 0.9em; color: #007bff; text-decoration: none; }
+        .filter-section { margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .filter-section:last-of-type { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+        .filter-section h4 { margin: 0 0 15px 0; font-size: 1em; font-weight: 600; }
+        .filter-list { list-style: none; padding: 0; margin: 0; font-size: 0.9em; }
+        .filter-list li { margin-bottom: 10px; display: flex; align-items: center; }
+        .filter-list label { margin-left: 8px; font-size: 0.9em; cursor: pointer; color: #333; }
+        .more-link { font-size: 0.9em; color: #007bff; font-weight: 600; display: block; margin-top: 10px; }
+
+        /* Main Content */
+        .product-content { flex-grow: 1; }
+        .recommend-section { background-color: #f0f5f0; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .content-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .product-card { 
+            background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; transition: box-shadow 0.3s ease; 
+            display: flex; flex-direction: column; 
+        }
+        .product-image-container { position: relative; background-color: #f0f0f0; }
+        .product-image-container img { width: 100%; height: auto; display: block; }
+        .bestseller-tag { position: absolute; top: 10px; left: 10px; background-color: #d9534f; color: white; padding: 4px 8px; font-size: 0.75em; font-weight: 600; border-radius: 4px; }
+        .wishlist-icon { position: absolute; top: 10px; right: 10px; font-size: 24px; color: #555; background-color: rgba(255, 255, 255, 0.7); border-radius: 50%; padding: 4px; cursor: pointer; }
+        .product-info { padding: 15px; flex-grow: 1; }
+        .info-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; min-height: 25px; }
+        .product-rating { display: inline-block; align-items: center; background-color: #f0f0f0; font-size: 0.8em; padding: 4px 8px; border-radius: 4px; font-weight: 600; }
+        .product-colors { font-size: 0.8em; color: #555; background-color: #f0f0f0; padding: 4px 8px; border-radius: 4px; }
+        .product-name { font-size: 0.9em; font-weight: 500; color: #444; margin: 0 0 10px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .product-price { font-size: 1.1em; font-weight: 600; display: flex; align-items: center; flex-wrap: wrap; }
+        .current-price { color: #333; }
+        .original-price { font-size: 0.8em; color: #999; text-decoration: line-through; margin-left: 8px; }
+        .discount { font-size: 0.8em; color: #d9534f; font-weight: 600; margin-left: 8px; }
+        .view-similar-btn { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 12px; text-align: center; background-color: #f0f5fa; border-top: 1px solid #e0e0e0; color: #007bff; font-weight: 600; text-decoration: none; transition: background-color 0.2s; margin-top: auto; }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="logo-and-search">
+            <div class="logo">SONATA</div>
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search product, style, & more...">
+                <i class="fa-solid fa-microphone"></i>
+            </div>
+        </div>
+        <div class="header-icons">
+            <i class="fa-regular fa-user"></i>
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul class="nav-links">
+            <li><a href="#">Men</a></li>
+            <li><a href="#">Women</a></li>
+            <li><a href="#">Watches</a></li>
+            <li><a href="#">Trending</a></li>
+            <li><a href="#">SF Watches</a></li>
+            <li><a href="#">Poze by Sonata</a></li>
+            <li><a href="#">Sale</a></li>
+            <li><a href="#">More</a></li>
+        </ul>
+        <div class="location-selector">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Select a location to see product availability</span>
+            <a href="#">Add Address</a>
+        </div>
+    </nav>
+    
+    <div class="watch-banner">
+        <div class="banner-left-image">
+            <img src="https://placehold.co/400x300/5a5a5a/white?text=Wrist+Watch" alt="Watch on a wrist">
+        </div>
+        <div class="banner-right-content">
+            <div class="banner-text">
+                <h1>MEN</h1>
+            </div>
+            <div class="banner-product-images">
+                <img src="https://placehold.co/150x150/f0f0f0/333?text=Watch+1" alt="Black dial watch">
+                <img src="https://placehold.co/150x150/f0f0f0/333?text=Watch+2" alt="Green dial watch">
+            </div>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <nav class="breadcrumbs">
+            <a href="#">Home</a> &gt; <span>Men</span>
+        </nav>
+        <h2 class="product-count">678 Watches For Men</h2>
+    </div>
+
+
+    <div class="page-container">
+        
+        <aside class="filters-sidebar">
+            
+            <div class="filter-header">
+                <h3><span class="material-icons-outlined">filter_list</span> Filters</h3>
+                <a href="#" class="clear-all">Clear all</a>
+            </div>
+
+            <div class="filter-section">
+                <h4>Gender</h4>
+                <ul class="filter-list">
+                    <li><input type="checkbox" id="gender-men"><label for="gender-men">Men (654)</label></li>
+                    <li><input type="checkbox" id="gender-women"><label for="gender-women">Women (501)</label></li>
+                    <li><input type="checkbox" id="gender-pair"><label for="gender-pair">Pair (52)</label></li>
+                    <li><input type="checkbox" id="gender-unisex"><label for="gender-unisex">Unisex (22)</label></li>
+                </ul>
+            </div>
+
+            <div class="filter-section">
+                <h4>Price</h4>
+                <div class="price-range-label">Price Range</div>
+                <div class="price-slider"></div>
+                <div class="price-inputs">
+                    <input type="text" value="₹ 595">
+                    <span>to</span>
+                    <input type="text" value="₹ 7795">
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h4>Strap Material</h4>
+                <ul class="filter-list">
+                    <li><input type="checkbox" id="plastic"><label for="plastic">Plastic (136)</label></li>
+                    <li><input type="checkbox" id="silicone"><label for="silicone">Silicone (8)</label></li>
+                    <li><input type="checkbox" id="leather"><label for="leather">Leather (129)</label></li>
+                    <li><input type="checkbox" id="bi-metal"><label for="bi-metal">Bi Metal (7)</label></li>
+                </ul>
+                <a href="#" class="more-link">+11 More</a> 
+            </div>
+            
+            <div class="filter-section">
+                <h4>Strap Color</h4>
+                <ul class="filter-list">
+                    <li><input type="checkbox" id="black-strap"><label for="black-strap">Black (213)</label></li>
+                    <li><input type="checkbox" id="white-strap"><label for="white-strap">White (2)</label></li>
+                    <li><input type="checkbox" id="blue-strap"><label for="blue-strap">Blue (2)</label></li>
+                    <li><input type="checkbox" id="green-strap"><label for="green-strap">Green (20)</label></li>
+                </ul>
+                <a href="#" class="more-link">+31 More</a>
+            </div>
+
+            <div class="filter-section">
+                <h4>Dial Color</h4>
+                <ul class="filter-list">
+                    <li><input type="checkbox" id="beige"><label for="beige">Beige (2)</label></li>
+                    <li><input type="checkbox" id="black"><label for="black">Black (188)</label></li>
+                    <li><input type="checkbox" id="blue"><label for="blue">Blue (96)</label></li>
+                    <li><input type="checkbox" id="brown"><label for="brown">Brown (25)</label></li>
+                </ul>
+                <a href="#" class="more-link">+22 More</a>
+            </div>
+            
+            <div class="filter-section">
+                <h4>Dial Shape</h4>
+                <ul class="filter-list">
+                    <li><input type="checkbox" id="rectangular"><label for="rectangular">Rectangular (34)</label></li>
+                    <li><input type="checkbox" id="round"><label for="round">Round (1601)</label></li>
+                    <li><input type="checkbox" id="navette"><label for="navette">Navette (2)</label></li>
+                    <li><input type="checkbox" id="others"><label for="others">Others (1)</label></li>
+                    <li><input type="checkbox" id="oval"><label for="oval">Oval (46)</label></li>
+                </ul>
+                <a href="#" class="more-link">+12 More</a>
+            </div>
+            
+            <div class="filter-section">
+                <h4>Discounts</h4>
+                <ul class="filter-list">
+                    <li><input type="checkbox" id="dis10"><label for="dis10">Upto 10% Off (4)</label></li>
+                    <li><input type="checkbox" id="dis20"><label for="dis20">10% - 20% Off (8)</label></li>
+                    <li><input type="checkbox" id="dis30"><label for="dis30">20% - 30% Off (119)</label></li>
+                    <li><input type="checkbox" id="dis40"><label for="dis40">30% - 40% Off (6)</label></li>
+                </ul>
+                <a href="#" class="more-link">+5 More</a>
+            </div>
+
+            <div class="filter-section">
+                <h4>Brands</h4>
+                <ul class="filter-list">
+                    <li><input type="checkbox" id="poze"><label for="poze">Poze (125)</label></li>
+                    <li><input type="checkbox" id="sf"><label for="sf">SF (134)</label></li>
+                    <li><input type="checkbox" id="sonata"><label for="sonata">Sonata (408)</label></li>
+                </ul>
+            </div>
+            
+            <div class="filter-section">
+                <h4>Function</h4>
+                <ul class="filter-list">
+                    <li><input type="checkbox" id="analog"><label for="analog">Analog (515)</label></li>
+                    <li><input type="checkbox" id="ana-digi"><label for="ana-digi">Ana-Digi (50)</label></li>
+                    <li><input type="checkbox" id="digital"><label for="digital">Digital (59)</label></li>
+                    <li><input type="checkbox" id="multifunction"><label for="multifunction">Multifunction (43)</label></li>
+                </ul>
+            </div>
+            
+            <div class="filter-section">
+                <h4>Collection</h4>
+                <ul class="filter-list">
+                    <li><input type="checkbox" id="coll-ana-digi"><label for="coll-ana-digi">Ana Digi (5)</label></li>
+                    <li><input type="checkbox" id="ascent"><label for="ascent">Ascent (13)</label></li>
+                    <li><input type="checkbox" id="aspire"><label for="aspire">Aspire (41)</label></li>
+                    <li><input type="checkbox" id="beyond-gold"><label for="beyond-gold">Beyond Gold (5)</label></li>
+                </ul>
+                <a href="#" class="more-link">+45 More</a>
+            </div>
+
+            <div class="filter-section">
+                <h4>Movement</h4>
+                <ul class="filter-list">
+                    <li><input type="checkbox" id="movement-digital"><label for="movement-digital">Digital (59)</label></li>
+                    <li><input type="checkbox" id="quartz"><label for="quartz">Quartz (558)</label></li>
+                    <li><input type="checkbox" id="quartz-digital"><label for="quartz-digital">Quartz Digital (50)</label></li>
+                </ul>
+            </div>
+            
+            <div class="filter-section">
+                <h4>Availability</h4>
+                <ul class="filter-list">
+                    <li><input type="checkbox" id="out-of-stock"><label for="out-of-stock">Include Out Of Stock</label></li>
+                </ul>
+            </div>
+            
+        </aside>
+
+        <main class="product-content">
+            
+            <div class="recommend-section">
+                <div class="content-header">
+                    <h2>You Could Be Interested In</h2>
+                    <div class="carousel-nav">
+                        <button>&lt;</button>
+                        <button>&gt;</button>
+                    </div>
+                </div>
+            
+                <div class="product-grid">
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=Watch+Green+Dial" alt="Green Dial Watch">
+                            <span class="bestseller-tag">Best Seller</span>
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                <span class="product-rating">⭐ 4.4 (55)</span>
+                                <span class="product-colors" style="visibility: hidden;">+1 Colors</span>
+                            </div>
+                            <h5 class="product-name">Sonata Quartz Analog Green Dial Silver Stainless Steel Strap Watch For Men</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 1,895</span>
+                            </div>
+                        </div>
+                        <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=Watch+Digital" alt="SF Digital Watch">
+                            <span class="bestseller-tag">Best Seller</span>
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                <span class="product-rating">⭐ 4.1 (88)</span>
+                                <span class="product-colors" style="visibility: hidden;">+1 Colors</span>
+                            </div>
+                            <h5 class="product-name">SF Digital Dial Silver Stainless Steel Strap Watch For Unisex</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 1,495</span>
+                            </div>
+                        </div>
+                         <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=Watch+Black+Dial" alt="Black Dial Watch">
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                <span class="product-rating">⭐ 4.6 (158)</span>
+                                <span class="product-colors" style="visibility: hidden;">+1 Colors</span>
+                            </div>
+                            <h5 class="product-name">Sonata Aspire Quartz Analog Black Dial Stainless Steel Strap Watch For Men</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 1,595</span>
+                            </div>
+                        </div>
+                         <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=Watch+4" alt="Placeholder Watch">
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                <span class="product-rating">⭐ 5.0 (4)</span>
+                                <span class="product-colors" style="visibility: hidden;">+1 Colors</span>
+                            </div>
+                            <h5 class="product-name">Sonata Poze Quartz Analog Brown Mesh Strap Watch For Women</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 1,175</span>
+                                <span class="original-price">₹ 1,675</span>
+                                <span class="discount">30% OFF</span>
+                            </div>
+                        </div>
+                         <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="product-grid">
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/222/555?text=Digital+Hexa+Watch" alt="Sonata Hexa Digital Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.1(20)</span>
+                            <span class="product-colors">+2 Colors</span>
+                        </div>
+                        <h5 class="product-name">Sonata Hexa Digital Black Dial Grey Color Stainless Steel Strap Watch For...</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 1,895</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/f8e4e0/B4A394?text=Women+Metal+Watch" alt="Sonata Poze Quartz Analog Grey Dial Metal Strap Watch For Women">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.6(16)</span>
+                            <span class="product-colors"></span> 
+                        </div>
+                        <h5 class="product-name">Sonata Poze Quartz Analog Grey Dial Metal Strap Watch For Women</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 1,695</span>
+                            <span class="original-price">₹ 2,425</span>
+                            <span class="discount">30% OFF</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/8B4513/506C50?text=Gold+Green+Watch" alt="Sonata Traditional Watch">
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating"></span> <span class="product-colors"></span> 
+                        </div>
+                        <h5 class="product-name">Sonata Traditional Essentials Quartz Analog Green Dial Brown Leather Str...</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 1,745</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/AAA/336699?text=Blue+Multifunction+Watch" alt="Sonata Wedding Edit Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.4(16)</span>
+                            <span class="product-colors">+9 Colors</span>
+                        </div>
+                        <h5 class="product-name">Sonata Wedding Edit Quartz Multifunction Blue Dial Stainless Steel...</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 4,695</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/506C50/C0C0C0?text=Green+Dial+Watch" alt="Green Dial Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.4(55)</span>
+                            <span class="product-colors">+1 Colors</span>
+                        </div>
+                        <h5 class="product-name">Sonata Quartz Analog Green Dial Silver Stainless Steel Strap Watch</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 1,895</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/f8e4e0/D9A97C?text=Rose+Gold+Watch" alt="Rose Gold Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon filled">favorite</span> 
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.8(10)</span>
+                            <span class="product-colors"></span> 
+                        </div>
+                        <h5 class="product-name">Sonata Poze Quartz Analog Pink Dial Metal Strap Watch For Women</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 1,695</span>
+                            <span class="original-price">₹ 2,425</span>
+                            <span class="discount">30% OFF</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/333/666?text=Black+Camo+Watch" alt="Black Camo Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.2(89)</span>
+                            <span class="product-colors">+4 Colors</span>
+                        </div>
+                        <h5 class="product-name">Camo Multicoloured Dial Plastic Strap Watch For Men</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 775</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/999/333?text=Digital+Watch" alt="SF Digital Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.3(88)</span>
+                            <span class="product-colors"></span> 
+                        </div>
+                        <h5 class="product-name">SF Digital Dial Silver Stainless Steel Strap Watch For Unisex</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 1,495</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/444/FFF?text=Black+Leather+Watch" alt="Sonata Poze Black Leather Watch">
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 5.0(2)</span>
+                            <span class="product-colors"></span>
+                        </div>
+                        <h5 class="product-name">Sonata Poze Quartz Analog Black Dial Leather Strap Watch For Men</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 725</span>
+                            <span class="original-price">₹ 1,225</span>
+                            <span class="discount">41% OFF</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/AAA/444?text=Silver+Day+Date+Watch" alt="Sonata Quartz Silver Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.5(249)</span>
+                            <span class="product-colors"></span>
+                        </div>
+                        <h5 class="product-name">Sonata Quartz Analog With Day and Date Silver Dial Silver Stainless Steel...</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 1,345</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/CCC/444?text=Mesh+Strap+Watch" alt="Sonata Poze Mesh Strap Watch">
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 5.0(4)</span>
+                            <span class="product-colors"></span>
+                        </div>
+                        <h5 class="product-name">Sonata Poze Quartz Analog White Dial Silver Metal Strap Watch For Men</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 995</span>
+                            <span class="original-price">₹ 1,425</span>
+                            <span class="discount">30% OFF</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/F08080/60B0B0?text=Blue+Dial+Watch" alt="Sonata Poze Blue Dial Watch">
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 5.0(2)</span>
+                            <span class="product-colors"></span>
+                        </div>
+                        <h5 class="product-name">Sonata Poze Quartz Analog Blue Dial Silver Colour Stainless Steel Strap...</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 1,295</span>
+                            <span class="original-price">₹ 1,850</span>
+                            <span class="discount">30% OFF</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/444/AAA?text=Silver+Leather+Watch" alt="Sonata Poze Silver Leather Watch">
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.8(16)</span>
+                        </div>
+                        <h5 class="product-name">Sonata Poze Quartz Analog Silver Dial Leather Strap Watch For Women</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 845</span>
+                            <span class="original-price">₹ 1,425</span>
+                            <span class="discount">41% OFF</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/333/777?text=Gray+Mesh+Watch" alt="Sonata Poze Gray Mesh Watch">
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.5(2)</span>
+                        </div>
+                        <h5 class="product-name">Sonata Poze Quartz Analog Gray Dial Mesh Strap Watch For Women</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 795</span>
+                            <span class="original-price">₹ 1,395</span>
+                            <span class="discount">43% OFF</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/222/555?text=Digital+Hexa+Watch" alt="Sonata Hexa Digital Black Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.1(20)</span>
+                        </div>
+                        <h5 class="product-name">Sonata Hexa Digital Black Dial Grey Color Stainless Steel Strap Watch For...</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 1,895</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/EEE/444?text=Silver+Mesh+Watch" alt="Sonata Poze White Mesh Watch">
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 5.0(4)</span>
+                        </div>
+                        <h5 class="product-name">Sonata Poze Quartz Analog White Dial Silver Metal Strap Watch For Men</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 995</span>
+                            <span class="original-price">₹ 1,425</span>
+                            <span class="discount">30% OFF</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/AAA/506C50?text=Green+Metal+Watch" alt="Sonata Classic Green Watch">
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 5.0(5)</span>
+                            <span class="product-colors">+3 Colors</span>
+                        </div>
+                        <h5 class="product-name">Sonata Classic Quartz Analog Green Dial Silver Stainless Steel Strap Watch...</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 895</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/506C50/444?text=Green+Leather+Watch" alt="Sonata Poze Green Leather Watch">
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.1(12)</span>
+                            <span class="product-colors"></span>
+                        </div>
+                        <h5 class="product-name">Sonata Poze Quartz Analog Green Dial Leather Strap Watch For Men</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 1,000</span>
+                            <span class="original-price">₹ 1,430</span>
+                            <span class="discount">30% OFF</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+                
+                 <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/555/FFD700?text=Black+Gold+Watch" alt="Sonata Gold Quartz Black Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.6(17)</span>
+                            <span class="product-colors"></span>
+                        </div>
+                        <h5 class="product-name">Sonata Gold Quartz Analog Watch For Men With Black Dial Leather Strap...</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 5,995</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+                
+                 <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/333/666?text=Black+Multifunction" alt="Sonata Quartz Multifunction Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.8(14)</span>
+                            <span class="product-colors">+2 Colors</span>
+                        </div>
+                        <h5 class="product-name">Sonata Quartz Multifunction Black Dial Black Leather Strap Watch For Men</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 2,495</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/D9A97C/555?text=Pink+Dial+Multifunction" alt="Pink Dial Multifunction Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.7(12)</span>
+                            <span class="product-colors">+9 Colors</span>
+                        </div>
+                        <h5 class="product-name">Sonata Wedding Edit Quartz Multifunction Pink Dial Leather Strap...</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 3,945</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/FFD700/506C50?text=Green+Golden+Watch" alt="Green Dial Golden Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.6(43)</span>
+                            <span class="product-colors">+1 Colors</span>
+                        </div>
+                        <h5 class="product-name">Sonata Quartz Multifunction Green Dial Golden Stainless Steel Strap...</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 3,895</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/555/996633?text=Brown+Dial+Watch" alt="Brown Dial Stainless Steel Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.8(44)</span>
+                            <span class="product-colors"></span>
+                        </div>
+                        <h5 class="product-name">Sonata Blush Quartz Analog Brown Dial Stainless Steel Strap Watch For...</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 2,095</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/333/000?text=Black+Sleek+Watch" alt="Black Dial Leather Strap Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 5.0(8)</span>
+                            <span class="product-colors">+2 Colors</span>
+                        </div>
+                        <h5 class="product-name">Sonata Sleek Quartz Analog Black Dial Black Leather Strap Watch For Men</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 1,995</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/33496B/AAA?text=Blue+Mesh+Watch" alt="Blue Dial Metal Strap Watch">
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.0(122)</span>
+                            <span class="product-colors">+9 Colors</span>
+                        </div>
+                        <h5 class="product-name">Sonata Poze Quartz Analog Blue Dial Metal Strap Watch For Men</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 1,350</span>
+                            <span class="original-price">₹ 1,930</span>
+                            <span class="discount">30% OFF</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/FFD700/33496B?text=Blue+Bi-Metal+Watch" alt="Blue Bi-Metal Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.8(18)</span>
+                            <span class="product-colors">+1 Colors</span>
+                        </div>
+                        <h5 class="product-name">Sonata Wedding Quartz Analog Blue Dial Stainless Steel Strap Watch For...</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 3,895</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/FFC0CB/FFF?text=Pink+MOP+Watch" alt="Mother Of Pearl Pink Watch">
+                        <span class="bestseller-tag">Best Seller</span>
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.3(70)</span>
+                            <span class="product-colors">+1 Colors</span>
+                        </div>
+                        <h5 class="product-name">Sonata Poze Quartz Analog Mother Of Pearl Dial Metal & Plastic Strap Watch...</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 1,495</span>
+                            <span class="original-price">₹ 2,125</span>
+                            <span class="discount">30% OFF</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://placehold.co/300x400/997700/D4AF37?text=Gold+Oval+Watch" alt="Champagne Oval Watch">
+                        <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="info-top-row">
+                            <span class="product-rating">⭐ 4.6(107)</span>
+                            <span class="product-colors"></span>
+                        </div>
+                        <h5 class="product-name">Sonata Quartz Analog Champagne Dial Metal Strap Watch For Women</h5>
+                        <div class="product-price">
+                            <span class="current-price">₹ 1,745</span>
+                        </div>
+                    </div>
+                    <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a>
+                </div>
+
+            </div>
+            
+        </main>
+    </div>
+
+</body>
+</html>

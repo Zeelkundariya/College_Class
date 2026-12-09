@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men's Watches - Product Listing Page (4-Column Grid)</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
+
+    <style>
+        /* ==================
+            CSS STYLES (Fully Combined and Modified)
+        ================== */
+
+        /* Basic Reset and Font */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f7;
+            color: #333;
+        }
+        
+        /* New Overall Container */
+        .overall-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* --- Banner Styles --- */
+        .watch-banner {
+            display: flex; 
+            border-radius: 12px;
+            overflow: hidden; 
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            height: 300px; 
+            margin-bottom: 20px;
+        }
+
+        .banner-left-image {
+            flex-basis: 33%; 
+            flex-shrink: 0;
+        }
+
+        .banner-left-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            display: block;
+        }
+
+        .banner-right-content {
+            flex-basis: 67%; 
+            display: flex;
+            align-items: center;
+            justify-content: space-around; 
+            padding: 20px 40px; 
+            background-color: #d9a97c; 
+            position: relative;
+        }
+        
+        .banner-right-content::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('https://placehold.co/400x400/FFFFFF/CCCCCC?text=Faint+Watch+Dial'); /* Placeholder */
+            background-size: contain;
+            background-position: center 60%; 
+            background-repeat: no-repeat;
+            opacity: 0.1; 
+            z-index: 1; 
+        }
+
+        .banner-text {
+            position: relative;
+            z-index: 2; 
+            margin-right: 50px; 
+        }
+
+        .banner-text h1 {
+            font-family: 'Times New Roman', Times, serif; 
+            font-size: 6rem; 
+            color: #4a3a2a; 
+            margin: 0;
+        }
+
+        .banner-product-images {
+            display: flex;
+            gap: 20px; 
+            position: relative;
+            z-index: 2; 
+        }
+
+        .banner-product-images img {
+            max-width: 140px; 
+            height: auto;
+            display: block; 
+        }
+        /* --- End Banner Styles --- */
+
+        /* --- Breadcrumbs & Count Styles --- */
+         .breadcrumbs {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .breadcrumbs a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumbs span {
+            color: #111;
+            font-weight: bold;
+        }
+
+        .product-count {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        /* --- End Breadcrumbs & Count Styles --- */
+
+
+        /* --- Product Listing Page Styles --- */
+        .page-container {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start; 
+        }
+
+        /* Filters Sidebar */
+        .filters-sidebar {
+            width: 250px;
+            flex-shrink: 0;
+            background-color: #ffffff;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto; 
+            position: sticky; 
+            top: 20px; 
+        }
+        
+        .filters-sidebar::-webkit-scrollbar { width: 8px; }
+        .filters-sidebar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        .filters-sidebar::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+        .filters-sidebar::-webkit-scrollbar-thumb:hover { background: #aaa; }
+
+        .filter-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e0e0e0; padding-bottom: 10px; margin-bottom: 20px; }
+        .filter-header h3 { margin: 0; }
+        .clear-all { font-size: 0.9em; color: #007bff; text-decoration: none; }
+        .filter-section { margin-bottom: 25px; }
+        .filter-section:last-child { margin-bottom: 0; }
+        .filter-section h4 { margin: 0 0 15px 0; font-size: 1em; font-weight: 600; }
+
+        .price-slider-placeholder { height: 4px; background-color: #007bff; margin-bottom: 10px; position: relative; background-color: #ddd; }
+        .price-slider-placeholder::before, .price-slider-placeholder::after { content: ''; position: absolute; width: 16px; height: 16px; background-color: #007bff; border-radius: 50%; top: -6px; cursor: pointer; }
+        .price-slider-placeholder::before { left: 0; }
+        .price-slider-placeholder::after { right: 0; }
+        .price-inputs { display: flex; justify-content: space-between; align-items: center; }
+        .price-inputs input { width: 80px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; text-align: center; }
+
+        .filter-list { list-style: none; padding: 0; margin: 0; }
+        .filter-list li { margin-bottom: 10px; }
+        .filter-list label { margin-left: 8px; font-size: 0.9em; cursor: pointer; }
+        .more-link { font-size: 0.9em; color: #007bff; text-decoration: none; font-weight: 600; display: block; margin-top: 10px; }
+
+        /* Main Content */
+        .product-content { flex-grow: 1; }
+        .content-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .main-content-header { background-color: #f0f5f0; padding: 10px 20px; border-radius: 8px; }
+        .header-left { display: flex; align-items: center; gap: 20px; }
+        .content-header h2 { font-size: 1.2em; margin: 0; font-weight: 600; }
+        .carousel-nav button { width: 30px; height: 30px; border: 1px solid #ccc; background-color: #fff; border-radius: 50%; cursor: pointer; font-size: 1.2em; line-height: 1; }
+        .sort-by label { font-size: 0.9em; margin-right: 8px; }
+        .sort-by select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; background-color: #fff; }
+        
+        .recommend-section { background-color: #f0f5f0; padding: 20px; border-radius: 8px; margin-top: 30px; margin-bottom: 20px; }
+
+        /* Product Grid */
+        .product-grid { display: grid; gap: 20px; }
+        
+        /* FIX APPLIED HERE: Sets exactly 4 columns */
+        .main-product-grid { 
+            grid-template-columns: repeat(4, 1fr); 
+        } 
+        
+        .recommend-product-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } 
+
+        /* Product Card */
+        .product-card { background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; transition: box-shadow 0.3s ease; display: flex; flex-direction: column; }
+        .product-card:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+        .product-image-container { position: relative; background-color: #f0f0f0; }
+        .product-image-container img { width: 100%; height: auto; display: block; }
+        .bestseller-tag { position: absolute; top: 10px; left: 10px; background-color: #d9534f; color: white; padding: 4px 8px; font-size: 0.75em; font-weight: 600; border-radius: 4px; }
+        .wishlist-icon { position: absolute; top: 10px; right: 10px; font-size: 24px; color: #555; background-color: rgba(255, 255, 255, 0.7); border-radius: 50%; padding: 4px; cursor: pointer; }
+        .wishlist-icon:hover { color: #d9534f; }
+        .product-info { padding: 15px; flex-grow: 1; }
+        .info-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; min-height: 25px; }
+        .product-rating { display: inline-block; align-items: center; background-color: #f0f0f0; font-size: 0.8em; padding: 4px 8px; border-radius: 4px; font-weight: 600; }
+        .product-colors { font-size: 0.8em; color: #555; background-color: #f0f0f0; padding: 4px 8px; border-radius: 4px; }
+        .product-name { font-size: 0.9em; font-weight: 500; color: #444; margin: 0 0 10px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .product-price { font-size: 1.1em; font-weight: 600; display: flex; align-items: center; flex-wrap: wrap; }
+        .current-price { color: #333; }
+        .original-price { font-size: 0.8em; color: #999; text-decoration: line-through; margin-left: 8px; }
+        .discount { font-size: 0.8em; color: #d9534f; font-weight: 600; margin-left: 8px; }
+        .view-similar-btn { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 12px; text-align: center; background-color: #f0f5fa; border-top: 1px solid #e0e0e0; color: #007bff; font-weight: 600; text-decoration: none; transition: background-color 0.2s; margin-top: auto; }
+        .view-similar-btn:hover { background-color: #e0eaf5; }
+         /* --- End Product Listing Page Styles --- */
+
+    </style>
+</head>
+<body>
+
+    <div class="overall-container"> 
+        <header class="watch-banner">
+            <div class="banner-left-image">
+                <img src="https://placehold.co/400x300/5a5a5a/white?text=Wrist+Watch" alt="Watch on a wrist">
+            </div>
+            <div class="banner-right-content">
+                <div class="banner-text">
+                    <h1>MEN</h1>
+                </div>
+                <div class="banner-product-images">
+                    <img src="https://placehold.co/150x150/f0f0f0/333?text=Watch+1" alt="Black dial watch">
+                    <img src="https://placehold.co/150x150/f0f0f0/333?text=Watch+2" alt="Green dial watch">
+                </div>
+            </div>
+        </header>
+
+        <nav class="breadcrumbs">
+            <a href="#">Home</a> &gt; <span>Men</span>
+        </nav>
+        <h2 class="product-count">678 Watches For Men</h2>
+
+        <div class="page-container">
+            
+            <aside class="filters-sidebar">
+                <div class="filter-header">
+                    <h3>Filters</h3>
+                    <a href="#" class="clear-all">Clear all</a>
+                </div>
+    
+                <div class="filter-section">
+                    <h4>Price</h4>
+                    <div class="price-slider-placeholder"></div>
+                    <div class="price-inputs">
+                        <input type="text" value="₹ 595">
+                        <span>to</span>
+                        <input type="text" value="₹ 5995">
+                    </div>
+                </div>
+    
+                <div class="filter-section">
+                    <h4>Strap Material</h4>
+                    <ul class="filter-list">
+                        <li><input type="checkbox" id="plastic"><label for="plastic">Plastic (136)</label></li>
+                        <li><input type="checkbox" id="silicone"><label for="silicone">Silicone (8)</label></li>
+                        <li><input type="checkbox" id="leather"><label for="leather">Leather (129)</label></li>
+                        <li><input type="checkbox" id="metal"><label for="metal">Bi Metal (7)</label></li>
+                    </ul>
+                    <a href="#" class="more-link">+11 More</a>
+                </div>
+    
+                <div class="filter-section">
+                    <h4>Strap Color</h4>
+                    <ul class="filter-list">
+                        <li><input type="checkbox" id="black-strap"><label for="black-strap">Black (213)</label></li>
+                        <li><input type="checkbox" id="white-strap"><label for="white-strap">White (2)</label></li>
+                        <li><input type="checkbox" id="blue-strap"><label for="blue-strap">Blue (2)</label></li>
+                        <li><input type="checkbox" id="green-strap"><label for="green-strap">Green (20)</label></li>
+                    </ul>
+                </div>
+                
+                 <div class="filter-section">
+                     <h4>Category</h4>
+                    <ul class="filter-list">
+                        <li><input type="checkbox" id="white"><label for="white">White (2)</label></li>
+                        <li><input type="checkbox" id="blue_top"><label for="blue_top">Blue (44)</label></li>
+                        <li><input type="checkbox" id="green"><label for="green">Green (20)</label></li>
+                    </ul>
+                    <a href="#" class="more-link">+22 More</a>
+                </div>
+    
+                <div class="filter-section">
+                    <h4>Dial Color</h4>
+                    <ul class="filter-list">
+                        <li><input type="checkbox" id="beige"><label for="beige">Beige (2)</label></li>
+                        <li><input type="checkbox" id="black"><label for="black">Black (188)</label></li>
+                        <li><input type="checkbox" id="blue"><label for="blue">Blue (96)</label></li>
+                        <li><input type="checkbox" id="brown"><label for="brown">Brown (25)</label></li>
+                    </ul>
+                    <a href="#" class="more-link">+22 More</a>
+                </div>
+                
+                <div class="filter-section">
+                    <h4>Dial Shape</h4>
+                    <ul class="filter-list">
+                        <li><input type="checkbox" id="rectangular"><label for="rectangular">Rectangular (34)</label></li>
+                        <li><input type="checkbox" id="round"><label for="round">Round (1601)</label></li>
+                    </ul>
+                </div>
+                
+                <div class="filter-section">
+                    <h4>Discounts</h4>
+                    <ul class="filter-list">
+                        <li><input type="checkbox" id="dis10"><label for="dis10">Upto 10% Off (4)</label></li>
+                        <li><input type="checkbox" id="dis20"><label for="dis20">10% - 20% Off (8)</label></li>
+                        <li><input type="checkbox" id="dis30"><label for="dis30">20% - 30% Off (119)</label></li>
+                        <li><input type="checkbox" id="dis40"><label for="dis40">30% - 40% Off (6)</label></li>
+                    </ul>
+                    <a href="#" class="more-link">+5 More</a>
+                </div>
+                
+                <div class="filter-section">
+                    <h4>Brands</h4> 
+                    <ul class="filter-list">
+                        <li><input type="checkbox" id="poze"><label for="poze">Poze (125)</label></li>
+                        <li><input type="checkbox" id="sf"><label for="sf">SF (134)</label></li>
+                        <li><input type="checkbox" id="sonata"><label for="sonata">Sonata (408)</label></li>
+                    </ul>
+                </div>
+    
+                <div class="filter-section">
+                    <h4>Function</h4>
+                    <ul class="filter-list">
+                        <li><input type="checkbox" id="analog"><label for="analog">Analog (515)</label></li>
+                        <li><input type="checkbox" id="ana-digi"><label for="ana-digi">Ana-Digi (50)</label></li>
+                        <li><input type="checkbox" id="digital"><label for="digital">Digital (59)</label></li>
+                        <li><input type="checkbox" id="multifunction"><label for="multifunction">Multifunction (43)</label></li>
+                    </ul>
+                </div>
+                
+                <div class="filter-section">
+                    <h4>Collection</h4>
+                    <ul class="filter-list">
+                        <li><input type="checkbox" id="coll-ana-digi"><label for="coll-ana-digi">Ana Digi (5)</label></li>
+                        <li><input type="checkbox" id="ascent"><label for="ascent">Ascent (13)</label></li>
+                        <li><input type="checkbox" id="aspire"><label for="aspire">Aspire (41)</label></li>
+                        <li><input type="checkbox" id="beyond-gold"><label for="beyond-gold">Beyond Gold (5)</label></li>
+                    </ul>
+                     <a href="#" class="more-link">+45 More</a> 
+                </div>
+    
+                 <div class="filter-section">
+                    <h4>Movement</h4>
+                    <ul class="filter-list">
+                        <li><input type="checkbox" id="movement-digital"><label for="movement-digital">Digital (59)</label></li>
+                        <li><input type="checkbox" id="quartz"><label for="quartz">Quartz (558)</label></li>
+                        <li><input type="checkbox" id="quartz-digital"><label for="quartz-digital">Quartz Digital (50)</label></li>
+                    </ul>
+                </div>
+                
+                 <div class="filter-section">
+                    <h4>Availability</h4>
+                    <ul class="filter-list">
+                        <li><input type="checkbox" id="out-of-stock"><label for="out-of-stock">Include Out Of Stock</label></li>
+                    </ul>
+                </div>
+    
+            </aside>
+    
+            <main class="product-content">
+                
+                <div class="content-header main-content-header">
+                    <div class="header-left">
+                        <h2>You Could Be Interested In</h2>
+                        <div class="carousel-nav">
+                            <button>&lt;</button>
+                            <button>&gt;</button>
+                        </div>
+                    </div>
+                    <div class="sort-by">
+                        <label for="sort">Sort By:</label>
+                        <select id="sort">
+                            <option value="popularity">Popularity</option>
+                            <option value="price_low_high">Price: Low to High</option>
+                            <option value="price_high_low">Price: High to Low</option>
+                            <option value="newest">Newest First</option>
+                        </select>
+                    </div>
+                </div>
+    
+                <div class="product-grid main-product-grid">
+                    
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://via.placeholder.com/300x400.png?text=Watch+1" alt="Green Dial Watch"> <span class="bestseller-tag">Best Seller</span> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating">⭐ 4.4 (55)</span> <span class="product-colors">+1 Colors</span> </div> <h5 class="product-name">Sonata Quartz Analog Green Dial Silver Stainless Steel Strap Watch</h5> <div class="product-price"> <span class="current-price">₹ 1,895</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Sites-titan-master-catalog/default/dwfd4b4d55/images/Sonata/Catalog/77086PP11W_1.jpg?sw=360&sh=360" alt="Camo Dial Watch"> <span class="bestseller-tag">Best Seller</span> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating">⭐ 4.2 (88)</span> <span class="product-colors">+4 Colors</span> </div> <h5 class="product-name">Camo Multicoloured Dial Plastic Strap Watch For Men</h5> <div class="product-price"> <span class="current-price">₹ 775</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://via.placeholder.com/300x400.png?text=Watch+3" alt="Traditional Watch"> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating" style="visibility: hidden;"></span> <span class="product-colors"></span> </div> <h5 class="product-name">Sonata Traditional Essentials Quartz Analog Green Dial Brown Leather...</h5> <div class="product-price"> <span class="current-price">₹ 1,745</span> <span class="original-price">₹ 1,900</span> <span class="discount">8% OFF</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://via.placeholder.com/300x400.png?text=Watch+4" alt="Silver Dial Watch"> <span class="bestseller-tag">Best Seller</span> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating">⭐ 4.5 (249)</span> <span class="product-colors"></span> </div> <h5 class="product-name">Sonata Quartz Analog With Day And Date Silver Dial Silver Stainless...</h5> <div class="product-price"> <span class="current-price">₹ 1,345</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://via.placeholder.com/300x400.png?text=Watch+9" alt="Blue Dial Watch"> <span class="bestseller-tag">Best Seller</span> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating">⭐ 4.4 (16)</span> <span class="product-colors">+9 Colors</span> </div> <h5 class="product-name">Sonata Wedding Edit Quartz Multifunction Blue Dial...</h5> <div class="product-price"> <span class="current-price">₹ 4,695</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://via.placeholder.com/300x400.png?text=Watch+10" alt="Black Dial Watch"> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating">⭐ 5.0 (2)</span> </div> <h5 class="product-name">Sonata Poze Quartz Analog Black Dial Leather Strap...</h5> <div class="product-price"> <span class="current-price">₹ 725</span> <span class="original-price">₹ 1,225</span> <span class="discount">41% OFF</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Sites-titan-master-catalog/default/dw11dffb7e/images/Sonata/Catalog/SP70034SM02W_1.jpg?sw=360&sh=360" alt="White Dial Watch"> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating">⭐ 5.0 (4)</span> </div> <h5 class="product-name">Sonata Poze Quartz Analog White Dial Silver Metal...</h5> <div class="product-price"> <span class="current-price">₹ 995</span> <span class="original-price">₹ 1,425</span> <span class="discount">30% OFF</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://via.placeholder.com/300x400.png?text=Watch+12" alt="Green Dial Watch"> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating">⭐ 5.0 (5)</span> <span class="product-colors">+3 Colors</span> </div> <h5 class="product-name">Sonata Classic Quartz Analog Green Dial Silver Stainless...</h5> <div class="product-price"> <span class="current-price">₹ 895</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://via.placeholder.com/300x400.png?text=Watch+13" alt="Blue Dial Watch"> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating">⭐ 5.0 (2)</span> <span class="product-colors"></span> </div> <h5 class="product-name">Sonata Poze Quartz Analog Blue Dial Silver Colour...</h5> <div class="product-price"> <span class="current-price">₹ 1,295</span> <span class="original-price">₹ 1,850</span> <span class="discount">30% OFF</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://via.placeholder.com/300x400.png?text=Watch+14" alt="Green Dial Watch"> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating">⭐ 4.1 (12)</span> <span class="product-colors"></span> </div> <h5 class="product-name">Sonata Poze Quartz Analog Green Dial Leather Strap...</h5> <div class="product-price"> <span class="current-price">₹ 1,000</span> <span class="original-price">₹ 1,430</span> <span class="discount">30% OFF</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Sites-titan-master-catalog/default/dw02fd98d9/images/Sonata/Catalog/7153YL01_1.jpg?sw=360&sh=360" alt="Gold Watch"> <span class="bestseller-tag">Best Seller</span> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating">⭐ 4.6 (17)</span> <span class="product-colors"></span> </div> <h5 class="product-name">Sonata Gold Quartz Analog Watch For Men With Black...</h5> <div class="product-price"> <span class="current-price">₹ 5,995</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://via.placeholder.com/300x400.png?text=Watch+16" alt="Multifunction Watch"> <span class="bestseller-tag">Best Seller</span> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating">⭐ 4.8 (14)</span> <span class="product-colors">+2 Colors</span> </div> <h5 class="product-name">Sonata Quartz Multifunction Black Dial Black Leather...</h5> <div class="product-price"> <span class="current-price">₹ 2,495</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://via.placeholder.com/300x400.png?text=Watch+17" alt="Green Dial Watch"> <span class="bestseller-tag">Best Seller</span> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating">⭐ 4.4 (55)</span> <span class="product-colors">+1 Colors</span> </div> <h5 class="product-name">Sonata Quartz Analog Green Dial Silver Stainless Steel...</h5> <div class="product-price"> <span class="current-price">₹ 1,895</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://via.placeholder.com/300x400.png?text=Watch+18" alt="Camo Dial Watch"> <span class="bestseller-tag">Best Seller</span> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating">⭐ 4.2 (89)</span> <span class="product-colors">+4 Colors</span> </div> <h5 class="product-name">Camo Multicoloured Dial Plastic Strap Watch For Men</h5> <div class="product-price"> <span class="current-price">₹ 775</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Sites-titan-master-catalog/default/dwe2506136/images/Sonata/Catalog/77105YL04W_1.jpg?sw=360&sh=360" alt="Traditional Watch"> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating" style="visibility: hidden;"></span> <span class="product-colors"></span> </div> <h5 class="product-name">Sonata Traditional Essentials Quartz Analog Green Dial...</h5> <div class="product-price"> <span class="current-price">₹ 1,745</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+                    <div class="product-card"> <div class="product-image-container"> <img src="https://via.placeholder.com/300x400.png?text=Watch+20" alt="Silver Dial Watch"> <span class="bestseller-tag">Best Seller</span> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <div class="info-top-row"> <span class="product-rating">⭐ 4.5 (249)</span> <span class="product-colors"></span> </div> <h5 class="product-name">Sonata Quartz Analog With Day And Date Silver Dial Silver...</h5> <div class="product-price"> <span class="current-price">₹ 1,345</span> </div> </div> <a href="#" class="view-similar-btn"><span class="material-icons-outlined">search</span> View Similar</a> </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=Blue+Square+Watch" alt="Blue Square Watch">
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                <span class="product-rating">⭐ 5.0 (1)</span>
+                            </div>
+                            <h5 class="product-name">Sonata Poze Quartz Analog Blue Dial Silicone Strap Watch For Men</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 945</span>
+                                <span class="original-price">₹ 1,575</span>
+                                <span class="discount">40% OFF</span>
+                            </div>
+                        </div>
+                        <a href="#" class="view-similar-btn">
+                            <span class="material-icons-outlined">search</span> View Similar
+                        </a>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=Blue+Dial+Watch" alt="Blue Dial Watch">
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                <span class="product-rating">⭐ 4.3 (9)</span>
+                                <span class="product-colors">+3 Colors</span>
+                            </div>
+                            <h5 class="product-name">Sonata Poze Quartz Analog Blue Dial Plastic Strap Watch For Men</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 1,595</span>
+                                <span class="original-price">₹ 2,280</span>
+                                <span class="discount">30% OFF</span>
+                            </div>
+                        </div>
+                        <a href="#" class="view-similar-btn">
+                            <span class="material-icons-outlined">search</span> View Similar
+                        </a>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=Black+Dial+Watch" alt="Black Dial Watch">
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                   <span class="product-rating">⭐ 4.2 (318)</span>
+                                   <span class="product-colors">+9 Colors</span>
+                            </div>
+                            <h5 class="product-name">Sonata Poze Quartz Analog Black Dial Leather Strap Watch For Men</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 745</span>
+                                <span class="original-price">₹ 1,245</span>
+                                <span class="discount">40% OFF</span>
+                            </div>
+                        </div>
+                        <a href="#" class="view-similar-btn">
+                            <span class="material-icons-outlined">search</span> View Similar
+                        </a>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=White+Dial+Watch" alt="White Dial Watch">
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                <span class="product-rating">⭐ 3.9 (7)</span>
+                                <span class="product-colors">+9 Colors</span>
+                            </div>
+                            <h5 class="product-name">Sonata Ascent Quartz Analog With Day And Date White Dial...</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 2,095</span>
+                            </div>
+                        </div>
+                        <a href="#" class="view-similar-btn">
+                            <span class="material-icons-outlined">search</span> View Similar
+                        </a>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=Grey+Dial+Watch" alt="Grey Dial Watch">
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                <span class="product-rating">⭐ 4.6 (32)</span>
+                                <span class="product-colors">+1 Colors</span>
+                            </div>
+                            <h5 class="product-name">Sonata Poze Quartz Analog Grey Dial Metal Strap Watch For Men</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 1,125</span>
+                                <span class="original-price">₹ 1,625</span>
+                                <span class="discount">31% OFF</span>
+                            </div>
+                        </div>
+                        <a href="#" class="view-similar-btn">
+                            <span class="material-icons-outlined">search</span> View Similar
+                        </a>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=Multicoloured+Dial+Watch" alt="Multicoloured Dial Watch">
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                <span class="product-rating">⭐ 4.4 (93)</span>
+                            </div>
+                            <h5 class="product-name">Sonata Quartz Analog Multicoloured Dial Stainless Steel Strap...</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 1,245</span>
+                            </div>
+                        </div>
+                        <a href="#" class="view-similar-btn">
+                            <span class="material-icons-outlined">search</span> View Similar
+                        </a>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=Black+Dial+Watch+7" alt="Black Dial Watch">
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                   <span class="product-rating">⭐ 4.3 (114)</span>
+                            </div>
+                            <h5 class="product-name">Sonata Quartz Analog Black Dial PU Strap Watch For Men</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 845</span>
+                            </div>
+                        </div>
+                        <a href="#" class="view-similar-btn">
+                            <span class="material-icons-outlined">search</span> View Similar
+                        </a>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=White+Dial+Watch+8" alt="White Dial Watch">
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                <span class="product-rating">⭐ 5.0 (3)</span>
+                                <span class="product-colors">+3 Colors</span>
+                            </div>
+                            <h5 class="product-name">Sonata Poze Quartz Analog White Dial Plastic Strap Watch For Men</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 1,595</span>
+                                <span class="original-price">₹ 2,280</span>
+                                <span class="discount">30% OFF</span>
+                            </div>
+                        </div>
+                        <a href="#" class="view-similar-btn">
+                            <span class="material-icons-outlined">search</span> View Similar
+                        </a>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=Black+Metal+Watch" alt="Black Metal Watch">
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                <span class="product-rating">⭐ 4.0 (5)</span>
+                            </div>
+                            <h5 class="product-name">Sonata Poze Quartz Analog Black Dial Black Metal Strap Watch For Men</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 1,425</span>
+                                <span class="original-price">₹ 2,035</span>
+                                <span class="discount">30% OFF</span>
+                            </div>
+                        </div>
+                        <a href="#" class="view-similar-btn">
+                            <span class="material-icons-outlined">search</span> View Similar
+                        </a>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=Two+Toned+Watch" alt="Two Toned Watch">
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                <span class="product-rating">⭐ 5.0 (2)</span>
+                                <span class="product-colors">+3 Colors</span>
+                            </div>
+                            <h5 class="product-name">Sonata Quartz Multifunction Pink Dial Two Toned Stainless Steel...</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 3,795</span>
+                            </div>
+                        </div>
+                        <a href="#" class="view-similar-btn">
+                            <span class="material-icons-outlined">search</span> View Similar
+                        </a>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=Silver+Mesh+Watch" alt="Silver Mesh Watch">
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                   <span class="product-rating">⭐ 4.6 (18)</span>
+                                   <span class="product-colors">+5 Colors</span>
+                            </div>
+                            <h5 class="product-name">Sonata Sleek Quartz Analog White Dial Silver Stainless Steel Strap...</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 2,195</span>
+                            </div>
+                        </div>
+                        <a href="#" class="view-similar-btn">
+                            <span class="material-icons-outlined">search</span> View Similar
+                        </a>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x400.png?text=Digital+Watch" alt="Digital Watch">
+                            <span class="material-icons-outlined wishlist-icon">favorite_border</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="info-top-row">
+                                <span class="product-rating">⭐ 4.2 (111)</span>
+                                <span class="product-colors">+3 Colors</span>
+                            </div>
+                            <h5 class="product-name">SF Digital Dial Plastic Strap Watch For Men</h5>
+                            <div class="product-price">
+                                <span class="current-price">₹ 595</span>
+                            </div>
+                        </div>
+                        <a href="#" class="view-similar-btn">
+                            <span class="material-icons-outlined">search</span> View Similar
+                        </a>
+                    </div>
+
+
+                </div> 
+                
+                <div class="recommend-section">
+                    <div class="content-header">
+                        <h2>Recommended For You</h2>
+                        <div class="carousel-nav">
+                            <button>&lt;</button>
+                            <button>&gt;</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-grid recommend-product-grid">
+                        <div class="product-card"> <div class="product-image-container"> <img src="https://via.placeholder.com/300x400.png?text=Rec+1" alt="Camo Dial Watch"> <span class="bestseller-tag">Best Seller</span> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <span class="product-rating">⭐ 4.2 (89)</span> <h5 class="product-name">Camo Multicoloured Dial Plastic Strap Watch For Men</h5> <div class="product-price"> <span class="current-price">₹ 775</span> </div> </div> </div>
+                        <div class="product-card"> <div class="product-image-container"> <img src="https://www.sonatawatches.in/dw/image/v2/BKDD_PRD/on/demandware.static/-/Sites-titan-master-catalog/default/dw38760e82/images/Sonata/Catalog/77134PM01W_1.jpg?sw=360&sh=360" alt="Digital Watch"> <span class="bestseller-tag">Best Seller</span> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <span class="product-rating">⭐ 4.1 (88)</span> <h5 class="product-name">SF Digital Dial Silver Stainless Steel Strap Watch For Unisex</h5> <div class="product-price"> <span class="current-price">₹ 1,495</span> </div> </div> </div>
+                        <div class="product-card"> <div class="product-image-container"> <img src="https://via.placeholder.com/300x400.png?text=Rec+3" alt="Green Dial Watch"> <span class="bestseller-tag">Best Seller</span> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <span class="product-rating">⭐ 4.4 (55)</span> <h5 class="product-name">Sonata Quartz Analog Green Dial Silver Stainless Steel Strap...</h5> <div class="product-price"> <span class="current-price">₹ 1,895</span> </div> </div> </div>
+                        <div class="product-card"> <div class="product-image-container"> <img src="https://via.placeholder.com/300x400.png?text=Rec+4" alt="Pink Dial Watch"> <span class="bestseller-tag">Best Seller</span> <span class="material-icons-outlined wishlist-icon">favorite_border</span> </div> <div class="product-info"> <span class="product-rating">⭐ 4.8 (10)</span> <h5 class="product-name">Sonata Poze Quartz Analog Pink Metal Strap Watch For Women</h5> <div class="product-price"> <span class="current-price">₹ 1,695</span> <span class="original-price">₹ 2,425</span> <span class="discount">30% OFF</span> </div> </div> </div>
+                    </div> 
+                </div> 
+
+            </main>
+        </div> 
+    </div> 
+</body>
+</html>

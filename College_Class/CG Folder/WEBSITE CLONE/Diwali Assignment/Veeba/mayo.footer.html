@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veeba Website Footer</title>
+    <style>
+        /* --- Base Styles --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #eaf3f7; /* Light blue/grey background */
+            color: #333;
+        }
+
+        .footer-main {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            display: grid;
+            /* Layout: 1.5x width for logo, 1x for the three link columns */
+            grid-template-columns: 1.5fr 1fr 1fr 1fr; 
+            gap: 30px;
+            text-align: left;
+        }
+
+        /* --- 1. Brand/Mission Section --- */
+        .footer-brand {
+            padding-right: 20px;
+        }
+
+        .logo-placeholder {
+            /* Placeholder for the logo image */
+            font-size: 2em;
+            font-weight: 900;
+            color: #007936; /* Veeba Green */
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .brand-text {
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        .social-icons a {
+            color: #3b3a69; /* Dark Navy Blue icon color */
+            font-size: 1.2em;
+            text-decoration: none;
+            /* Using Unicode/Emoji placeholders for icons */
+        }
+
+        /* --- 2. Link Columns (Shop, Quick Links) --- */
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .column-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #3b3a69;
+            margin-bottom: 15px;
+            white-space: nowrap;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column ul li a {
+            font-size: 0.9em;
+            color: #555;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-column ul li a:hover {
+            color: #3b3a69;
+        }
+        
+        /* Highlighting 'Mayonnaise' link */
+        .shop-column .highlight-link {
+            font-weight: bold;
+            color: #3b3a69;
+        }
+
+
+        /* --- 3. Contact Info Column --- */
+        .contact-info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .contact-info-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            line-height: 1.4;
+            color: #555;
+        }
+
+        .contact-info-list li .icon {
+            font-size: 1.2em;
+            color: #3b3a69;
+            margin-right: 10px;
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+
+        /* --- 4. Bottom Copyright Strip --- */
+        .footer-bottom {
+            background-color: #3b3a69;
+            color: #ccc;
+            padding: 15px 20px;
+            font-size: 0.8em;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+        .footer-bottom-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-bottom-links a:hover {
+            color: white;
+        }
+
+        /* Help Button (Fixed position simulation) */
+        .help-button-fixed {
+            background-color: #007936; /* Green */
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+        
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 992px) {
+            .footer-main {
+                grid-template-columns: 1fr 1fr; /* 2 columns on medium screens */
+                gap: 40px 20px;
+            }
+            .footer-brand {
+                grid-column: span 2; /* Brand takes full row width */
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-main {
+                grid-template-columns: 1fr; /* 1 column on small screens */
+                text-align: center;
+            }
+            .footer-brand {
+                grid-column: span 1;
+                padding-right: 0;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="footer-container">
+        
+        <div class="footer-main">
+            
+            <div class="footer-brand">
+                <div class="logo-placeholder">VEEBA</div>
+                <p class="brand-text">
+                    At Veeba, we bring you a world of great taste with our wide range of sauces, mayo, spreads and dressings—crafted to delight, made better-for-you and designed to elevate every meal.
+                </p>
+                <div class="social-icons">
+                    <a href="#">f</a> 
+                    <a href="#">in</a> 
+                    <a href="#">▶</a>
+                    <a href="#">t</a> 
+                </div>
+            </div>
+
+            <div class="footer-column shop-column">
+                <div class="column-title">Shop</div>
+                <ul>
+                    <li><a href="#">All Products</a></li>
+                    <li><a href="#" class="highlight-link">Mayonnaise</a></li>
+                    <li><a href="#">Sandwich Spreads</a></li>
+                    <li><a href="#">Italian Sauces</a></li>
+                    <li><a href="#">Sauces</a></li>
+                    <li><a href="#">Dressings</a></li>
+                    <li><a href="#">Dips</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <div class="column-title">Quick Links</div>
+                <ul>
+                    <li><a href="#">Peanut Butter</a></li>
+                    <li><a href="#">Sweet Toppings</a></li>
+                    <li><a href="#">Ketchup</a></li>
+                    <li><a href="#">Mustard Sauces</a></li>
+                    <li><a href="#">Wok Tok Sauces</a></li>
+                    <li style="margin-top: 15px; font-weight: bold;">ISMS Policy</li> 
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Return & Refund Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Corporate Information</a></li>
+                    <li><a href="#">FSSAI Order</a></li>
+                    <li><a href="#">Food Safety Connect App</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column contact-column">
+                <div class="column-title">Contact Info</div>
+                <ul class="contact-info-list">
+                    <li>
+                        <span class="icon">✉</span>
+                        <div>
+                            hello@veeba.in<br>
+                            We try to respond within 24-48 hours
+                        </div>
+                    </li>
+                    <li>
+                        <span class="icon">☎</span>
+                        <div>
+                            0124-4653250<br>
+                            We are available Monday to Friday: 9 AM - 7 PM
+                        </div>
+                    </li>
+                    <li>
+                        <span class="icon">📍</span>
+                        <div>
+                            5th Floor, Tower A, DLF Centre Court, Golf Course Road, Sector 42, Gurugram, Haryana - 122002
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="position: fixed; bottom: 20px; left: 20px;">
+            <div class="help-button-fixed">
+                <span>?</span> Help
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>Copyright © 2025 Veeba Foods. All Rights Reserved.</span>
+            <div class="footer-bottom-links">
+                <a href="#">Contact Us</a> 
+                <span>|</span> 
+                <a href="#">Return & Refund Policy</a> 
+                <span>|</span> 
+                <a href="#">Terms & Conditions</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

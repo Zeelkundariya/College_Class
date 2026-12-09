@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Music Hero Page Layout - Center Logo Fixed</title>
+    
+    <link rel="stylesheet" href="home.css"> 
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+</head>
+<body>
+    <header class="music-header">
+        <div class="nav-left">
+            <i class="fa-brands fa-apple logo-icon"></i>
+            <span>Music</span>
+        </div>
+
+        <div class="nav-main">
+            <div class="player-controls">
+                <button title="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+                <button title="Previous"><i class="fa-solid fa-backward-step"></i></button>
+                <button title="Play" class="play-button"><i class="fa-solid fa-play"></i></button>
+                <button title="Next"><i class="fa-solid fa-forward-step"></i></button>
+                <button title="Repeat"><i class="fa-solid fa-repeat"></i></button>
+                <i class="fa-solid fa-music music-note-icon"></i>
+            </div>
+            
+            <div class="nav-center-wrapper">
+                <div class="header-spacer"></div> 
+                <div class="center-logo-box">
+                    <i class="fa-brands fa-apple center-apple-icon"></i>
+                </div>
+                <div class="header-spacer"></div> 
+            </div>
+
+            <div class="right-controls">
+                <i class="fa-solid fa-volume-high icon-btn"></i>
+                <input type="range" class="volume-slider" min="0" max="100" value="80">
+                <i class="fa-solid fa-list-ul icon-btn"></i>
+                <button class="btn-signin">
+                    <i class="fa-solid fa-user"></i>
+                    Sign In
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li>
+                        <a href="home.html">
+                            <span class="material-icons">home</span> Home
+                        </a>
+                    </li>
+                    <li>
+                        <a href="new.html">
+                            <span class="material-icons">new_releases</span> New
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="radio.html">
+                            <span class="material-icons">radio</span> Radio
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <section class="main-content">
+            <header class="apple-header">
+                <span> Music</span>
+            </header>
+
+            <main class="hero-content">
+                <h1>Discover new music every day.</h1>
+                
+                <img 
+                    src="https://artists.apple.com/assets/artist-og-share-c766a5950ae664ea9073ede99da0df1094ae1a24bee32b86ab9e43e7e02bce2e.jpg" 
+                    alt="Apple Music Icon" 
+                    class="music-note-icon">
+
+                <p>
+                    Get playlists and albums inspired by the artists and genres
+                    you’re listening to. 1 month free, then $10.99/month.
+                </p>
+
+                <a href="#" class="try-free-btn">Try It Free</a>
+            </main>
+        </section>
+    </div>
+</body>
+</html>

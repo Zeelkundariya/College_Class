@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episodes Layout</title>
+    <style>
+        /* * Basic setup to mimic the dark theme
+         */
+        body {
+            background-color: #000;
+            color: #f0f0f0;
+            /* Using a common font stack that resembles Apple's UI */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* * The main container for the whole section
+         */
+        .episodes-section {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /*
+         * The main "Subscribe to Play Episodes >" title
+         */
+        .episodes-section-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: inline-block;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .episodes-section-title:hover {
+            color: #ccc; /* Lighter color on hover */
+        }
+        
+        /* * The grid that holds all the episode cards.
+         * We use CSS Grid to create 3 columns.
+         */
+        .episodes-grid {
+            display: grid;
+            /* Creates 3 equal-width columns */
+            grid-template-columns: repeat(3, 1fr);
+            /* Gap between rows and columns */
+            gap: 30px 20px;
+        }
+
+        /* * Each individual episode card.
+         * We use Flexbox to align the image, text, and dots.
+         */
+        .episode-card {
+            display: flex;
+            align-items: center; /* Vertically centers the content */
+        }
+
+        /*
+         * The artwork/image for the card
+         */
+        .episode-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px; /* Rounded corners */
+            margin-right: 15px; /* Space between image and text */
+            flex-shrink: 0; /* Prevents image from shrinking */
+        }
+
+        /*
+         * The middle block of text
+         */
+        .card-details {
+            flex-grow: 1; /* Allows this to take up the remaining space */
+            /* Helps truncate long text (optional) */
+            min-width: 0; 
+        }
+
+        /*
+         * "THE DOTTY SHOW" (small, gray, uppercase)
+         */
+        .card-category {
+            font-size: 11px;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /*
+         * "Soundclash BTS" (white, bold)
+         */
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            margin: 4px 0;
+            /* Truncate text if it's too long */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /*
+         * "Dotty relives..." (gray, smaller)
+         */
+        .card-description {
+            font-size: 14px;
+            color: #999;
+            margin: 0;
+            /* Truncate text if it's too long */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /*
+         * The "..." more options icon
+         */
+        .card-more {
+            font-size: 20px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            padding: 10px;
+            margin-left: 10px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="episodes-section">
+        
+        <a href="#" class="episodes-section-title">Subscribe to Play Episodes &rsaquo;</a>
+
+        <div class="episodes-grid">
+
+            <div class="episode-card">
+                <img src="https://via.placeholder.com/100/3498DB/FFFFFF?text=ART" alt="The Dotty Show">
+                <div class="card-details">
+                    <span class="card-category">THE DOTTY SHOW</span>
+                    <h3 class="card-title">Soundclash BTS</h3>
+                    <p class="card-description">Dotty relives the best of Soundclash 2025.</p>
+                </div>
+                <div class="card-more">&hellip;</div>
+            </div>
+
+            <div class="episode-card">
+                <img src="https://via.placeholder.com/100/555555/FFFFFF?text=ART" alt="Soulection">
+                <div class="card-details">
+                    <span class="card-category">SOULECTION</span>
+                    <h3 class="card-title">Episode 705</h3>
+                    <p class="card-description">A D'Angelo Tribute by Joe Kay & Sahar Habibi.</p>
+                </div>
+                <div class="card-more">&hellip;</div>
+            </div>
+
+            <div class="episode-card">
+                <img src="https://via.placeholder.com/100/E7B000/000000?text=ART" alt="Charlie Sloth Rap Show">
+                <div class="card-details">
+                    <span class="card-category">CHARLIE SLOTH RAP SHOW</span>
+                    <h3 class="card-title">Mobb Deep Mix</h3>
+                    <p class="card-description">A special mix to celebrate the Queensbridge rap duo.</p>
+                </div>
+                <div class="card-more">&hellip;</div>
+            </div>
+
+            <div class="episode-card">
+                <img src="https://via.placeholder.com/100/EEEEEE/000000?text=ART" alt="The Matt Wilkinson Show">
+                <div class="card-details">
+                    <span class="card-category">THE MATT WILKINSON SHOW</span>
+                    <h3 class="card-title">Monday Mixtape: Tame Impala 2.0</h3>
+                    <p class="card-description">Deadbeat selections and Kevin Parker collaborations.</p>
+                </div>
+                <div class="card-more">&hellip;</div>
+            </div>
+
+            <div class="episode-card">
+                <img src="https://via.placeholder.com/100/C418E0/FFFFFF?text=ART" alt="Rocket Hour">
+                <div class="card-details">
+                    <span class="card-category">ROCKET HOUR</span>
+                    <h3 class="card-title">Sam Fender</h3>
+                    <p class="card-description">Sam and Elton John talk about their collab "Talk to You."</p>
+                </div>
+                <div class="card-more">&hellip;</div>
+            </div>
+
+            <div class="episode-card">
+                <img src="https://via.placeholder.com/100/E04A18/FFFFFF?text=ART" alt="Somos">
+                <div class="card-details">
+                    <span class="card-category">SOMOS</span>
+                    <h3 class="card-title">100 años de Celia Cruz</h3>
+                    <p class="card-description">A tribute to the Queen of Salsa.</p>
+                </div>
+                <div class="card-more">&hellip;</div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

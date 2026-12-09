@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veeba Combined Mega Menu - Final Working Code</title>
+    <style>
+        /* --- GLOBAL STYLES --- */
+        body { margin: 0; font-family: Arial, sans-serif; background-color: #f4f4f4; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+        .top-banner { background-color: #007936; color: white; text-align: center; padding: 6px 0; font-size: 13px; font-weight: 500; }
+        
+        /* Navigation Bar */
+        .main-nav-bar { background-color: #3b3a69; color: white; }
+        .nav-content { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
+        .nav-left-section { display: flex; align-items: center; }
+        .logo-img { width: 120px; height: 35px; background-color: white; border-radius: 4px; object-fit: contain; }
+
+        .nav-links { list-style: none; display: flex; padding: 0; margin: 0; margin-left: 40px; margin-right: auto; }
+        .nav-item {
+            padding: 10px 30px; 
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            white-space: nowrap;
+            position: relative; 
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-buttons { display: flex; align-items: center; }
+        .cta-button { background-color: white; color: #3b3a69; border: none; padding: 10px 18px; font-weight: bold; border-radius: 5px; cursor: pointer; font-size: 12px; white-space: nowrap; }
+        .icons-group { display: flex; align-items: center; margin-left: 20px; }
+
+
+        /* ------------------------------------- */
+        /* --- FINAL ROBUST ICON STYLING (USING SVG MASK DATA) --- */
+        /* ------------------------------------- */
+
+        .icon-placeholder { 
+            width: 22px; 
+            height: 22px; 
+            margin-left: 15px; 
+            cursor: pointer; 
+            background-color: white; 
+            mask-size: contain;
+            mask-repeat: no-repeat;
+            mask-position: center;
+            /* Resetting visibility for symbols/text */
+            font-size: 0; 
+        }
+
+        /* 1. Heart (Wishlist) Icon */
+        .icon-heart {
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' fill='%23000'/%3E%3C/svg%3E");
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' fill='%23000'/%3E%3C/svg%3E");
+        }
+
+        /* 2. Search Icon */
+        .icon-search {
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z' fill='%23000'/%3E%3C/svg%3E");
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z' fill='%23000'/%3E%3C/svg%3E");
+        }
+        
+        /* 3. Cart/Bag Icon */
+        .icon-cart {
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM12 4c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h12v12zM12 10c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z' fill='%23000'/%3E%3C/svg%3E");
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM12 4c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h12v12zM12 10c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z' fill='%23000'/%3E%3C/svg%3E");
+        }
+
+        /* 4. Profile/Account Icon (The circle) */
+        .icon-profile { 
+            width: 28px; 
+            height: 28px; 
+            border: 2px solid white; 
+            border-radius: 50%; 
+            margin-left: 15px; 
+            box-sizing: border-box;
+            position: relative;
+            /* Using a mask for the inner icon */
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z' fill='%23000'/%3E%3C/svg%3E");
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z' fill='%23000'/%3E%3C/svg%3E");
+            mask-size: 70%; /* Size the inner icon */
+            mask-repeat: no-repeat;
+            mask-position: center;
+        }
+
+
+        /* ------------------------------------- */
+        /* --- MEGA MENU BASE STYLES (Retained Centering Logic) --- */
+        /* ------------------------------------- */
+
+        .mega-menu {
+            display: none; 
+            position: absolute;
+            top: 100%; 
+            left: 50%; 
+            transform: translateX(-30%); 
+            width: 1200px; 
+            max-width: 95vw;
+            z-index: 1000; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            background-color: #f4f4f4; 
+            padding: 20px 0;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .nav-item:hover .mega-menu { display: block; }
+        .mega-content-wrapper { max-width: 1200px; margin: 0 auto; background-color: white; padding: 30px 0; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); display: flex; justify-content: space-between; }
+
+
+        /* --- Other styles shortened for output brevity --- */
+        .product-scroll-container { flex-grow: 1; overflow-x: auto; overflow-y: hidden; white-space: nowrap; padding-bottom: 20px; padding-left: 30px; }
+        .category-grid { display: inline-flex; flex-wrap: wrap; gap: 20px; }
+        .category-item { display: flex; flex-direction: column; align-items: center; text-align: center; width: 120px; margin-right: 20px; cursor: pointer; }
+        .product-image-wrapper { width: 100px; height: 100px; border-radius: 50%; background-color: #f0f8ff; display: flex; justify-content: center; align-items: center; margin-bottom: 10px; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.5); }
+        .product-img { width: 80px; height: 80px; object-fit: contain; background-color: #ccc; border-radius: 50%; padding: 5px; }
+        .category-name { font-size: 14px; color: #333; line-height: 1.2; white-space: normal; }
+        .deals-grid-area { flex-grow: 1; display: flex; justify-content: flex-start; gap: 40px; padding-right: 50px; padding-left: 30px;}
+        .deal-item { display: flex; flex-direction: column; align-items: center; text-align: center; width: 120px; cursor: pointer; }
+        .deal-graphic { width: 100px; height: 100px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-bottom: 10px; background-size: contain; background-repeat: no-repeat; background-position: center; }
+        .deal-graphic.combo img { width: 120px; height: 100px; object-fit: contain; border-radius: 0; background-color: transparent; }
+        .deal-name { font-size: 14px; color: #333; line-height: 1.2; white-space: nowrap; }
+        .gifting-area { flex-grow: 1; padding-left: 30px; display: flex; align-items: center; justify-content: flex-start; }
+        .gifting-item { display: flex; flex-direction: column; align-items: center; text-align: center; width: 120px; cursor: pointer; }
+        .gifting-graphic { width: 100px; height: 100px; border-radius: 50%; background-color: #ffd88a; display: flex; justify-content: center; align-items: center; margin-bottom: 10px; }
+        .gifting-img { width: 80px; height: 80px; object-fit: contain; background-color: transparent; }
+        .gifting-name { font-size: 14px; color: #333; font-weight: bold; }
+        .promo-sidebar { width: 300px; padding: 0 30px; border-left: 1px solid #ddd; display: flex; flex-direction: column; align-items: center; }
+        .promo-image { height: 250px; margin-bottom: 15px; border-radius: 5px; overflow: hidden; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
+        .promo-actual-image { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
+        .promo-text { font-size: 18px; font-weight: 500; color: #3b3a69; text-align: center; margin-bottom: 20px; }
+        .shop-button { background-color: #3b3a69; color: white; border: none; padding: 12px 25px; font-weight: bold; border-radius: 5px; cursor: pointer; font-size: 14px; text-decoration: none; }
+        .category-strip { background-color: #4b4b8a; padding: 20px 0; overflow-x: hidden; }
+        .category-strip .category-container { display: flex; justify-content: space-around; min-width: 100%; }
+        .category-strip .category-item { display: flex; flex-direction: column; align-items: center; width: 120px; margin: 0 5px; text-align: center; cursor: pointer; }
+        .category-strip .product-img { width: 100px; height: 100px; object-fit: contain; margin-bottom: 5px; border-radius: 50%; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.05); }
+        .category-strip .category-item span { color: white; font-size: 12px; margin-top: 5px; font-weight: 500; white-space: nowrap; }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="top-banner">
+            <p>FREE Shipping above ₹499</p>
+        </div>
+
+        <nav class="main-nav-bar">
+            <div class="container nav-content">
+                <div class="nav-left-section">
+                    <img class="logo-img" src="veeba_logo_image_url.png" alt="VEEBA Logo">
+                    
+                    <ul class="nav-links">
+                        
+                        <li class="nav-item dropdown shop-trigger">
+                            SHOP
+                            <div class="mega-menu">
+                                <div class="mega-content-wrapper">
+                                    
+                                    <div class="product-scroll-container">
+                                        <div class="category-grid">
+                                            <div class="category-item"><div class="product-image-wrapper"><img class="product-img" src="mayonnaise_url.png" alt="Mayonnaise"></div><span class="category-name">Mayonnaise</span></div>
+                                            <div class="category-item"><div class="product-image-wrapper"><img class="product-img" src="ketchup_url.png" alt="Ketchup"></div><span class="category-name">Ketchup</span></div>
+                                            <div class="category-item"><div class="product-image-wrapper"><img class="product-img" src="sandwich_spreads_url.png" alt="Spreads"></div><span class="category-name">Sandwich<br>Spreads</span></div>
+                                            <div class="category-item"><div class="product-image-wrapper"><img class="product-img" src="dressings_url.png" alt="Dressings"></div><span class="category-name">Dressings</span></div>
+                                            <div class="category-item"><div class="product-image-wrapper"><img class="product-img" src="dips_url.png" alt="Dips"></div><span class="category-name">Dips</span></div>
+                                            <div class="category-item"><div class="product-image-wrapper"><img class="product-img" src="italian_sauces_url.png" alt="Italian Sauces"></div><span class="category-name">Italian Sauces</span></div>
+                                            <div class="category-item"><div class="product-image-wrapper"><img class="product-img" src="sweet_toppings_url.png" alt="Sweet Toppings"></div><span class="category-name">Sweet Toppings</span></div>
+                                            <div class="category-item"><div class="product-image-wrapper"><img class="product-img" src="peanut_butter_url.png" alt="Peanut Butter"></div><span class="category-name">Peanut Butter</span></div>
+                                            <div class="category-item"><div class="product-image-wrapper"><img class="product-img" src="hot_sauces_url.png" alt="Hot Sauces"></div><span class="category-name">Hot Sauces</span></div>
+                                            <div class="category-item"><div class="product-image-wrapper"><img class="product-img" src="combos_url.png" alt="Combos"></div><span class="category-name">Combos</span></div>
+                                            <div class="category-item"><div class="product-image-wrapper"><img class="product-img" src="korean_url.png" alt="Korean"></div><span class="category-name">Korean</span></div>
+                                            <div class="category-item"><div class="product-image-wrapper"><img class="product-img" src="noodles_sauces_url.png" alt="Noodles & Sauces"></div><span class="category-name">Noodles &<br>Sauces</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="promo-sidebar">
+                                        <div class="promo-image"><img class="promo-actual-image" src="promo_image_url.png" alt="Discover our Range of Sauces, Spreads & Dressings"></div>
+                                        <p class="promo-text">**Discover our Range of<br>Sauces, Spreads & Dressings**</p>
+                                        <a href="#" class="shop-button">Shop by Category</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li> 
+                        
+                        <li class="nav-item dropdown deal-trigger">
+                            DEAL
+                            <div class="mega-menu">
+                                <div class="mega-content-wrapper">
+                                    <div class="deals-grid-area">
+                                        <div class="deal-item">
+                                            <div class="deal-graphic buy4">
+                                                <img src="buy4_at_589_url.png" alt="Buy 4 at 589" class="deal-graphic-img">
+                                            </div>
+                                            <span class="deal-name">Buy 4 at 589</span>
+                                        </div>
+                                        <div class="deal-item">
+                                            <div class="deal-graphic buy3">
+                                                <img src="buy3_at_469_url.png" alt="Buy 3 at 469" class="deal-graphic-img">
+                                            </div>
+                                            <span class="deal-name">Buy 3 at 469</span>
+                                        </div>
+                                        <div class="deal-item">
+                                            <div class="deal-graphic flash">
+                                                <img src="flash_sale_url.png" alt="Flash Sale" class="deal-graphic-img">
+                                            </div>
+                                            <span class="deal-name">Flash Deals</span>
+                                        </div>
+                                        <div class="deal-item">
+                                            <div class="deal-graphic combo">
+                                                <img src="combo_deal_products_url.png" alt="Combo Deals Products">
+                                            </div>
+                                            <span class="deal-name">Combo Deals</span>
+                                        </div>
+                                    </div>
+                                    <div class="promo-sidebar">
+                                        <div class="promo-image"><img class="promo-actual-image" src="promo_image_url.png" alt="Discover our Range of Sauces, Spreads & Dressings"></div>
+                                        <p class="promo-text">**Discover our Range of<br>Sauces, Spreads & Dressings**</p>
+                                        <a href="#" class="shop-button">Shop by Category</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="nav-item dropdown gifting-trigger">
+                            GIFTING
+                            <div class="mega-menu">
+                                <div class="mega-content-wrapper">
+                                    <div class="gifting-area">
+                                        <div class="gifting-item">
+                                            <div class="gifting-graphic">
+                                                <img class="gifting-img" src="gifting_box_url.png" alt="Gifting Box">
+                                            </div>
+                                            <span class="gifting-name">Gifting</span>
+                                        </div>
+                                    </div>
+                                    <div class="promo-sidebar">
+                                        <div class="promo-image">
+                                            <img class="promo-actual-image" src="promo_image_url.png" alt="Discover our Range of Sauces, Spreads & Dressings">
+                                        </div>
+                                        <p class="promo-text">**Discover our Range of<br>Sauces, Spreads & Dressings**</p>
+                                        <a href="#" class="shop-button">Shop by Category</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="nav-item">WOK TOK</li>
+                        <li class="nav-item">OUR STORY</li>
+                        <li class="nav-item">RECIPE</li>
+                        <li class="nav-item">CONTACT</li>
+                    </ul>
+                </div>
+                
+                <div style="flex-grow: 1;"></div>
+
+                <div class="nav-buttons">
+                    <button class="cta-button">VEEBA FOOD SERVICE</button>
+                    <div class="icons-group">
+                        <div class="icon-placeholder icon-heart"></div>
+                        <div class="icon-placeholder icon-search"></div>
+                        <div class="icon-placeholder icon-cart"></div> 
+                        <div class="icon-placeholder icon-profile"></div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="category-strip">
+            <div class="container category-container">
+                <div class="category-item"><img class="product-img" src="dips_image_url.png" alt="Dips"><span>Dips</span></div>
+                <div class="category-item"><img class="product-img" src="italian_sauces_image_url.png" alt="Italian Sauces"><span>Italian Sauces</span></div>
+                <div class="category-item"><img class="product-img" src="sweet_toppings_image_url.png" alt="Sweet Toppings"><span>Sweet Toppings</span></div>
+                <div class="category-item"><img class="product-img" src="peanut_butter_image_url.png" alt="Peanut Butter"><span>Peanut Butter</span></div>
+                <div class="category-item"><img class="product-img" src="hot_sauces_image_url.png" alt="Hot Sauces"><span>Hot Sauces</span></div>
+                <div class="category-item"><img class="product-img" src="combos_image_url.png" alt="Combos"><span>Combos</span></div>
+                <div class="category-item"><img class="product-img" src="wok_tok_image_url.png" alt="Wok Tok"><span>Wok Tok</span></div>
+                <div class="category-item"><img class="product-img" src="mayonnaise_image_url.png" alt="Mayonnaise"><span>Mayonnaise</span></div>
+                <div class="category-item"><img class="product-img" src="ketchup_image_url.png" alt="Ketchup"><span>Ketchup</span></div>
+                <div class="category-item"><img class="product-img" src="sandwich_spreads_image_url.png" alt="Sandwich Spreads"><span>Sandwich Spreads</span></div>
+            </div>
+        </div>
+    </header>
+</body>
+</html>

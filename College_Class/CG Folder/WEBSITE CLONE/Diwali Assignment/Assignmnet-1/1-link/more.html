@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More to Explore Section</title>
+    
+    <style>
+        /* --- Basic Setup --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            padding: 40px;
+        }
+        
+        /* --- NEW CSS FOR "MORE TO EXPLORE" --- */
+
+        .more-to-explore-section {
+            width: 100%;
+            max-width: 1200px; /* Adjust as needed */
+            margin: 40px auto 0;
+        }
+        
+        /* The title (no chevron) */
+        .explore-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 0 0 20px 0;
+            color: #ffffff;
+        }
+
+        /* The 3-column grid */
+        .explore-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px; /* Gap between the dark cards */
+        }
+        
+        /* Each individual card/button */
+        .explore-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2a2a2a; /* Dark grey card color */
+            padding: 22px 20px; /* Padding inside the card */
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+        
+        .explore-item:hover {
+            background-color: #383838; /* Lighter grey on hover */
+        }
+
+        /* The text (e.g., "Spatial Audio") */
+        .explore-item span {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fa5757; /* Bright pink/red color */
+        }
+
+        /* The '>' chevron icon */
+        .explore-item .chevron {
+            font-size: 1.6rem;
+            font-weight: 300;
+            color: #a0a0a0; /* Grey color for chevron */
+            line-height: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="more-to-explore-section">
+        
+        <h2 class="explore-title">More to Explore</h2>
+
+        <div class="explore-grid">
+            
+            <a href="#" class="explore-item">
+                <span>Spatial Audio</span>
+                <span class="chevron">›</span>
+            </a>
+            
+            <a href="#" class="explore-item">
+                <span>Charts</span>
+                <span class="chevron">›</span>
+            </a>
+            
+            <a href="#" class="explore-item">
+                <span>Decades</span>
+                <span class="chevron">›</span>
+            </a>
+            
+            <a href="#" class="explore-item">
+                <span>Music Videos</span>
+                <span class="chevron">›</span>
+            </a>
+            
+            <a href="#" class="explore-item">
+                <span>Browse by Genre</span>
+                <span class="chevron">›</span>
+            </a>
+            
+            <a href="#" class="explore-item">
+                <span>Moods and Activities</span>
+                <span class="chevron">›</span>
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>

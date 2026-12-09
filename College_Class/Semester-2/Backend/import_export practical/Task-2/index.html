@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Converter UI</title>
+  <style>
+ * {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg, #f4f7fb, #e3ecff);
+}
+
+.card {
+  width: 360px;
+  padding: 28px 24px 26px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #7f4cff, #5f27cd);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.18);
+  color: #fff;
+  transition: transform .2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.input-box {
+  width: 100%;
+  height: 40px;
+  border-radius: 22px;
+  border: none;
+  outline: none;
+  padding: 0 18px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.25);
+}
+
+.input-box:focus {
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.5);
+}
+
+.btn {
+  width: 100%;
+  height: 38px;
+  border-radius: 22px;
+  border: none;
+  background: #ffffff;
+  color: #5f27cd;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s ease;
+  margin-bottom: 18px;
+}
+
+.btn:hover {
+  background: #f2efff;
+  transform: scale(1.03);
+}
+
+.units {
+  display: flex;
+  justify-content: space-between;
+}
+
+.units div {
+  background: rgba(255,255,255,0.18);
+  padding: 10px 8px;
+  width: 30%;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.units span {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.units p {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.unit-box {
+  background: rgba(255,255,255,0.18);
+  padding: 12px 8px;
+  width: 30%;
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.25s;
+  border: 2px solid transparent;
+}
+
+.unit-box:hover {
+  background: rgba(255,255,255,0.28);
+}
+
+.unit-box.active {
+  border-color: #fff;
+  background: rgba(255,255,255,0.35);
+}
+
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+<input type="text" id="inputBox" class="input-box" placeholder="Enter KM">
+<input type="text" id="unitBox" class="input-box" placeholder="Enter unit: cm / feet / mile">
+    
+<button id="btn" class="btn">Click me</button>
+
+<div class="units">
+  <div>
+    <span>miles</span>
+    <p id="mileResult">0</p>
+  </div>
+
+  <div>
+    <span>cm</span>
+    <p id="cmResult">0</p>
+  </div>
+
+  <div>
+    <span>feet</span>
+    <p id="feetResult">0</p>
+  </div>
+</div>
+  </div>
+
+<script src="use.js" type="module"></script>
+</body>
+</html>
+
+
+

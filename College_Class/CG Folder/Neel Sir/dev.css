@@ -1,0 +1,54 @@
+.junk2{
+            display: flex;
+            justify-content:center;
+            flex-direction: column;
+            border: 2px solid black;
+            width: 100%;
+            height:90vh;
+            gap:20%;
+            margin: auto;
+        }
+
+        .one{
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            
+        }
+        .two{
+            margin: auto;
+            display: flex;
+            align-items: center;
+           
+            gap:80px
+            
+        }
+
+        .three{
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap:80px;
+           
+        }
+        .fir2{
+            margin: auto;
+            background-color: red;
+            width: 50px;
+            height: 50px;
+        }
+
+        .sec2{
+            margin: auto;
+            background-color: green;
+            width: 50px;
+            height: 50px;
+        }
+
+        .thir3{
+            margin: auto;
+            background-color: blue;
+            width: 50px;
+            height: 50px;
+        }

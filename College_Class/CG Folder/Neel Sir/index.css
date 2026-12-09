@@ -1,0 +1,114 @@
+/* --- BASE STYLES (Kept for Structure) --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    text-align: center;
+}
+
+body {
+    padding: 20px;
+    background-color: #f0f0f0;
+}
+
+/* Outer Container (General Color) */
+.container-box {
+    display: flex; 
+    gap: 20px; 
+    padding: 20px;
+    border: 3px solid #333; 
+    background-color: #ffffff; 
+    min-height: 300px; 
+    align-items: flex-start; 
+}
+
+/* Inner Box Base Styles */
+.inner-box {
+    flex: 1; 
+    padding: 15px;
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+    gap: 10px; 
+    border: 2px solid #ffd700; /* YELLOW BORDER */
+}
+
+/* Inner Box Text Color (White for visibility on black background) */
+.inner-box p {
+    font-weight: bold;
+    color: white !important; 
+}
+
+/* Innermost Box Base Styles */
+.innermost-box {
+    width: 80%; 
+    padding: 10px;
+    font-size: 0.9em;
+}
+
+/* Button Base Styles (Updated) */
+.action-button {
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: transparent; 
+    transition: background-color 0.3s;
+    
+    /* NEW: Black text color for all buttons */
+    color: black; 
+    /* NEW: Blue border for all buttons */
+    border: 1px solid #007bff; 
+}
+
+---
+
+## UNIQUE COLOR STYLES
+
+### Box 1 (Black Inner / Red Innermost)
+
+.inner-box-1 {
+    background-color: #000; /* BLACK BACKGROUND */
+}
+
+/* Innermost Box 1 is RED */
+.innermost-box-1 {
+    border: 1px dashed #720000; 
+    background-color: #ff4d4d; /* Bright Red */
+    color: #000; 
+}
+
+
+
+---
+
+### Box 2 (Black Inner / Green Innermost)
+
+.inner-box-2 {
+    background-color: #000; /* BLACK BACKGROUND */
+}
+
+/* Innermost Box 2 is GREEN */
+.innermost-box-2 {
+    border: 1px dashed #004d00; 
+    background-color: #66ff66; 
+    color: #000; 
+}
+
+
+
+---
+
+### Box 3 (Black Inner / Blue Innermost)
+
+.inner-box-3 {
+    background-color: #000; /* BLACK BACKGROUND */
+}
+
+/* Innermost Box 3 is BLUE */
+.innermost-box-3 {
+    border: 1px dashed #00004d; 
+    background-color: #4da6ff; 
+    color: #000; 
+}
+

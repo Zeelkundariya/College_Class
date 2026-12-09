@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veeba Social Product Slider with Video Hover</title>
+    <style>
+        /* --- General Setup --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 50px 20px;
+            background-color: white;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* --- 1. Main Heading --- */
+        .main-heading {
+            font-size: 2.2em;
+            font-weight: 900;
+            color: #3b3a69;
+            margin-bottom: 40px;
+        }
+        
+        /* --- 2. Slider Container & Track --- */
+        .product-slider {
+            display: flex;
+            justify-content: flex-start;
+            gap: 20px;
+            padding-bottom: 20px;
+            overflow-x: scroll;
+            white-space: nowrap;
+            scrollbar-width: none; 
+        }
+        .product-slider::-webkit-scrollbar { display: none; }
+
+        /* --- 3. Product Card & Video Styling --- */
+        .product-card {
+            display: inline-block;
+            flex-shrink: 0; 
+            width: 250px;
+            min-width: 250px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            padding-bottom: 10px;
+            transition: transform 0.3s ease; /* For the smooth scale effect */
+        }
+        
+        /* HOVER EFFECT: Scale the card slightly on hover */
+        .product-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Video Thumbnail Area */
+        .media-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 350px; /* Large vertical aspect to fit the videos */
+            overflow: hidden;
+            border-radius: 10px 10px 0 0;
+        }
+
+        /* Styling the actual video element */
+        .media-thumbnail video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures video fills the container without distortion */
+            display: block;
+            filter: brightness(0.9); /* Slight dimming for text overlay */
+        }
+
+        /* Text Overlay/Callouts */
+        .overlay-callout {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 5px 10px;
+            font-size: 0.8em;
+            font-weight: 500;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            white-space: normal;
+            width: 60%;
+            text-align: left;
+            z-index: 5;
+        }
+        .media-thumbnail.card-5 .overlay-callout { top: 15px; left: auto; right: 15px; text-align: right; width: auto; }
+
+
+        /* Product Info and Pricing (Retained from original code) */
+        .product-info { padding: 15px 10px 0 10px; }
+        .product-title { font-size: 1.1em; font-weight: 500; color: #3b3a69; margin-bottom: 10px; white-space: normal; line-height: 1.3; }
+        .price-section { display: flex; justify-content: center; align-items: center; margin-bottom: 15px; }
+        .current-price { font-size: 1.4em; font-weight: bold; color: #3b3a69; margin-right: 10px; }
+        .mrp-price { font-size: 0.8em; color: #777; }
+        .mrp-price .mrp-value { text-decoration: line-through; margin-right: 5px; }
+        .mrp-price .discount-percent { color: #007936; font-weight: bold; }
+        .add-to-cart { background-color: #3b3a69; color: white; border: none; padding: 10px 0; width: 90%; font-size: 0.9em; font-weight: 500; border-radius: 5px; cursor: pointer; text-transform: uppercase; }
+
+        /* Scroll Arrow (Right side) */
+        .scroll-arrow-right {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 50px;
+            background-color: #3b3a69;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.5em;
+            border-radius: 5px 0 0 5px;
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+
+        /* Disclaimer Footer */
+        .disclaimer-footer {
+            text-align: left;
+            font-size: 0.7em;
+            color: #777;
+            margin-top: 20px;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2 class="main-heading">Indulge into the great taste of Veeba</h2>
+        
+        <div class="product-slider" id="productSlider">
+
+            <div class="product-card">
+                <div class="media-thumbnail card-1">
+                    <video src="https://cdn.shopify.com/s/files/1/0543/0843/8201/files/whatmore_tn_b8db9972-ed17-422c-bc9a-6502dbce2fa3.mp4?v=1758012420" controls autoplay >
+                        
+                    </video>
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Barbeque Smoked Oak Dressing...</div>
+                    <div class="price-section">
+                        <span class="current-price">₹ 209</span>
+                        <span class="mrp-price">
+                            <span class="mrp-value">₹ 239</span>
+                            <span class="discount-percent">10% OFF</span>
+                        </span>
+                    </div>
+                    <button class="add-to-cart">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="media-thumbnail card-2">
+                    <video src=""></video>
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Zesty Vinaigrette Dressing (320g)</div>
+                    <div class="price-section">
+                        <span class="current-price">₹ 152</span>
+                        <span class="mrp-price">
+                            <span class="mrp-value">₹ 169</span>
+                            <span class="discount-percent">10% OFF</span>
+                        </span>
+                    </div>
+                    <button class="add-to-cart">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="media-thumbnail card-3">
+                    <video src=""></video>
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Classic Ranch Dressing (300g)</div>
+                    <div class="price-section">
+                        <span class="current-price">₹ 192</span>
+                        <span class="mrp-price">
+                            <span class="mrp-value">₹ 209</span>
+                            <span class="discount-percent">8% OFF</span>
+                        </span>
+                    </div>
+                    <button class="add-to-cart">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="media-thumbnail card-4">
+                    <video src=""></video>
+                    </div>
+                <div class="product-info">
+                    <div class="product-title">Crunchy Peanut Butter (900 g)</div>
+                    <div class="price-section">
+                        <span class="current-price">₹ 280</span>
+                        </div>
+                    <button class="add-to-cart">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="media-thumbnail card-5">
+                    <video src=""></video>
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Creamy Caesar Dressing (300g)</div>
+                    <div class="price-section">
+                        <span class="current-price">₹ 169</span>
+                        <span class="mrp-price">
+                            <span class="mrp-value">₹ 184</span>
+                            <span class="discount-percent">8% OFF</span>
+                        </span>
+                    </div>
+                    <button class="add-to-cart">Add To Cart</button>
+                </div>
+            </div>
+            
+            </div>
+
+        <div class="scroll-arrow-right">
+            →
+        </div>
+        
+        <div class="disclaimer-footer">
+            *ALL PRICES ARE MRP (INCLUSIVE OF ALL TAXES)
+        </div>
+    </div>
+</body>
+</html>

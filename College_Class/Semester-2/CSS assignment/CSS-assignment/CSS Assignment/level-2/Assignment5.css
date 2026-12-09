@@ -1,0 +1,52 @@
+table{
+    border-collapse: collapse;
+}
+td{
+    border: 1px solid black;
+    border-collapse: collapse;
+    width: 24px;
+    text-align: center;
+}
+.row1{
+    display: flex;
+}
+.row2{
+    display: flex;
+}
+.row3{
+    display: flex;
+}
+#table4{
+    background-color: lightgreen;
+}
+#table5{
+    background-color: lightgreen;
+}
+#table6{
+    background-color: lightgreen;
+}
+
+.container{
+    display: flex;
+    justify-content: center;
+    margin: 25px;
+    gap: 50px;
+}
+
+.answer{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.sudoku{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h6{
+    font-size: 20px;
+    margin-top: 50px;
+}

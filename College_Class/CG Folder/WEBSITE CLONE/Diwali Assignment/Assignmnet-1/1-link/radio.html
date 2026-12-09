@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Radio Episodes Section</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* --- Basic Setup --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            padding: 40px;
+        }
+
+        /* --- Section Header Style (from your previous code) --- */
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .section-header h2:hover {
+            text-decoration: underline;
+        }
+
+        .section-header h2::after {
+            content: '›'; 
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #888;
+            margin-left: 8px;
+            position: relative;
+            top: 2px;
+        }
+        
+        /* --- NEW CSS FOR "NEW RADIO EPISODES" --- */
+
+        .radio-episodes-section {
+            width: 100%;
+            max-width: 1200px; /* Adjust as needed */
+            margin: 40px auto 0;
+        }
+
+        /* The 3-column, 2-row grid */
+        .episodes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 20px 24px; /* Row gap and column gap */
+        }
+        
+        .episode-item {
+            display: flex;
+            align-items: center;
+        }
+
+        /* The square image */
+        .episode-art {
+            width: 80px; /* Fixed size */
+            height: 80px;
+            margin-right: 15px;
+            flex-shrink: 0; /* Prevents image from shrinking */
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .episode-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* The text block */
+        .episode-info {
+            flex-grow: 1; /* Takes up remaining space */
+            min-width: 0; /* Allows text to truncate */
+        }
+        
+        .show-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #aaaaaa;
+            text-transform: uppercase;
+            display: block;
+        }
+        
+        .episode-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ffffff;
+            display: block;
+            margin: 2px 0;
+            
+            /* Truncation */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .episode-description {
+            font-size: 0.9rem;
+            color: #aaaaaa;
+            display: block;
+            
+            /* Truncation */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* The '...' options icon */
+        .episode-options {
+            padding-left: 15px;
+            color: #888;
+            font-size: 16px;
+            cursor: pointer;
+            align-self: center; /* Vertically centers the icon */
+        }
+        
+        .episode-options:hover {
+            color: #ffffff;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="radio-episodes-section">
+        
+        <header class="section-header">
+            <h2>New Radio Episodes</h2>
+        </header>
+
+        <div class="episodes-grid">
+            
+            <div class="episode-item">
+                <div class="episode-art">
+                    <img src="https://pbs.twimg.com/card_img/1980338324263907328/GxGj7Hsj?format=jpg&name=orig" alt="Soulection Episode 705">
+                </div>
+                <div class="episode-info">
+                    <span class="show-title">Soulection</span>
+                    <span class="episode-title">Episode 705</span>
+                    <span class="episode-description">A D'Angelo Tribute by Joe Kay & Sahar Habibi.</span>
+                </div>
+                <div class="episode-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="episode-item">
+                <div class="episode-art">
+                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Features211/v4/e4/52/88/e45288d7-fa51-70fe-4474-b29ed18e530d/ad2eb42c-4f8a-4d56-aab4-638cc732961c.png/1200x630wp-60.jpg" alt="Mobb Deep Mix">
+                </div>
+                <div class="episode-info">
+                    <span class="show-title">Charlie Sloth Rap Show</span>
+                    <span class="episode-title">Mobb Deep Mix</span>
+                    <span class="episode-description">A special mix to celebrate the Queensbridge rap duo.</span>
+                </div>
+                <div class="episode-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+            
+            <div class="episode-item">
+                <div class="episode-art">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuHVKjpNwPXFIr4dEuwNL427d61krTTp3wfA&s" alt="CORTIS, Olivia Dean and Oliver Sim">
+                </div>
+                <div class="episode-info">
+                    <span class="show-title">The Zane Lowe Show</span>
+                    <span class="episode-title">CORTIS, Olivia Dean and Oliver Sim</span>
+                    <span class="episode-description">All three artists join Zane live.</span>
+                </div>
+                <div class="episode-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="episode-item">
+                <div class="episode-art">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSe5SNKoDWS_-qf7qeayNeoMYZb9R3f1Xkh4w&s" alt="Sam Fender">
+                </div>
+                <div class="episode-info">
+                    <span class="show-title">Rocket Hour</span>
+                    <span class="episode-title">Sam Fender</span>
+                    <span class="episode-description">Sam and Elton John talk about their collab "Talk to You."</span>
+                </div>
+                <div class="episode-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+            
+            <div class="episode-item">
+                <div class="episode-art">
+                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Features/v4/08/ee/9f/08ee9fce-e3f0-42de-d58d-78aa9a6b2c92/401f2579-16b7-45bc-bc31-98a841170fe1.png/1200x630SC.DN01-60.jpg?l=en-AU" alt="Tame Impala">
+                </div>
+                <div class="episode-info">
+                    <span class="show-title">New Music Daily Radio</span>
+                    <span class="episode-title">Tame Impala</span>
+                    <span class="episode-description">Kevin Parker dives into the world of Deadbeat.</span>
+                </div>
+                <div class="episode-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+            <div class="episode-item">
+                <div class="episode-art">
+                    <img src="https://m.media-amazon.com/images/I/911b1iEIhIL.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_QL100_.jpg" alt="100 años de Celia Cruz">
+                </div>
+                <div class="episode-info">
+                    <span class="show-title">Somos</span>
+                    <span class="episode-title">100 años de Celia Cruz</span>
+                    <span class="episode-description">Homenaje a la reina de la salsa.</span>
+                </div>
+                <div class="episode-options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Music Clone</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* --- Basic Page Setup (Merged from both files) --- */
+        body {
+            margin: 0;
+            background-color: #111; /* Dark background from main app */
+            color: #fff; /* White text from main app */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 
+                         Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Header Styles (from file 1) --- */
+        .apple-music-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1c1c1e;
+            color: #f2f2f7;
+            height: 48px; /* Fixed height for the header */
+            padding: 0 20px;
+            box-sizing: border-box;
+            border-bottom: 1px solid #333; /* Added a subtle border */
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .logo i {
+            margin-right: 4px;
+        }
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .control-btn {
+            background: none;
+            border: none;
+            color: #c7c7cc;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 0;
+        }
+        .control-btn:hover {
+            color: #f2f2f7;
+        }
+        .control-btn.play-btn {
+            font-size: 24px;
+            color: #f2f2f7;
+        }
+        .search-bar-placeholder {
+            background-color: #3a3a3c;
+            border-radius: 8px;
+            width: 250px;
+            height: 32px;
+            color: #8e8e93;
+            font-size: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .right-controls {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .right-controls .menu-icon,
+        .right-controls .fa-volume-low {
+            color: #c7c7cc;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .right-controls .menu-icon:hover,
+        .right-controls .fa-volume-low:hover {
+            color: #f2f2f7;
+        }
+        .volume-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 80px;
+            height: 4px;
+            background: #505054;
+            border-radius: 2px;
+            outline: none;
+            cursor: pointer;
+        }
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            background: #f2f2f7;
+            border-radius: 50%;
+        }
+        .volume-slider::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            background: #f2f2f7;
+            border-radius: 50%;
+            border: none;
+        }
+        .sign-in-btn {
+            background-color: #fa2d48;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .sign-in-btn:hover {
+            background-color: #fb4f67;
+        }
+
+        /* --- Main App Layout Styles (from file 2) --- */
+        .app-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr; /* Sidebar and content */
+            /* MODIFICATION: Calculated height to fit screen below header */
+            height: calc(100vh - 48px); 
+        }
+
+        /* --- Sidebar Styles (from file 2) --- */
+        .sidebar {
+            background-color: #1c1c1e;
+            padding: 20px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .search-bar { /* Note: This is different from .search-bar-placeholder */
+            position: relative;
+            padding: 0 10px;
+        }
+        .search-bar .fa-search {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8e8e93;
+        }
+        .search-bar input {
+            background-color: #3a3a3c;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 10px 10px 35px;
+            width: calc(100% - 45px);
+            color: #fff;
+            font-size: 14px;
+        }
+        .search-bar input::placeholder {
+            color: #8e8e93;
+        }
+        .main-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0 10px;
+        }
+        .main-nav li {
+            margin-bottom: 5px;
+        }
+        .main-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 10px;
+            text-decoration: none;
+            color: #c7c7cc;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 6px;
+        }
+        .main-nav a i {
+            width: 20px;
+            text-align: center;
+        }
+        .main-nav li.active a {
+            background-color: #3a3a3c;
+            color: #fff;
+        }
+        .main-nav a:hover {
+            background-color: #2c2c2e;
+        }
+
+        /* --- Main Content Styles (from file 2) --- */
+        .main-content {
+            padding: 30px 40px;
+            overflow-y: auto; /* Allows content to scroll */
+        }
+        .main-content h1 {
+            font-size: 32px;
+            margin: 0 0 10px 0;
+        }
+        .main-content h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #c7c7cc;
+            margin-bottom: 20px;
+        }
+
+        /* --- Station Grid Styles (from file 2) --- */
+        .station-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px;
+        }
+        .station-card {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            text-decoration: none;
+            color: #111;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            aspect-ratio: 1 / 1;
+            transition: transform 0.2s ease;
+        }
+        .station-card:hover {
+            transform: scale(1.03);
+        }
+        .station-card img {
+            width: 100%;
+            object-fit: contain;
+            flex-grow: 1;
+            min-height: 0;
+        }
+        .station-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            margin-top: 10px;
+            flex-shrink: 0;
+        }
+        .station-label .apple-logo {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="apple-music-header">
+        
+        <div class="logo">
+            <i class="fa-brands fa-apple"></i> Music
+        </div>
+
+        <div class="player-controls">
+            <button class="control-btn" title="Shuffle"><i class="fas fa-random"></i></button>
+            <button class="control-btn" title="Previous"><i class="fas fa-backward-step"></i></button>
+            <button class="control-btn play-btn" title="Play"><i class="fas fa-play"></i></button>
+            <button class="control-btn" title="Next"><i class="fas fa-forward-step"></i></button>
+            <button class="control-btn" title="Repeat"><i class="fas fa-repeat"></i></button>
+        </div>
+
+        <div class="search-bar-placeholder">
+            <i class="fa-brands fa-apple"></i>
+        </div>
+
+        <div class="right-controls">
+            <i class="fas fa-volume-low"></i>
+            <input type="range" class="volume-slider" min="0" max="100" value="30">
+            <i class="fas fa-bars menu-icon" title="Menu"></i>
+            <button class="sign-in-btn">
+                <i class="fas fa-user"></i> Sign In
+            </button>
+        </div>
+
+    </header>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#"><i class="fas fa-plus-square"></i> New</a></li>
+                    <li class="active"><a href="#"><i class="fas fa-broadcast-tower"></i> Radio</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <h1>Radio</h1>
+            <h2>On Air Now</h2>
+
+            <div class="station-grid">
+                
+                <a href="#" class="station-card">
+                    <img src="https://i.imgur.com/8Qp8K8L.png" alt="Music 1">
+                    <div class="station-label">
+                        <span class="apple-logo"></span>Music <span style="color: #fa2d48;">Radio</span>
+                    </div>
+                </a>
+                
+                <a href="#" class="station-card">
+                    <img src="https://i.imgur.com/kS5xN1c.png" alt="Music Hits">
+                    <div class="station-label">
+                        <span class="apple-logo"></span>Music <span style="color: #007aff;">Radio</span>
+                    </div>
+                </a>
+
+                <a href="#" class="station-card">
+                    <img src="https://i.imgur.com/S3tB2aE.png" alt="Music Country">
+                    <div class="station-label">
+                        <span class="apple-logo"></span>Music <span style="color: #ff9500;">Radio</span>
+                    </div>
+                </a>
+
+                <a href="#" class="station-card">
+                    <img src="https://i.imgur.com/9vB4wYQ.png" alt="Música Uno">
+                    <div class="station-label">
+                        <span class="apple-logo"></span>Music <span style="color: #ff2d55;">Radio</span>
+                    </div>
+                </a>
+
+                <a href="#" class="station-card">
+                    <img src="https://i.imgur.com/3T7Yp6s.png" alt="Club">
+                    <div class="station-label">
+                        <span class="apple-logo"></span>Music <span style="color: #5856d6;">Radio</span>
+                    </div>
+                </a>
+
+                <a href="#" class="station-card">
+                    <img src="https://i.imgur.com/wI7Rj8K.png" alt="Chill">
+                    <div class="station-label">
+                        <span class="apple-logo"></span>Music <span style="color: #5ac8fa;">Radio</span>
+                    </div>
+                </a>
+
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

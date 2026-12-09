@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Updated Playlists</title>
+    
+    <style>
+        /* --- Basic Setup --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            padding: 40px;
+        }
+
+        /* --- Main Container --- */
+        .updated-playlists {
+            width: 100%;
+            max-width: 1200px; /* Adjust as needed */
+            margin: 0 auto;
+        }
+
+        /* --- Header: "Updated Playlists >" --- */
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .section-header h2:hover {
+            text-decoration: underline;
+        }
+
+        /* Styles the ">" icon */
+        .section-header h2::after {
+            content: '›'; 
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #888;
+            margin-left: 8px;
+            position: relative;
+            top: 2px;
+        }
+
+        /* --- The Playlist Grid --- */
+        .playlist-grid {
+            display: grid;
+            /* Creates 5 equal columns */
+            grid-template-columns: repeat(5, 1fr); 
+            gap: 24px; /* Space between columns and rows */
+        }
+
+        /* --- Individual Playlist Item --- */
+        .playlist-item {
+            /* Basic styling */
+        }
+
+        /* Container for the image */
+        .playlist-art-container {
+            position: relative; 
+            aspect-ratio: 1 / 1; /* Makes it a perfect square */
+            overflow: hidden;
+            border-radius: 6px; /* Slightly rounded corners */
+            margin-bottom: 8px;
+        }
+
+        .playlist-art-container img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures image covers the square */
+            transition: transform 0.3s ease; /* Smooth transition for hover */
+        }
+
+    
+
+        /* Playlist Title */
+        .playlist-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            /* Truncate long titles */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: block; /* Ensure it takes full width */
+        }
+
+        /* Playlist Source/Genre (e.g., Apple Music) */
+        .playlist-source {
+            font-size: 0.9rem;
+            color: #aaaaaa;
+            /* Truncate long source text */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: block; /* Ensure it takes full width */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="updated-playlists">
+        
+        <header class="section-header">
+            <h2>Updated Playlists</h2>
+        </header>
+
+        <div class="playlist-grid">
+            
+            <div class="playlist-item">
+                <div class="playlist-art-container">
+                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Features/v4/6d/58/42/6d584278-7532-0ee2-156b-e8f577978211/d5901b62-c785-4d9b-8f4e-5dd6db177bf8.png/1200x630SC.DN01-60.jpg?l=en-US" alt="New Music Daily">
+                </div>
+                <span class="playlist-title">New Music Daily</span>
+                <span class="playlist-source">Apple Music</span>
+            </div>
+
+            <div class="playlist-item">
+                <div class="playlist-art-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNjAvhJhLjRX7iMlVWt09lk4g6R4k851n-bw&s" alt="Viral Syncs">
+                </div>
+                <span class="playlist-title">Viral Syncs</span>
+                <span class="playlist-source">Apple Music</span>
+            </div>
+
+            <div class="playlist-item">
+                <div class="playlist-art-container">
+                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Features/v4/dd/c0/fd/ddc0fdb0-b193-4a2a-10d2-dfe3d71b4484/c5cd43e6-db1b-4f08-bef4-e126aa2df1f9.png/1200x600SC.DN01-60.jpg?l=en-US" alt="A-List Pop">
+                </div>
+                <span class="playlist-title">A-List Pop</span>
+                <span class="playlist-source">Apple Music Pop</span>
+            </div>
+
+            <div class="playlist-item">
+                <div class="playlist-art-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTcCADAalbB74eUDTN29jXOeiNPl5p55_zcw&s" alt="As Heard at the Movies">
+                </div>
+                <span class="playlist-title">As Heard at the Movies</span>
+                <span class="playlist-source">Apple Music Film, TV & Stage</span>
+            </div>
+
+            <div class="playlist-item">
+                <div class="playlist-art-container">
+                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Features/v4/4d/2e/57/4d2e57d7-cf68-fbe6-492b-b7e0e6a01b04/28f9b760-041a-420d-9a16-a57e6460ccdc.png/1200x600SC.DN01-60.jpg?l=en-GB" alt="Alpha">
+                </div>
+                <span class="playlist-title">Alpha</span>
+                <span class="playlist-source">Apple Music</span>
+            </div>
+
+            <div class="playlist-item">
+                <div class="playlist-art-container">
+                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/85/3a/79/853a7917-17d6-dfbe-8377-5bfb253e52e9/U0MtTVMtV1ctSGFsbG93ZWVuX1NjcmVlbmZlc3RfLUFEQU1fSUQ9MTI4NzU3MDkxNC5wbmc.png/1200x600SC.CADC01-60.jpg?l=en-US" alt="Halloween Screenfest!">
+                </div>
+                <span class="playlist-title">Halloween Screenfest!</span>
+                <span class="playlist-source">Apple Music</span>
+            </div>
+
+            <div class="playlist-item">
+                <div class="playlist-art-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRl_JKK4Km5jkVpKEfKKTHyK7pYRF0xKHB7YA&s" alt="Today's Hits">
+                </div>
+                <span class="playlist-title">Today's Hits</span>
+                <span class="playlist-source">Apple Music Hits</span>
+            </div>
+
+            <div class="playlist-item">
+                <div class="playlist-art-container">
+                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/4f/0c/32/4f0c329f-c57f-5157-a5d3-323c4746ad10/U0MtTVMtV1ctSGVhZHNwYWNlLUFEQU1fSUQ9MTEyNDU0OTI3MC5wbmc.png/1200x600SC.DN01-60.jpg?l=en-US" alt="Headspace">
+                </div>
+                <span class="playlist-title">Headspace</span>
+                <span class="playlist-source">Apple Music Electronic</span>
+            </div>
+
+            <div class="playlist-item">
+                <div class="playlist-art-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_s0WFXaKL83Ptwmx-blhDxLxyGaTKXw3Suw&s" alt="¡Dale Play!">
+                </div>
+                <span class="playlist-title">¡Dale Play!</span>
+                <span class="playlist-source">Apple Music Latin</span>
+            </div>
+
+            <div class="playlist-item">
+                <div class="playlist-art-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3sBo175C7dauxaHBHFWNwf0QcjlLeJhA6JQ&s" alt="FEELS">
+                </div>
+                <span class="playlist-title">FEELS</span>
+                <span class="playlist-source">Apple Music Chill</span>
+            </div>
+
+        </div> </div> </body>
+</html>

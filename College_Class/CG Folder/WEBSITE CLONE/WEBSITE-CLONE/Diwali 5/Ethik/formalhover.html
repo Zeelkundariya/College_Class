@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoe Catalog Layout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Basic Reset and Variables for consistency */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #ffffff;
+            padding-top: 50px; 
+            color: #333;
+        }
+
+        /* --- Main Layout Container using Grid --- */
+        .shoe-catalog-container {
+            display: grid;
+            grid-template-columns: 1.5fr 3fr; 
+            gap: 40px; 
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Left Navigation Column --- */
+        .left-nav-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto auto 1fr; 
+            gap: 20px 100px; 
+            padding-right: 20px; 
+            position: relative;
+        }
+        
+        /* Vertical Dividing Line */
+        .left-nav-column::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 1px;
+            background-color: #e0e0e0;
+        }
+        
+        /* Grid Positioning */
+        .category-section:nth-child(1) { grid-area: 1 / 1 / 2 / 2; } 
+        .category-section:nth-child(2) { grid-area: 1 / 2 / 2 / 3; } 
+        .info-section:nth-child(3) { grid-area: 3 / 1 / 4 / 2; } 
+        .info-section:nth-child(4) { grid-area: 3 / 2 / 4 / 3; } 
+
+        /* Headings and Links */
+        .category-title, .info-title {
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #111;
+            margin-bottom: 15px;
+        }
+
+        .link-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .link-list li a {
+            text-decoration: none;
+            color: #555;
+            font-size: 15px;
+            display: block;
+            padding: 4px 0;
+        }
+
+        /* Info Sections (Material/Story) */
+        .info-section {
+            margin-top: 30px; 
+        }
+
+        .icon-text-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        /* 🌟 STEP 3: Styling the Font Awesome Icons */
+        .icon-text-group i {
+            font-size: 18px; /* Size the icon */
+            color: #555;     /* Color the icon */
+            margin-right: 5px;
+        }
+        
+        /* Removed .icon-placeholder CSS since we are using <i> tags now */
+
+        .info-detail {
+            font-size: 15px;
+            color: #555;
+            margin-top: 5px;
+        }
+
+
+        /* --- Right Products Grid --- */
+        .right-products-grid {
+            display: flex; 
+            gap: 30px;
+            padding-left: 20px;
+        }
+
+        .product-card {
+            flex: 1; 
+            position: relative;
+            text-align: left;
+        }
+
+        /* Actual Image Styling */
+        .product-image {
+            width: 100%;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Badges (ONLY FEW LEFT, TRENDING) */
+        .badge {
+            position: absolute;
+            top: 10px; 
+            right: 10px;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 5px 8px;
+            color: white;
+            letter-spacing: 0.5px;
+            z-index: 10;
+        }
+
+        .only-few-left {
+            background-color: #777;
+        }
+
+        .trending {
+            background-color: #900000;
+        }
+
+        /* Product Details */
+        .product-name {
+            font-size: 15px;
+            font-weight: bold;
+            color: #333;
+            margin: 5px 0;
+            white-space: nowrap;
+        }
+
+        .price-info {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 15px;
+        }
+
+        .original-price {
+            font-size: 15px;
+            color: #888;
+            text-decoration: line-through;
+            margin-right: 8px;
+        }
+
+        .current-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .add-to-cart {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        /* Cart Icon Placeholder */
+        .cart-icon-placeholder {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 5px;
+        }
+        
+        .cart-icon-placeholder::before {
+            content: '+'; 
+            font-size: 18px;
+            line-height: 1;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+    <div class="shoe-catalog-container">
+        <div class="left-nav-column">
+            <section class="category-section">
+                <h3 class="category-title">ALL SLIP-ONS</h3>
+                <ul class="link-list">
+                    <li><a href="#">Monks</a></li>
+                    <li><a href="#">Loafers & Drivers</a></li>
+                </ul>
+            </section>
+
+            <section class="category-section">
+                <h3 class="category-title">ALL LACE-UPS</h3>
+                <ul class="link-list">
+                    <li><a href="#">Oxfords</a></li>
+                    <li><a href="#">Derbies</a></li>
+                </ul>
+            </section>
+
+            <section class="info-section">
+                <div class="icon-text-group">
+                    <i class="fa-solid fa-leaf"></i>
+                    <h4 class="info-title">OUR MATERIAL</h4>
+                </div>
+                <p class="info-detail">Leather & Cruelty Free</p>
+            </section>
+
+            <section class="info-section">
+                <div class="icon-text-group">
+                    <i class="fa-solid fa-tree"></i>
+                    <h4 class="info-title">OUR STORY</h4>
+                </div>
+                <p class="info-detail">A Story of Sustainability</p>
+            </section>
+        </div>
+
+        <div class="right-products-grid">
+            <div class="product-card">
+                <div class="badge only-few-left">ONLY FEW LEFT</div>
+                <img src="sand_suede_tan.png" alt="Sand and Suede Tan Brogues" class="product-image">
+                
+                <p class="product-name">SAND&SUEDE - Tan</p>
+                <div class="price-info">
+                    <span class="original-price">₹ 4,499.00</span>
+                    <span class="current-price">₹ 3,599.00</span>
+                </div>
+                <div class="add-to-cart">
+                    <span class="cart-icon-placeholder"></span>
+                    <span>Add to cart</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="badge trending">TRENDING</div>
+                <img src="monk_icon_bordeaux.png" alt="Monk Icon Deep Bordeaux Shoes" class="product-image">
+                
+                <p class="product-name">MONK ICON - Deep Bordeaux</p>
+                <div class="price-info">
+                    <span class="original-price">₹ 4,349.00</span>
+                    <span class="current-price">₹ 3,479.00</span>
+                </div>
+                <div class="add-to-cart">
+                    <span class="cart-icon-placeholder"></span>
+                    <span>Add to cart</span>
+                    </div>
+                </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+#include <stdio.h>
+
+int main() {
+    // Loop from 1 to 50
+    for (int i = 1; i <= 50; i++) {
+        
+        // Condition 2: Stop the loop completely if the number is greater than 40.
+        if (i > 40) {
+            printf("\nNumber is greater than 40. Stopping the loop.");
+            break;
+        }
+
+        // Condition 3: If the number is exactly 25, use goto.
+        if (i == 25) {
+            goto special;
+        }
+
+        // Condition 1: Skip (do not print) all multiples of 5.
+        if (i % 5 == 0) {
+            continue;
+        }
+
+        // If none of the above conditions are met, print the number.
+        printf("%d ", i);
+        
+        // This 'continue' is crucial. It ensures that on a normal iteration,
+        // the program skips the 'special' label block below and proceeds
+        // to the next iteration of the loop.
+        continue;
+
+    special:
+        // This label is the destination for the 'goto' from i = 25.
+        // The 'if' statement ensures the message is printed only once when i is exactly 25.
+        // Without this check, the message would print for every number from 25 to 40.
+        if (i == 25) {
+            printf("\nReached 25, jumping with goto.\n");
+        }
+    }
+
+    printf("\n\nLoop finished.\n");
+
+    return 0;
+}

@@ -1,0 +1,28 @@
+# 🏢 VahanSetu — Secure Environment Protocol (.gitignore)
+
+# ── Databases + Assets ──
+*.db
+!vahansetu/stations.db.example
+
+# ── Python Lifecycle ──
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+pip-log.txt
+
+# ── Environment ──
+.env
+.flaskenv
+.idea/
+.vscode/
+*.log
+
+# ── Frontend Lifecycle ──
+node_modules/
+dist-ssr/
+*.local
+.eslintcache

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footer Example</title>
+    <style>
+        /*
+         * Basic setup
+         */
+        body {
+            /* This is the exact dark gray from the screenshot */
+            background-color: #333;
+            /* Using a common font stack that mimics Apple's UI */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+        }
+
+        /*
+         * The main footer container
+         */
+        .site-footer {
+            /* * In the real site, this would be wider, like 980px.
+             * We'll use 1200px to match the other examples,
+             * but the key is the auto margin and padding.
+            */
+            max-width: 1200px; 
+            margin: 0 auto;   /* Centers the content */
+            padding: 25px 20px; /* Vertical/Horizontal padding */
+            
+            /* * This light gray top border is in the screenshot,
+             * but it's very faint.
+            */
+            border-top: 1px solid #444;
+        }
+
+        /*
+         * The top row of language links
+         */
+        .footer-languages {
+            /* Reduced space below the language links */
+            margin-bottom: 18px; 
+        }
+
+        .footer-languages a {
+            /* Lighter gray for links, as seen in the image */
+            color: #ccc;
+            text-decoration: none;
+            font-size: 12px; /* Font is smaller than first attempt */
+            /* Reduced space between links */
+            margin-right: 12px; 
+            /* This makes the font look thinner, matching the image */
+            font-weight: 400; 
+        }
+
+        /* The "active" link is a brighter white and slightly bolder */
+        .footer-languages a.active {
+            color: #f5f5f7;
+            font-weight: 500; /* Use 500 for "medium" weight */
+        }
+        
+        /* A more subtle hover effect */
+        .footer-languages a:hover {
+            color: #fff;
+        }
+
+        /*
+         * The bottom row containing copyright and service links
+         */
+        .footer-bottom {
+            display: flex; /* Aligns items in a row */
+            justify-content: space-between; /* Pushes copyright and links apart */
+            align-items: center; /* Vertically centers them */
+        }
+
+        /*
+         * The copyright text
+         */
+        .footer-copyright {
+            /* This is the specific lighter gray for the copyright text */
+            color: #999;
+            font-size: 12px;
+            font-weight: 400; /* Thin weight */
+            margin: 0; 
+        }
+
+        /*
+         * The navigation container for service links
+         */
+        .footer-service-links {
+            display: flex;
+            gap: 8px; /* Reduced space between links */
+        }
+
+        .footer-service-links a {
+            /* Brighter white for these links, matching the image */
+            color: #f5f5f7; 
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 400; /* Thin weight */
+        }
+        
+        .footer-service-links a:hover {
+            color: #fff;
+            text-decoration: underline; /* Add underline on hover */
+        }
+
+        /*
+         * This adds the "|" separator.
+         * The color is a darker gray to make it distinct.
+         */
+        .footer-service-links a:not(:last-child)::after {
+            content: '|';
+            /* Darker gray for the separator */
+            color: #555; 
+            margin-left: 10px; /* Space *after* the link, before the bar */
+        }
+    </style>
+</head>
+<body>
+
+    <footer class="site-footer">
+        
+        <nav class="footer-languages">
+            <a href="#" class="active">United States</a>
+            <a href="#">Español (México)</a>
+            <a href="#">العربية</a>
+            <a href="#">Русский</a>
+            <a href="#">简体中文</a>
+            <a href="#">Français (France)</a>
+            <a href="#">한국어</a>
+            <a href="#">Português (Brazil)</a>
+            <a href="#">Tiếng Việt</a>
+            <a href="#">繁體中文 (台灣)</a>
+        </nav>
+
+        <div class="footer-bottom">
+            <p class="footer-copyright">Copyright © 2025 Apple Inc. All rights reserved.</p>
+            
+            <nav class="footer-service-links">
+                <a href="#">Internet Service Terms</a>
+                <a href="#">Apple Music & Privacy</a>
+                <a href="#">Cookie Warning</a>
+                <a href="#">Support</a>
+                <a href="#">Feedback</a>
+            </nav>
+        </div>
+
+    </footer>
+
+</body>
+</html>

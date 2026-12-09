@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Music Radio Clone - Updated Header</title>
+    
+    <link rel="stylesheet" href="radio.css"> 
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+</head>
+<body>
+
+    <header class="music-header">
+        <div class="nav-left">
+            <i class="fa-brands fa-apple logo-icon"></i>
+            <span>Music</span>
+        </div>
+
+        <div class="nav-main">
+            <div class="player-controls">
+                <button title="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+                <button title="Previous"><i class="fa-solid fa-backward-step"></i></button>
+                <button title="Play" class="play-button"><i class="fa-solid fa-play"></i></button>
+                <button title="Next"><i class="fa-solid fa-forward-step"></i></button>
+                <button title="Repeat"><i class="fa-solid fa-repeat"></i></button>
+                <i class="fa-solid fa-music music-note-icon"></i>
+            </div>
+            
+            <div class="nav-center-wrapper">
+                <div class="header-spacer"></div> 
+                <div class="center-logo-box">
+                    <i class="fa-brands fa-apple center-apple-icon"></i>
+                </div>
+                <div class="header-spacer"></div> 
+            </div>
+
+            <div class="right-controls">
+                <i class="fa-solid fa-volume-high icon-btn"></i>
+                <input type="range" class="volume-slider" min="0" max="100" value="30">
+                <i class="fa-solid fa-list-ul icon-btn"></i>
+                <button class="btn-signin">
+                    <i class="fa-solid fa-user"></i>
+                    Sign In
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+             <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search">
+             </div>
+            <nav class="main-nav">
+                <ul>
+                    <li>
+                        <a href="home.html">
+                            <span class="material-icons">home</span> Home
+                        </a>
+                    </li>
+                    <li>
+                        <a href="new.html">
+                            <span class="material-icons">new_releases</span> New
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="radio.html">
+                            <span class="material-icons">radio</span> Radio
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <h1>Radio</h1>
+            <h2>On Air Now</h2>
+
+            <div class="station-grid">
+                <a href="#" class="station-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUmoCjYlwBy4UahDRUDth5yAW0ibgspq4ddA&s" alt="Music 1"><div class="station-label"><span class="apple-logo"></span>Music <span style="color: #fa2d48;">Radio</span></div></a>
+                <a href="#" class="station-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDbJSxjvBdT77j8Qt1BvAVeH-HJt8coOj2MA&s" alt="Music Hits"><div class="station-label"><span class="apple-logo"></span>Music <span style="color: #007aff;">Radio</span></div></a>
+                <a href="#" class="station-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQy9UK4oxV6IbCdYZ-2i-tSDzCbnROzQC6aYw&s" alt="Music Country"><div class="station-label"><span class="apple-logo"></span>Music <span style="color: #ff9500;">Radio</span></div></a>
+                <a href="#" class="station-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNEeHt3W092GdLqAOuFfVlvuJpIfDQIH06Qg&s" alt="Música Uno"><div class="station-label"><span class="apple-logo"></span>Music <span style="color: #ff2d55;">Radio</span></div></a>
+                <a href="#" class="station-card"><img src="https://cdn-profiles.tunein.com/s345726/images/logog.png?t=2" alt="Club"><div class="station-label"><span class="apple-logo"></span>Music <span style="color: #5856d6;">Radio</span></div></a>
+                <a href="#" class="station-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZpmjCfUhVI9IrfF8w9qwX6aXP9Komn0fwYw&s" alt="Chill"><div class="station-label"><span class="apple-logo"></span>Music <span style="color: #5ac8fa;">Radio</span></div></a>
+            </div>
+            
+            <div class="episodes-section">
+                <a href="#" class="section-title">Subscribe to Play Episodes &rsaquo;</a>
+                
+                <div class="broadcasters-grid"> 
+                    <div class="station-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFDQRWBuXMWcRu_nkqg8NlcpGRIgE2IwciFQ&s" alt="The Dotty Show" class="station-logo">
+                        <div class="station-details">
+                            <h3 class="station-title">Soundclash BTS</h3>
+                            <p class="station-subtitle">Dotty relives the best of Soundclash 2025.</p>
+                        </div>
+                        <div class="station-more">&hellip;</div>
+                    </div>
+
+                    <div class="station-item">
+                           <img src="https://i1.sndcdn.com/artworks-102WGy29YcBUj9yf-QodTZA-t500x500.png" alt="Soulection" class="station-logo">
+                        <div class="station-details">
+                            <h3 class="station-title">Episode 705</h3>
+                            <p class="station-subtitle">A D'Angelo Tribute by Joe Kay & Sahar Habibi.</p>
+                        </div>
+                        <div class="station-more">&hellip;</div>
+                    </div>
+
+                    <div class="station-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZ0srKgtyl2VA-ATzChAjaew8dPZ-X_0zDWg&s" alt="Charlie Sloth Rap Show" class="station-logo">
+                        <div class="station-details">
+                            <h3 class="station-title">Mobb Deep Mix</h3>
+                            <p class="station-subtitle">A special mix to celebrate the Queensbridge rap duo.</p>
+                        </div>
+                        <div class="station-more">&hellip;</div>
+                    </div>
+
+                    <div class="station-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRO5yPQ65oBj1mk2l5IA41sPQpZuL9aGyZkKw&s" alt="The Matt Wilkinson Show" class="station-logo">
+                        <div class="station-details">
+                            <h3 class="station-title">Monday Mixtape: Tame Impala 2.0</h3>
+                            <p class="station-subtitle">Deadbeat selections and Kevin Parker collaborations.</p>
+                        </div>
+                        <div class="station-more">&hellip;</div>
+                    </div>
+                    
+                    <div class="station-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfgRp430NnQLyeBwW1GcAVwqZl2c1rohKHxw&s" alt="Rocket Hour" class="station-logo">
+                        <div class="station-details">
+                            <h3 class="station-title">Sam Fender</h3>
+                            <p class="station-subtitle">Sam and Elton John talk about their collab "Talk to You."</p>
+                        </div>
+                        <div class="station-more">&hellip;</div>
+                    </div>
+
+                    <div class="station-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpQYOhmFAkP3euNeEX9i3baQORJagBTu27Qw&s" alt="Somos" class="station-logo">
+                        <div class="station-details">
+                            <h3 class="station-title">100 años de Celia Cruz</h3>
+                            <p class="station-subtitle">A tribute to the Queen of Salsa.</p>
+                        </div>
+                        <div class="station-more">&hellip;</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="interviews-section">
+                <a href="#" class="section-title">Watch Interviews for Free &rsaquo;</a>
+                <div class="interviews-row">
+                    <div class="interview-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD8HRU_vjj8yvI2w3RYh4HzpnIdMrX59w7gA&s" alt="Chappell Roan" class="card-thumbnail"><h3 class="interview-card-title">Chappell Roan chats to Zane Lowe</h3><p class="interview-card-duration">9 min 38 sec</p></div>
+                    <div class="interview-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwadAkOZx-ELgqz-ITxBq4w0c_-sZvCg4h1A&s" alt="Elton John" class="card-thumbnail"><h3 class="interview-card-title">Elton John's Rocket Hour with Gia Ford</h3><p class="interview-card-duration">5 min 23 sec</p></div>
+                    <div class="interview-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtRntqvKljbHANryPn3WAohFOp8b6sDewNlQ&s" alt="Elton John and Brandi Carlile" class="card-thumbnail"><h3 class="interview-card-title">Elton John and Brandi Carlile on "Swing for the Fences"</h3><p class="interview-card-duration">4 min 54 sec</p></div>
+                    <div class="interview-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_xBPHj6UYB6_fl_HpgdoIshsDIx4jXokPSA&s" alt="Elton John and Humble the Great" class="card-thumbnail"><h3 class="interview-card-title">Elton John's Rocket Hour with Humble the Great</h3><p class="interview-card-duration">4 min 33 sec</p></div>
+                </div>
+            </div>
+
+            <div class="broadcasters-section">
+                <a href="#" class="section-title">Local Broadcasters &rsaquo;</a>
+                <div class="broadcasters-grid">
+                    <div class="station-item"><img src="https://is1-ssl.mzstatic.com/image/thumb/Features1/v4/8d/68/9b/8d689be3-7727-5395-9de0-2c6c157c3f2b/pr_source.png/1200x630wp-60.jpg" alt="NPR Logo" class="station-logo npr"><div class="station-details"><h3 class="station-title">NPR News and Culture</h3><p class="station-subtitle">Stories that inform, inspire, and entertain.</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d0/55/8e/d0558ef2-84ed-22d4-8345-96548495ae3f/WorldDetails9417930474545197193.png/1200x630bf-60.jpg" alt="Z100 Logo" class="station-logo"><div class="station-details"><h3 class="station-title">Z100</h3><p class="station-subtitle">iHeartRadio</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR82pBjQ9pK3dJBCxPBTP2kSALO_aU3WfQXZw&s" alt="V101.1 Logo" class="station-logo"><div class="station-details"><h3 class="station-title">V101.1</h3><p class="station-subtitle">iHeartRadio</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdFcOpOU6CxtJfIL63vXpo2itC8icwBNzgrA&s" alt="KIIS-FM Logo" class="station-logo"><div class="station-details"><h3 class="station-title">102.7 KIIS-FM Los Angeles</h3><p class="station-subtitle">iHeartRadio</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS6ageCXuudYV-DT8McfajemtylNPjcd-gfg&s" alt="Rock 95.5 Logo" class="station-logo"><div class="station-details"><h3 class="station-title">Rock 95.5</h3><p class="station-subtitle">iHeartRadio</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://i.iheart.com/v3/re/assets.brands/5955442a52e033394f67a9f3" alt="1035 KTU Logo" class="station-logo"><div class="station-details"><h3 class="station-title">1035 KTU</h3><p class="station-subtitle">iHeartRadio</p></div><div class="station-more">&hellip;</div></div>
+                </div>
+            </div>
+
+            <div class="broadcasters-section"> 
+                <a href="#" class="section-title">International Broadcasters &rsaquo;</a>
+                <div class="broadcasters-grid">
+                     <div class="station-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIO7RzeLDl_bd9LCdoFkMwduMRfXwRP75LnA&s" alt="BBC Radio 1 Logo" class="station-logo logo-black"><div class="station-details"><h3 class="station-title">BBC Radio 1</h3><p class="station-subtitle">TuneIn</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnG4IEGw1RYhpdEuxeqEo_CYDsWw6pObaoVw&s" alt="ONE FM 91.3 Logo" class="station-logo logo-white"><div class="station-details"><h3 class="station-title">ONE FM 91.3</h3><p class="station-subtitle">TuneIn</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZyoLp2IuJ2g47K0Spgm81gCL8eaW9PcK6EA&s" alt="Radio Capital Logo" class="station-logo logo-white"><div class="station-details"><h3 class="station-title">Radio Capital</h3><p class="station-subtitle">TuneIn</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwlRdO6fPq8bfLGhiRBz_upGYuXo2DSZQN9Q&s" alt="Smooth FM 95.3 Logo" class="station-logo logo-white"><div class="station-details"><h3 class="station-title">Smooth FM 95.3</h3><p class="station-subtitle">TuneIn</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0RV2mW978uImbhrGRy9VHGJRP--hslpO3JA&s" alt="BBC Radio 2 Logo" class="station-logo logo-black"><div class="station-details"><h3 class="station-title">BBC Radio 2</h3><p class="station-subtitle">TuneIn</p></div><div class="station-more">&hellip;</div></div>
+                    <div class="station-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6CaTJL4d5Qv9GnnvqpcSk2E33drp3950LMw&s" alt="Radio Comercial Logo" class="station-logo logo-white"><div class="station-details"><h3 class="station-title">Radio Comercial</h3><p class="station-subtitle">TuneIn</p></div><div class="station-more">&hellip;</div></div>
+                </div>
+            </div>
+
+        </main>
+    </div> 
+    
+    <footer class="site-footer">
+        <nav class="footer-languages">
+            <a href="#" class="active">United States</a><a href="#">Español (México)</a><a href="#">العربية</a><a href="#">Русский</a><a href="#">简体中文</a><a href="#">Français (France)</a><a href="#">한국어</a><a href="#">Português (Brazil)</a><a href="#">Tiếng Việt</a><a href="#">繁體中文 (台灣)</a>
+        </nav>
+        <div class="footer-bottom">
+            <p class="footer-copyright">Copyright © 2025 Apple Inc. All rights reserved.</p>
+            <nav class="footer-service-links">
+                <a href="#">Internet Service Terms</a><a href="#">Apple Music & Privacy</a><a href="#">Cookie Warning</a><a href="#">Support</a><a href="#">Feedback</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Charts Section</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* --- Basic Setup --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            padding: 40px;
+        }
+
+        /* --- Section Header Style (from your previous code) --- */
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .section-header h2:hover {
+            text-decoration: underline;
+        }
+
+        /* Styles the ">" icon */
+        .section-header h2::after {
+            content: '›'; 
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #888;
+            margin-left: 8px;
+            position: relative;
+            top: 2px;
+        }
+        
+        /* Black Apple Music logo for light backgrounds (re-used) */
+        .apple-music-logo-dark {
+            font-size: 13px;
+            font-weight: 600;
+            color: #000;
+            opacity: 0.8;
+        }
+        
+        .apple-music-logo-dark .fa-apple {
+            font-size: 14px;
+            margin-right: 2px;
+        }
+        
+        /* --- NEW CSS FOR "CITY CHARTS" --- */
+
+        .city-charts-section {
+            width: 100%;
+            max-width: 1200px; /* Adjust as needed */
+            margin: 40px auto 0;
+        }
+
+        /* The 5-column grid */
+        .city-charts-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+        }
+
+        /* The light-colored card */
+        .city-chart-card {
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            padding: 12px;
+            color: #000;
+            margin-bottom: 8px;
+        }
+        
+        .city-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+        
+        .city-chart-title-small {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .city-chart-title-large {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            white-space: nowrap; /* Prevent names from wrapping */
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* This container forces the image aspect ratio */
+        .city-image-container {
+            aspect-ratio: 2.1 / 1; /* Matches the wide rectangle shape */
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .city-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Crops the square image to fit */
+            display: block;
+        }
+        
+        /* Text below the card */
+        .city-chart-caption-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #ffffff;
+            display: block;
+            
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .city-chart-caption-source {
+            font-size: 0.9rem;
+            color: #aaaaaa;
+            display: block;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="city-charts-section">
+        
+        <header class="section-header">
+            <h2>City Charts</h2>
+        </header>
+
+        <div class="city-charts-row">
+            
+            <div class="city-chart-item">
+                <div class="city-chart-card">
+                    <div class="city-card-header">
+                        <span class="city-chart-title-small">Top 25</span>
+                        <span class="apple-music-logo-dark">
+                            <i class="fa-brands fa-apple"></i> Music
+                        </span>
+                    </div>
+                    <h3 class="city-chart-title-large">New York City</h3>
+                    <div class="city-image-container">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdIz9S5DptQL57q2TRhMZ1Nr8DxBgvr7BLqw&s" alt="New York City skyline">
+                    </div>
+                </div>
+                <span class="city-chart-caption-title">Top 25: New York City</span>
+                <span class="city-chart-caption-source">Apple Music</span>
+            </div>
+
+            <div class="city-chart-item">
+                <div class="city-chart-card">
+                    <div class="city-card-header">
+                        <span class="city-chart-title-small">Top 25</span>
+                        <span class="apple-music-logo-dark">
+                            <i class="fa-brands fa-apple"></i> Music
+                        </span>
+                    </div>
+                    <h3 class="city-chart-title-large">Los Angeles</h3>
+                    <div class="city-image-container">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/65/62/1d/65621dfc-53db-4fe3-7fb4-6a2d52ac543e/U0MtTVMtV1ctVG9wXzI1LUxvc19BbmdlbGVzLUFEQU1fSUQ9MTU1NTk5MzY0Ny5wbmc.png/1200x630wp-60.jpg" alt="Los Angeles skyline">
+                    </div>
+                </div>
+                <span class="city-chart-caption-title">Top 25: Los Angeles</span>
+                <span class="city-chart-caption-source">Apple Music</span>
+            </div>
+
+            <div class="city-chart-item">
+                <div class="city-chart-card">
+                    <div class="city-card-header">
+                        <span class="city-chart-title-small">Top 25</span>
+                        <span class="apple-music-logo-dark">
+                            <i class="fa-brands fa-apple"></i> Music
+                        </span>
+                    </div>
+                    <h3 class="city-chart-title-large">Atlanta</h3>
+                    <div class="city-image-container">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/97/65/1a/97651ac2-a24c-0f40-1809-84c08075a2da/U0MtTVMtV1ctVG9wXzI1LUF0bGFudGEtQURBTV9JRD0xNTU1OTkzODkwLnBuZw.png/1200x600wp-60.jpg" alt="Atlanta skyline">
+                    </div>
+                </div>
+                <span class="city-chart-caption-title">Top 25: Atlanta</span>
+                <span class="city-chart-caption-source">Apple Music</span>
+            </div>
+
+            <div class="city-chart-item">
+                <div class="city-chart-card">
+                    <div class="city-card-header">
+                        <span class="city-chart-title-small">Top 25</span>
+                        <span class="apple-music-logo-dark">
+                            <i class="fa-brands fa-apple"></i> Music
+                        </span>
+                    </div>
+                    <h3 class="city-chart-title-large">Nashville</h3>
+                    <div class="city-image-container">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Features126/v4/34/4c/1f/344c1f00-f95f-03b0-cab9-7a8b91275a7e/U0MtTVMtV1ctVG9wXzI1LU5hc2h2aWxsZS1BREFNX0lEPTE1NTU5OTQwNDgucG5n.png/1200x630wp-60.jpg" alt="Nashville skyline">
+                    </div>
+                </div>
+                <span class="city-chart-caption-title">Top 25: Nashville</span>
+                <span class="city-chart-caption-source">Apple Music</span>
+            </div>
+
+            <div class="city-chart-item">
+                <div class="city-chart-card">
+                    <div class="city-card-header">
+                        <span class="city-chart-title-small">Top 25</span>
+                        <span class="apple-music-logo-dark">
+                            <i class="fa-brands fa-apple"></i> Music
+                        </span>
+                    </div>
+                    <h3 class="city-chart-title-large">Miami</h3>
+                    <div class="city-image-container">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/a1/0b/9d/a10b9da6-efd4-b2c1-7279-5aca8d5ec75c/U0MtTVMtV1ctVG9wXzI1LU1pYW1pLUFEQU1fSUQ9MTU1NTk5NDAyMy5wbmc.png/1200x630wp-60.jpg" alt="Miami skyline">
+                    </div>
+                </div>
+                <span class="city-chart-caption-title">Top 25: Miami</span>
+                <span class="city-chart-caption-source">Apple Music</span>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

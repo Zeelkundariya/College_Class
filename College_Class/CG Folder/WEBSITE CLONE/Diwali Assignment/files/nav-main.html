@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New and Popular Filter Bar - Uniform Font</title>
+    <style>
+        /* --- GLOBAL STYLES --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #ffffff;
+        }
+
+        /* --- CONTAINER --- */
+        .section-header-container {
+            width: 100%;
+            padding: 50px 0 20px 0; /* Vertical spacing */
+            text-align: center;
+        }
+
+        /* --- TITLE STYLING --- */
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* --- FILTER BAR LAYOUT (FLEXBOX) --- */
+        .filter-bar {
+            display: flex;
+            justify-content: center; /* Centers the button group */
+            flex-wrap: wrap; 
+            gap: 10px;
+            padding: 10px 20px;
+        }
+
+        /* --- BUTTON STYLING (Default/Inactive State) --- */
+        .filter-bar button {
+            background-color: transparent;
+            border: 1px solid #000000;
+            cursor: pointer;
+            
+            padding: 10px 18px;
+            font-size: 13px;
+            color: #000000;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            
+            /* KEY FIX: All buttons start with normal font weight */
+            font-weight: normal; 
+            transition: all 0.2s;
+        }
+
+        /* Active/Selected State Styling (The 'ALL' button) */
+        .filter-bar button.active {
+            background-color: transparent;
+            color: #000000;
+            border: 1px solid #000000;
+            
+            /* KEY FIX: Font weight is explicitly set to normal, making it uniform */
+            font-weight: normal; 
+        }
+        
+        /* Hover effect (Optional: for better UX) */
+        .filter-bar button:not(.active):hover {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="section-header-container">
+    
+    <div class="section-title">NEW AND POPULAR</div>
+    
+    <div class="filter-bar">
+        
+        <button><a href="#">ALL</a></button>
+        <button><a href="#">SHIRTS</a></button>
+        <button><a href="#">T-SHIRTS</a></button>
+        <button><a href="#">JEANS</a></button>
+        <button><a href="#">SHOES</a></button>
+        <button><a href="#">JACKETS</a></button>
+        <button><a href="#">SWEATER</a></button>
+        <button><a href="#">HOODIES</a></button>
+        <button><a href="#">SUNGLASSES</a></button>
+        <button><a href="#">SHORTS</a></button>
+    </div>
+    
+</div>
+
+</body>
+</html>

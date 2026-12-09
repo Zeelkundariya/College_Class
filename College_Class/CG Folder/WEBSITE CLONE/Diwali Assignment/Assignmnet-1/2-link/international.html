@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Broadcasters Grid</title>
+    <style>
+        /*
+         * Basic setup for the dark theme
+         */
+        body {
+            background-color: #111;
+            color: #f0f0f0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /*
+         * The main container for the whole section
+         */
+        .broadcasters-section {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /*
+         * The "International Broadcasters >" title
+         */
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .section-title:hover {
+            color: #ccc;
+        }
+
+        /*
+         * The grid that holds all the station items.
+         * We use CSS Grid to create 3 columns.
+         */
+        .broadcasters-grid {
+            display: grid;
+            /* Creates 3 equal-width columns */
+            grid-template-columns: repeat(3, 1fr);
+            /* Gap between rows and columns */
+            gap: 25px 20px;
+        }
+
+        /*
+         * Each individual station item.
+         * We use Flexbox to align the logo, text, and dots.
+         */
+        .station-item {
+            display: flex;
+            align-items: center; /* Vertically centers the content */
+        }
+
+        /*
+         * The station's logo
+         */
+        .station-logo {
+            width: 80px;   /* Smaller, square logo */
+            height: 80px;
+            border-radius: 8px; /* Rounded corners */
+            margin-right: 15px; /* Space between image and text */
+            flex-shrink: 0; /* Prevents image from shrinking */
+        }
+        
+        /* Specific styles for logo backgrounds */
+        .logo-white {
+             background-color: #fff;
+        }
+        .logo-black {
+            background-color: #000;
+        }
+
+        /*
+         * The middle block of text
+         */
+        .station-details {
+            flex-grow: 1; /* Allows this to take up the remaining space */
+            /* Helps truncate long text */
+            min-width: 0; 
+        }
+
+        /*
+         * "BBC Radio 1" (white, bold)
+         */
+        .station-title {
+            font-size: 16px;
+            font-weight: 500; /* Medium weight */
+            color: #fff;
+            margin: 0;
+            
+            /* Truncate text if it's too long */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /*
+         * "TuneIn" (gray, smaller)
+         */
+        .station-subtitle {
+            font-size: 14px;
+            color: #999;
+            margin: 4px 0 0 0; /* 4px space on top */
+            
+            /* Truncate text if it's too long */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /*
+         * The "..." more options icon
+         */
+        .station-more {
+            font-size: 20px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            padding: 10px;
+            margin-left: 10px;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="broadcasters-section">
+        
+        <a href="#" class="section-title">International Broadcasters &rsaquo;</a>
+
+        <div class="broadcasters-grid">
+
+            <div class="station-item">
+                <img src="https://via.placeholder.com/80/000000/FFFFFF?text=BBC+1" alt="BBC Radio 1 Logo" class="station-logo logo-black">
+                <div class="station-details">
+                    <h3 class="station-title">BBC Radio 1</h3>
+                    <p class="station-subtitle">TuneIn</p>
+                </div>
+                <div class="station-more">&hellip;</div>
+            </div>
+
+            <div class="station-item">
+                <img src="https://via.placeholder.com/80/FFFFFF/000000?text=ONE+FM" alt="ONE FM 91.3 Logo" class="station-logo logo-white">
+                <div class="station-details">
+                    <h3 class="station-title">ONE FM 91.3</h3>
+                    <p class="station-subtitle">TuneIn</p>
+                </div>
+                <div class="station-more">&hellip;</div>
+            </div>
+
+            <div class="station-item">
+                <img src="https://via.placeholder.com/80/FFFFFF/000000?text=CAPITAL" alt="Radio Capital Logo" class="station-logo logo-white">
+                <div class="station-details">
+                    <h3 class="station-title">Radio Capital</h3>
+                    <p class="station-subtitle">TuneIn</p>
+                </div>
+                <div class="station-more">&hellip;</div>
+            </div>
+
+            <div class="station-item">
+                <img src="https://via.placeholder.com/80/FFFFFF/000000?text=SMOOTH" alt="Smooth FM 95.3 Logo" class="station-logo logo-white">
+                <div class="station-details">
+                    <h3 class="station-title">Smooth FM 95.3</h3>
+                    <p class="station-subtitle">TuneIn</p>
+                </div>
+                <div class="station-more">&hellip;</div>
+            </div>
+
+            <div class="station-item">
+                <img src="https://via.placeholder.com/80/000000/FFFFFF?text=BBC+2" alt="BBC Radio 2 Logo" class="station-logo logo-black">
+                <div class="station-details">
+                    <h3 class="station-title">BBC Radio 2</h3>
+                    <p class="station-subtitle">TuneIn</p>
+                </div>
+                <div class="station-more">&hellip;</div>
+            </div>
+
+            <div class="station-item">
+                <img src="https://via.placeholder.com/80/FFFFFF/000000?text=COMERCIAL" alt="Radio Comercial Logo" class="station-logo logo-white">
+                <div class="station-details">
+                    <h3 class="station-title">Radio Comercial</h3>
+                    <p class="station-subtitle">TuneIn</p>
+                </div>
+                <div class="station-more">&hellip;</div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

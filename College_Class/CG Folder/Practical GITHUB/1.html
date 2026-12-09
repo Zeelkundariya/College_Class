@@ -1,0 +1,171 @@
+
+GIT & GITHUB PRACTICAL ASSIGNMENT
+
+
+1.Create a new folder named git-practice, initialize it as a Git repository, and configure your username and email.
+
+
+Terminal Steps:  1) mkdir git-practice
+                           2) cd git-practice
+                           3) git init
+                           4) git config user.name "Your Name"
+                           5) git config user.email "your.email@example.com"
+
+
+
+
+
+
+
+
+
+2.Create a file named readme.txt, write 2–3 lines inside it, check repository status, and stage the file.
+
+Terminal Steps: 1) echo "Welcome Good morning." > readme.txt 
+                              echo "How are you." >> readme.txt
+                          2) git status
+                          3) git add readme.txt
+                          4) git status
+
+
+
+
+
+3) Commit the staged file with a meaningful message, modify it again, stage the new change, and make a second commit.
+
+Terminal Steps: 1) git commit -m "Add readme.txt with initial welcome message"
+                          2) echo " Update for the second commit." >> readme.txt
+                               3) git add readme.txt
+                          4) git commit -m "Update readme.txt with a third line"
+
+
+
+
+
+
+
+
+
+
+
+
+
+3.Create another file named notes.txt, observe the working directory → staging area → repository using status and log, and write a short note inside the file.
+
+Terminal Steps: 1) echo "Remember to practice Git commands daily." > notes.txt
+                          2) git status
+                          3) git add notes.txt
+                          4) git status 
+                          5) git commit -m "Add notes.txt with a reminder"
+                          6) git log
+
+
+
+
+
+
+
+5.Create a new GitHub repository named assignment-repo, clone it locally, add a text file, and commit it.
+
+Terminal Steps: 1) Repository name :assignment-repo
+                          2) cd ..
+                          3) git clone https://github.com/YOUR_USERNAME/assignment-repo.git
+                          4) cd assignment-repo
+                          5) echo "This is my first file in a cloned repo." > assignment.txt
+                          6) git add assignment.txt
+                          7) git commit -m "Add assignment.txt"
+
+
+
+
+
+
+
+
+
+
+
+
+
+6. Create a new branch named feature-1, switch to it, create a new file feature.txt, write a message, and commit it.
+
+Terminal Steps: 1) git checkout -b feature-1
+                          2) echo "This is a feature being built in isolation." > feature.txt
+                          3) git add feature.txt
+                          4) git commit -m "Add feature.txt implementation"
+
+
+
+
+
+
+7.Switch back to the main branch, merge feature-1 into main, and verify the merge through commit history.
+
+Terminal Steps: 1) git checkout main
+                          2) git merge feature-1
+                          3) git log --oneline --graph --all
+
+
+
+
+
+
+
+
+
+
+
+
+
+8.Create a file conflict.txt on main, edit the same line differently on a new branch, merge, and manually resolve the merge conflict.
+
+Terminal Steps: 1) echo "This is the original text." > conflict.txt
+                          2) git add conflict.txt 
+                          3) git commit -m "Add conflict.txt"
+                              4) git checkout -b conflict-branch
+                              5) echo "This is the BRANCH version." > conflict.txt
+                          6) git commit -am "Update conflict.txt on branch"
+                               7) git checkout main
+                               8) echo "This is the MAIN version." > conflict.txt
+                          9) git commit -am "Update conflict.txt on main"
+
+
+
+
+
+
+
+
+9. Modify any file, run git stash to save changes, and later restore them using git stash apply.
+
+Terminal Steps: 1) echo "This is a half-finished idea..." >> notes.txt
+                          2) git status
+                          3) git stash
+                          4) git status
+                          5) git stash apply
+
+
+
+
+
+
+
+
+
+
+
+10. Create a new branch with two commits, use git rebase to move them onto main, and verify using git log.
+
+Terminal Steps: 1) git checkout -b feature-rebase
+                               2) echo "Feature part 1" > rebase_file.txt 
+                          3) git add rebase_file.txt
+                          4) git commit -m "Feature Commit 1" 
+                               5) echo "Feature part 2" >> rebase_file.txt 
+                          6) git add rebase_file.txt
+                          7) git commit -m "Feature Commit 2"
+                          8) git checkout main
+                          9) echo "Update on main feature was being built" > main_file.txt
+                         9)  git add main_file.txt
+                         10) git commit -m "New commit on Main"
+                              11) git checkout feature-rebase
+                               12) git rebase main

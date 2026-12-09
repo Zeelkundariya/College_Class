@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trousers Product Gallery Final 2</title>
+    <style>
+        /* --- GLOBAL STYLES --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f8f8f8;
+        }
+
+        /* --- GALLERY LAYOUT (FLEXBOX) --- */
+        .product-gallery {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: flex-start;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* --- INDIVIDUAL PRODUCT CARD --- */
+        .product-card {
+            flex: 1 1 220px; 
+            max-width: 280px;
+            text-align: left;
+            overflow: hidden;
+            background-color: white;
+        }
+
+        /* --- IMAGE AND WISHLIST CONTAINER --- */
+        .product-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- WISHLIST BUTTON (HEART ICON) --- */
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            font-size: 18px;
+            line-height: 1;
+            color: #ccc;
+            transition: color 0.2s;
+        }
+
+        /* --- PRODUCT TEXT DETAILS --- */
+        .product-details {
+            padding-top: 10px;
+        }
+
+        .product-name {
+            font-size: 15px;
+            color: #333;
+            margin: 0 0 4px 0;
+            line-height: 1.2;
+        }
+
+        .product-price {
+            font-weight: bold;
+            font-size: 16px;
+            color: #000;
+            margin: 0 0 6px 0;
+        }
+        
+        .product-price .original-price {
+            text-decoration: line-through;
+            font-weight: normal;
+            color: #888;
+            margin-right: 5px;
+            font-size: 14px;
+        }
+
+        /* --- COLOR SWATCHES --- */
+        .color-options {
+            display: flex;
+            gap: 4px;
+            margin-top: 5px;
+        }
+
+        .color-swatch {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+        
+        /* Specific colors based on the image */
+        .color-swatch.navy { background-color: #000080; }
+        .color-swatch.green { background-color: #355e3b; }
+        .color-swatch.black { background-color: black; }
+        .color-swatch.khaki { background-color: #c3b091; }
+        .color-swatch.grey { background-color: #808080; }
+        .color-swatch.light-blue { background-color: #ADD8E6; }
+        
+        /* Styles for the selected/active color swatch */
+        .color-swatch.selected {
+            border: 2px solid black;
+            padding: 1px;
+            box-shadow: 0 0 0 1px white; 
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="product-gallery">
+
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="path/to/image_1.jpg" alt="Baggy Stretch Trousers (Khaki)" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Baggy Stretch Trousers</p>
+            <p class="product-price">₹1499</p>
+            </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="path/to/image_2.jpg" alt="Baggy Stretch Trousers (Brown)" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Baggy Stretch Trousers</p>
+            <p class="product-price">₹1499</p>
+            </div>
+    </div>
+    
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="path/to/image_3.jpg" alt="Grey Slim Fit Chinos" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Grey Slim Fit Chinos</p>
+            <p class="product-price"><span class="original-price">₹1699</span>₹1599</p>
+            <div class="color-options">
+                <span class="color-swatch navy"></span>
+                <span class="color-swatch green"></span>
+                <span class="color-swatch black selected"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="path/to/image_4.jpg" alt="Navy Slim Fit Chinos" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Navy Slim Fit Chinos</p>
+            <p class="product-price"><span class="original-price">₹1699</span>₹1599</p>
+            <div class="color-options">
+                <span class="color-swatch green"></span>
+                <span class="color-swatch black selected"></span>
+                <span class="color-swatch grey"></span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="product-card">
+        <div class="product-image-container">
+            <button class="wishlist-btn"><span aria-hidden="true">&#9829;</span></button>
+            <img src="path/to/image_5.jpg" alt="Double Pleated Stretch Chinos (Light Blue)" class="product-image">
+        </div>
+        <div class="product-details">
+            <p class="product-name">Double Pleated Stretch Chinos</p>
+            <p class="product-price">₹1499</p>
+            <div class="color-options">
+                <span class="color-swatch navy"></span>
+                <span class="color-swatch khaki"></span>
+                <span class="color-swatch light-blue selected"></span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

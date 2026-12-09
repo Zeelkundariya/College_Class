@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Radio Section</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* --- Basic Setup --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            padding: 40px;
+        }
+
+        /* --- Section Header Style (from your previous code) --- */
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .section-header h2:hover {
+            text-decoration: underline;
+        }
+
+        .section-header h2::after {
+            content: '›'; 
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #888;
+            margin-left: 8px;
+            position: relative;
+            top: 2px;
+        }
+        
+        /* --- Explicit Icon Style (re-used) --- */
+        .explicit-icon-small {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 1px solid #777;
+            border-radius: 2px;
+            font-size: 8px;
+            font-weight: 600;
+            text-align: center;
+            line-height: 12px;
+            color: #777;
+            margin-left: 5px;
+            flex-shrink: 0;
+        }
+        
+        /* --- NEW CSS FOR "LISTEN TO LIVE RADIO NOW" --- */
+
+        .live-radio-section {
+            width: 100%;
+            max-width: 1200px; /* Adjust as needed */
+            margin: 40px auto 0;
+        }
+
+        /* The 5-column grid */
+        .radio-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+        }
+
+        /* The light-colored card */
+        .radio-card {
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            aspect-ratio: 1 / 1;
+            padding: 12px;
+            color: #000;
+            margin-bottom: 8px;
+            
+            /* For positioning logos */
+            position: relative; 
+            
+            /* To center the main logo */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .station-logo {
+            width: 80%; /* Adjust size as needed */
+            height: auto;
+            object-fit: contain;
+        }
+        
+        /* Play button for the first card */
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(240, 240, 240, 0.2); /* Slight dim */
+        }
+        
+        .play-circle {
+            width: 50px;
+            height: 50px;
+            background-color: #ff3b30; /* Apple red */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Logo for Card 1 */
+        .apple-music-logo-dark {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #000;
+        }
+        
+        .apple-music-logo-dark .fa-apple {
+            font-size: 14px;
+            margin-right: 2px;
+        }
+        
+        .live-indicator {
+            position: absolute;
+            bottom: 15px;
+            right: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #ff3b30;
+            letter-spacing: -1px;
+        }
+
+        /* Logo for Cards 2-5 */
+        .apple-music-radio-logo-bottom {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #000;
+        }
+        
+        .apple-music-radio-logo-bottom .fa-apple {
+            font-size: 14px;
+            margin-right: 2px;
+        }
+        
+        .radio-logo-text {
+            font-weight: 600;
+        }
+        .radio-blue { color: #007aff; }
+        .radio-orange { color: #f59b2a; }
+        .radio-pink { color: #eb5aa0; }
+        .radio-black { color: #000; }
+        
+        
+        /* Text below the card */
+        .radio-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #ffffff;
+            
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .radio-source {
+            font-size: 0.9rem;
+            color: #aaaaaa;
+            display: block;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="live-radio-section">
+        
+        <header class="section-header">
+            <h2>Listen to Live Radio Now</h2>
+        </header>
+
+        <div class="radio-row">
+            
+            <div class="radio-item">
+                <div class="radio-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Apple_Music_1_Logo.svg" alt="Apple Music 1" class="station-logo">
+                    <div class="play-overlay">
+                        <div class="play-circle">
+                            <i class="fa-solid fa-play" style="margin-left: 3px;"></i>
+                        </div>
+                    </div>
+                    <span class="apple-music-logo-dark">
+                        <i class="fa-brands fa-apple"></i> Music
+                    </span>
+                    <span class="live-indicator">···</span>
+                </div>
+                <div class="radio-info">
+                    <span class="radio-title">Apple Music 1</span>
+                </div>
+                <span class="radio-source">Apple Music</span>
+            </div>
+
+            <div class="radio-item">
+                <div class="radio-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDbJSxjvBdT77j8Qt1BvAVeH-HJt8coOj2MA&s" alt="Apple Music Hits" class="station-logo">
+                    <div class="apple-music-radio-logo-bottom">
+                        <span><i class="fa-brands fa-apple"></i> Music</span>
+                        <span class="radio-logo-text radio-blue"> Radio</span>
+                    </div>
+                </div>
+                <div class="radio-info">
+                    <span class="radio-title">Apple Music Hits</span>
+                </div>
+                <span class="radio-source">Apple Music</span>
+            </div>
+
+            <div class="radio-item">
+                <div class="radio-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgogHGORvmFZk4wUhuh8dS806PO4jKM4K_8Q&s" alt="Apple Music Country" class="station-logo">
+                    <div class="apple-music-radio-logo-bottom">
+                        <span><i class="fa-brands fa-apple"></i> Music</span>
+                        <span class="radio-logo-text radio-orange"> Radio</span>
+                    </div>
+                </div>
+                <div class="radio-info">
+                    <span class="radio-title">Apple Music Country</span>
+                </div>
+                <span class="radio-source">Apple Music</span>
+            </div>
+
+            <div class="radio-item">
+                <div class="radio-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_RVw4-ZUz_yYyMxDyjWRLnmF48x6PeJ1ztQ&s" alt="Apple Música Uno" class="station-logo">
+                    <div class="apple-music-radio-logo-bottom">
+                        <span><i class="fa-brands fa-apple"></i> Music</span>
+                        <span class="radio-logo-text radio-pink"> Radio</span>
+                    </div>
+                </div>
+                <div class="radio-info">
+                    <span class="radio-title">Apple Música Uno</span>
+                    <span class="explicit-icon-small">E</span>
+                </div>
+                <span class="radio-source">Apple Music</span>
+            </div>
+
+            <div class="radio-item">
+                <div class="radio-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_NEU9c0xRXf9rV6AFbb7EciNSmpXmEkVdjw&s" alt="Apple Music Club" class="station-logo">
+                    <div class="apple-music-radio-logo-bottom">
+                        <span><i class="fa-brands fa-apple"></i> Music</span>
+                        <span class="radio-logo-text radio-black"> Radio</span>
+                    </div>
+                </div>
+                <div class="radio-info">
+                    <span class="radio-title">Apple Music Club</span>
+                    <span class="explicit-icon-small">E</span>
+                </div>
+                <span class="radio-source">Apple Music</span>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

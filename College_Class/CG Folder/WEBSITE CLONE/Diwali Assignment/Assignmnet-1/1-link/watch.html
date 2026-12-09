@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interviews Section</title>
+    
+    <style>
+        /* --- Basic Setup --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            padding: 40px;
+        }
+
+        /* --- Section Header Style (from your previous code) --- */
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .section-header h2:hover {
+            text-decoration: underline;
+        }
+
+        .section-header h2::after {
+            content: '›'; 
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #888;
+            margin-left: 8px;
+            position: relative;
+            top: 2px;
+        }
+        
+        /* --- NEW CSS FOR "WATCH INTERVIEWS" --- */
+
+        .interviews-section {
+            width: 100%;
+            max-width: 1200px; /* Adjust as needed */
+            margin: 40px auto 0;
+        }
+
+        /* The 4-column grid */
+        .interviews-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        
+        /* The rectangular image container */
+        .interview-image-container {
+            position: relative;
+            aspect-ratio: 16 / 9; /* Video aspect ratio */
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            background-color: #333; /* Placeholder color */
+        }
+        
+        .interview-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Special styles for the split-image card */
+        .interview-image-split {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .split-image {
+            width: 50%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Text below the card */
+        .interview-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #ffffff;
+            display: block;
+            
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .interview-subtitle {
+            font-size: 0.9rem;
+            color: #aaaaaa;
+            display: block;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="interviews-section">
+        
+        <header class="section-header">
+            <h2>Watch Interviews and More</h2>
+        </header>
+
+        <div class="interviews-row">
+            
+            <div class="interview-item">
+                <div class="interview-image-container">
+                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Video112/v4/4a/c0/2c/4ac02c6d-5b31-d5f0-6c92-747d4e3e3b3c/1600x900.jpg" alt="Silvana Estrada interview">
+                </div>
+                <span class="interview-title">Silvana Estrada: The Zane Lowe Interview</span>
+                <span class="interview-subtitle">Silvana Estrada, Zane Lowe</span>
+            </div>
+
+            <div class="interview-item">
+                <div class="interview-image-container">
+                    <div class="interview-image-split">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/31/b0/35/31b0350d-c053-06a1-a7a0-008c5c7daddc/U0MtTVMtV1ctUm9ja2V0X0hvdXItRXBfNTAxXy1BREFNX0lEPTExOTk0MDkzMzYucG5n/1600x900.jpg" alt="Elton John" class="split-image">
+                        <img src="httpsstatic.standard.co.uk/2021/11/17/09/elton-john-sam-fender-1.jpg?width=1200" alt="Sam Fender" class="split-image">
+                    </div>
+                </div>
+                <span class="interview-title">Elton John's Rocket Hour with Sam Fender</span>
+                <span class="interview-subtitle">5 min 2 sec</span>
+            </div>
+
+            <div class="interview-item">
+                <div class="interview-image-container">
+                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Video122/v4/a5/d4/0d/a5d40d51-12f0-70f9-f705-1a3577d337d4/1600x900.jpg" alt="Chris Young interview">
+                </div>
+                <span class="interview-title">Chris Young talks I Didn't Come Here To Leave</span>
+                <span class="interview-subtitle">8 min 54 sec</span>
+            </div>
+
+            <div class="interview-item">
+                <div class="interview-image-container">
+                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Video122/v4/f5/a8/92/f5a892f3-118e-6e2c-35cd-8a5624775d78/1600x900.jpg" alt="Maria Zardoya interview">
+                </div>
+                <span class="interview-title">Maria on Not for Radio</span>
+                <span class="interview-subtitle">23 min 33 sec</span>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
